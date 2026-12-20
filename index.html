@@ -57,12 +57,9 @@
       transition: background 0.4s ease;
     }
 
-    .app-container {
-      width: 100%;
-      max-width: 900px;
-    }
+    .app-container { width: 100%; max-width: 960px; }
 
-    /* Header / Profile Bar */
+    /* Header */
     .header {
       background: var(--card-bg);
       border-radius: var(--radius);
@@ -73,14 +70,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .profile-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .profile-left { display: flex; align-items: center; gap: 12px; }
 
     .avatar-badge {
       position: relative;
@@ -96,24 +89,10 @@
       border: 3px solid var(--primary);
       user-select: none;
     }
-    .avatar-accessory {
-      position: absolute;
-      top: -12px;
-      right: -6px;
-      font-size: 22px;
-    }
+    .avatar-accessory { position: absolute; top: -12px; right: -6px; font-size: 22px; }
 
-    .player-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .profile-switcher {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .player-info { display: flex; flex-direction: column; gap: 4px; }
+    .profile-switcher { display: flex; gap: 6px; align-items: center; }
 
     .profile-btn {
       border: 2px solid transparent;
@@ -126,54 +105,50 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-    .profile-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .profile-btn.active { background: var(--primary); color: #fff; }
 
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .rank-badge { font-size: 12px; color: var(--primary); font-weight: 800; }
 
+    .stats-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .stat-pill {
       background: rgba(100, 116, 139, 0.12);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+    }
+    .sound-btn {
+      background: rgba(100, 116, 139, 0.14);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 15px;
+      color: var(--text-main);
     }
 
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      justify-content: center;
-    }
+    .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+    .sync-dot.ok { background: #10b981; }
+    .sync-dot.err { background: #ef4444; }
 
+    .nav-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; justify-content: center; }
     .nav-btn {
       background: var(--card-bg);
       color: var(--text-main);
       border: 2px solid transparent;
       border-radius: 14px;
-      padding: 10px 16px;
+      padding: 9px 12px;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 13px;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-      transition: transform 0.1s, border-color 0.2s;
+      transition: transform 0.1s;
     }
     .nav-btn:hover { transform: translateY(-1px); }
-    .nav-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .nav-btn.active { background: var(--primary); color: #fff; }
 
     .card {
       background: var(--card-bg);
@@ -183,323 +158,208 @@
       margin-bottom: 16px;
     }
 
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
+    /* Family Co-op Bar */
+    .coop-card {
+      background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.12));
+      border: 2px solid rgba(99,102,241,0.22);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .coop-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; margin-bottom: 6px; flex-wrap: wrap; gap: 6px; }
+    .coop-bar-bg { width: 100%; height: 14px; background: rgba(255,255,255,0.75); border-radius: 999px; overflow: hidden; }
+    body[data-theme="galaxy"] .coop-bar-bg { background: rgba(15,23,42,0.6); }
+    .coop-bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b); width: 0%; transition: width 0.5s ease; }
+
+    .daily-banner {
+      background: linear-gradient(90deg, #fef08a, #fde68a);
+      color: #854d0e;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      text-align: center;
     }
 
-    .toggle-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      background: rgba(100, 116, 139, 0.1);
-      padding: 8px 14px;
-      border-radius: 999px;
-    }
+    .toolbar-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .toggle-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; cursor: pointer; background: rgba(100, 116, 139, 0.1); padding: 8px 14px; border-radius: 999px; }
 
     /* Worlds & Levels */
-    .world-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
+    .world-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .world-card { background: var(--card-bg); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); border-top: 6px solid var(--primary); }
+    .world-card.locked { opacity: 0.72; }
+    .world-title { font-size: 19px; font-weight: 800; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: center; }
+    .world-sub { font-size: 13px; color: var(--text-muted); margin: 0 0 8px; }
+    .world-progress { font-size: 12px; font-weight: 700; color: var(--primary); background: rgba(99, 102, 241, 0.1); padding: 5px 10px; border-radius: 999px; display: inline-block; margin-bottom: 12px; }
+    .world-progress.locked-badge { color: #b45309; background: rgba(245, 158, 11, 0.16); }
 
-    .world-card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      border-top: 6px solid var(--primary);
-    }
-    .world-card.locked {
-      opacity: 0.65;
-    }
-    .world-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin: 0 0 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .world-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin: 0 0 12px;
-    }
-
-    .level-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .level-list { display: flex; flex-direction: column; gap: 7px; }
     .level-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      text-align: left;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 2px solid rgba(100, 116, 139, 0.18);
-      background: transparent;
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.15s;
+      display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left;
+      padding: 10px 12px; border-radius: 13px; border: 2px solid rgba(100, 116, 139, 0.18);
+      background: transparent; color: var(--text-main); font-weight: 700; font-size: 13.5px; cursor: pointer; transition: all 0.15s;
     }
-    .level-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: rgba(99, 102, 241, 0.08);
-    }
-    .level-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.5;
-    }
-    .level-btn.special-test {
-      border-color: #f59e0b;
-      background: rgba(245, 158, 11, 0.12);
-    }
-    .level-btn.boss {
-      border-color: #ec4899;
-      background: rgba(236, 72, 153, 0.1);
-    }
-    .level-stars {
-      font-size: 14px;
-      white-space: nowrap;
-      margin-left: 8px;
-    }
+    .level-btn:hover:not(:disabled) { border-color: var(--primary); background: rgba(99, 102, 241, 0.08); }
+    .level-btn:disabled { cursor: not-allowed; opacity: 0.5; }
+    .level-btn.special-test { border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+    .level-btn.word-prob { border-color: #06b6d4; background: rgba(6, 182, 212, 0.1); }
+    .level-btn.hc-level { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+    .level-btn.boss { border-color: #ec4899; background: rgba(236, 72, 153, 0.1); }
+    .level-stars { font-size: 13px; white-space: nowrap; margin-left: 8px; }
 
     /* Quiz Arena */
-    .quiz-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .progress-bar-bg {
-      width: 100%;
-      height: 12px;
-      background: rgba(100, 116, 139, 0.15);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), #ec4899);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .progress-bar-bg { width: 100%; height: 12px; background: rgba(100, 116, 139, 0.15); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #ec4899); width: 0%; transition: width 0.3s ease; }
 
     .question-box {
-      text-align: center;
-      padding: 24px 14px;
-      font-size: 28px;
-      font-weight: 800;
-      border-radius: 16px;
-      background: rgba(99, 102, 241, 0.07);
-      margin-bottom: 18px;
-      line-height: 1.35;
+      text-align: center; padding: 24px 16px; font-size: 24px; font-weight: 800; border-radius: 16px;
+      background: rgba(99, 102, 241, 0.07); margin-bottom: 18px; line-height: 1.4; white-space: pre-line;
     }
 
-    .choices-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
     .choice-btn {
-      padding: 16px;
-      font-size: 20px;
-      font-weight: 800;
-      border-radius: 16px;
-      border: 3px solid rgba(100, 116, 139, 0.2);
-      background: var(--card-bg);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+      padding: 16px; font-size: 19px; font-weight: 800; border-radius: 16px; border: 3px solid rgba(100, 116, 139, 0.2);
+      background: var(--card-bg); color: var(--text-main); cursor: pointer; transition: transform 0.1s, border-color 0.15s, background 0.15s;
     }
-    .choice-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-    .choice-btn.correct {
-      background: #10b981;
-      border-color: #059669;
-      color: #fff;
-    }
-    .choice-btn.wrong {
-      background: #ef4444;
-      border-color: #dc2626;
-      color: #fff;
-    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); }
+    .choice-btn.correct { background: #10b981; border-color: #059669; color: #fff; }
+    .choice-btn.wrong { background: #ef4444; border-color: #dc2626; color: #fff; }
 
-    .input-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+    .input-area { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 16px; }
     .answer-input {
-      width: 220px;
-      font-size: 24px;
-      font-weight: 800;
-      text-align: center;
-      padding: 12px;
-      border-radius: 14px;
-      border: 3px solid var(--primary);
-      background: var(--card-bg);
-      color: var(--text-main);
+      width: 220px; font-size: 24px; font-weight: 800; text-align: center; padding: 12px;
+      border-radius: 14px; border: 3px solid var(--primary); background: var(--card-bg); color: var(--text-main);
     }
-    .numpad {
-      display: grid;
-      grid-template-columns: repeat(3, 68px);
-      gap: 8px;
-    }
-    .num-key {
-      padding: 12px;
-      font-size: 20px;
-      font-weight: 700;
-      border-radius: 12px;
-      border: none;
-      background: rgba(100, 116, 139, 0.15);
-      color: var(--text-main);
-      cursor: pointer;
-    }
+    .numpad { display: grid; grid-template-columns: repeat(3, 68px); gap: 8px; }
+    .num-key { padding: 12px; font-size: 20px; font-weight: 700; border-radius: 12px; border: none; background: rgba(100, 116, 139, 0.15); color: var(--text-main); cursor: pointer; }
     .num-key:active { transform: scale(0.95); }
 
-    .feedback-box {
-      padding: 14px 16px;
-      border-radius: 14px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: none;
-      line-height: 1.45;
-    }
-    .feedback-box.ok {
-      display: block;
-      background: rgba(16, 185, 129, 0.15);
-      color: #047857;
-    }
+    .feedback-box { padding: 14px 16px; border-radius: 14px; font-weight: 700; margin-bottom: 14px; display: none; line-height: 1.45; }
+    .feedback-box.ok { display: block; background: rgba(16, 185, 129, 0.15); color: #047857; }
     body[data-theme="galaxy"] .feedback-box.ok { color: #6ee7b7; }
-    .feedback-box.bad {
-      display: block;
-      background: rgba(239, 68, 68, 0.15);
-      color: #b91c1c;
-    }
+    .feedback-box.bad { display: block; background: rgba(239, 68, 68, 0.15); color: #b91c1c; }
     body[data-theme="galaxy"] .feedback-box.bad { color: #fca5a5; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 22px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-secondary {
-      background: rgba(100, 116, 139, 0.16);
-      color: var(--text-main);
-      border: none;
-      border-radius: 14px;
-      padding: 10px 18px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-primary { background: var(--primary); color: #fff; border: none; border-radius: 14px; padding: 12px 22px; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .btn-secondary { background: rgba(100, 116, 139, 0.16); color: var(--text-main); border: none; border-radius: 14px; padding: 10px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
 
-    /* Shop & Trophies */
-    .shop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-      margin-bottom: 20px;
-    }
-    .shop-item {
-      border: 2px solid rgba(100, 116, 139, 0.2);
-      border-radius: 16px;
-      padding: 14px 10px;
+    /* Glam Studio */
+    .glam-layout { display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 700px) { .glam-layout { grid-template-columns: 1fr; } }
+    .glam-stage {
+      background: linear-gradient(135deg, #fce7f3, #ede9fe, #e0f2fe);
+      border-radius: 20px;
+      padding: 16px;
       text-align: center;
-      cursor: pointer;
-      transition: all 0.15s;
+      border: 3px solid rgba(236, 72, 153, 0.35);
     }
-    .shop-item.selected {
-      border-color: var(--primary);
-      background: rgba(99, 102, 241, 0.12);
-    }
-    .shop-emoji { font-size: 36px; margin-bottom: 6px; }
-    .shop-name { font-weight: 700; font-size: 14px; }
-    .shop-price { font-size: 13px; color: var(--text-muted); margin-top: 4px; font-weight: 700; }
+    .glam-svg { width: 210px; height: 250px; display: block; margin: 0 auto; }
+    .swatch { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px; border: 2px solid rgba(0,0,0,0.15); }
 
-    /* Scratchpad Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
+    /* Victory Avatar Animations */
+    .res-avatar-stage {
+      width: 140px; height: 140px; margin: 0 auto 10px; border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a, #fbcfe8, #bfdbfe);
+      display: flex; align-items: center; justify-content: center; position: relative;
+      border: 5px solid var(--primary); box-shadow: 0 12px 28px rgba(99, 102, 241, 0.25); overflow: hidden;
     }
+
+    @keyframes danceBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-22px) scale(1.08); }
+      50% { transform: translateY(0) scale(0.95); }
+      75% { transform: translateY(-14px) scale(1.05); }
+    }
+    @keyframes danceSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(360deg) scale(1.15); }
+      100% { transform: rotate(720deg) scale(1); }
+    }
+    @keyframes danceWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-16deg) scale(1.06); }
+      40% { transform: rotate(16deg) scale(1.06); }
+      60% { transform: rotate(-12deg) scale(1.04); }
+      80% { transform: rotate(12deg) scale(1.04); }
+    }
+    @keyframes danceDisco {
+      0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+      25% { transform: translateX(-16px) translateY(-12px) rotate(-10deg); }
+      50% { transform: translateX(0) translateY(0) scale(1.12); }
+      75% { transform: translateX(16px) translateY(-12px) rotate(10deg); }
+    }
+    @keyframes gentleNod {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Squishy Animation */
+    @keyframes squishJiggle {
+      0%   { transform: scale(1, 1); }
+      20%  { transform: scale(1.38, 0.62); }
+      45%  { transform: scale(0.82, 1.24); }
+      65%  { transform: scale(1.16, 0.86); }
+      85%  { transform: scale(0.94, 1.06); }
+      100% { transform: scale(1, 1); }
+    }
+    .squishing { animation: squishJiggle 0.6s ease; }
+
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-8deg) scale(1.05); }
+      40% { transform: rotate(8deg) scale(1.05); }
+      60% { transform: rotate(-5deg) scale(1.03); }
+      80% { transform: rotate(5deg) scale(1.03); }
+    }
+    .grand-opening-box {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #f59e0b);
+      color: #fff; border-radius: 20px; padding: 20px; text-align: center; cursor: pointer;
+      margin-bottom: 18px; box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35); border: 3px dashed rgba(255,255,255,0.75);
+    }
+    .gift-emoji-big { font-size: 64px; display: inline-block; animation: giftShake 1.4s ease-in-out infinite; }
+
+    .dance-bounce { animation: danceBounce 0.9s ease-in-out infinite; }
+    .dance-spin { animation: danceSpin 1.4s ease-in-out infinite; }
+    .dance-wiggle { animation: danceWiggle 0.75s ease-in-out infinite; }
+    .dance-disco { animation: danceDisco 0.85s ease-in-out infinite; }
+    .dance-gentle { animation: gentleNod 1.6s ease-in-out infinite; }
+
+    /* Shop, Stickers, Squishies & Trophies */
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 12px; margin-top: 10px; margin-bottom: 20px; }
+    .shop-item { border: 2px solid rgba(100, 116, 139, 0.2); border-radius: 16px; padding: 12px 10px; text-align: center; cursor: pointer; transition: all 0.15s; user-select: none; }
+    .shop-item.selected { border-color: var(--primary); background: rgba(99, 102, 241, 0.12); }
+    .shop-item.owned-squishy { border-color: #ec4899; background: linear-gradient(135deg, rgba(252,231,243,0.65), rgba(224,242,254,0.65)); }
+    .shop-emoji { font-size: 38px; margin-bottom: 4px; display: inline-block; }
+    .shop-name { font-weight: 800; font-size: 13px; }
+    .shop-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .shop-price { font-size: 12px; color: var(--primary); margin-top: 5px; font-weight: 800; }
+
+    .pack-box {
+      background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; border-radius: 18px; padding: 18px;
+      text-align: center; cursor: pointer; margin-bottom: 18px; font-weight: 800; font-size: 18px;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3); transition: transform 0.15s;
+    }
+    .pack-box:hover { transform: scale(1.02); }
+
+    /* Parent Dashboard */
+    .parent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .parent-col { background: rgba(100, 116, 139, 0.06); border-radius: 16px; padding: 14px; }
+    .missed-item { background: var(--card-bg); border-left: 4px solid var(--danger); padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; }
+    .mastered-chip { display: inline-block; background: rgba(16, 185, 129, 0.16); color: #047857; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin: 3px 4px 3px 0; }
+    body[data-theme="galaxy"] .mastered-chip { color: #6ee7b7; }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--card-bg);
-      border-radius: var(--radius);
-      padding: 16px;
-      width: 100%;
-      max-width: 520px;
-      box-shadow: var(--shadow);
-    }
-    #scratchCanvas {
-      width: 100%;
-      height: 300px;
-      background: #ffffff;
-      border: 2px dashed #94a3b8;
-      border-radius: 14px;
-      touch-action: none;
-      cursor: crosshair;
-      display: block;
-      margin: 10px 0;
-    }
-
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 200;
-    }
+    .modal-card { background: var(--card-bg); border-radius: var(--radius); padding: 20px; width: 100%; max-width: 500px; box-shadow: var(--shadow); text-align: center; }
+    #scratchCanvas { width: 100%; height: 300px; background: #ffffff; border: 2px dashed #94a3b8; border-radius: 14px; touch-action: none; cursor: crosshair; display: block; margin: 10px 0; }
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
 
     .hidden { display: none !important; }
-    .hint-text {
-      margin-top: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.65);
-      padding: 8px 12px;
-      border-radius: 10px;
-    }
-    body[data-theme="galaxy"] .hint-text {
-      background: rgba(15, 23, 42, 0.55);
-    }
+    .hint-text { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--text-main); background: rgba(255, 255, 255, 0.65); padding: 8px 12px; border-radius: 10px; }
+    body[data-theme="galaxy"] .hint-text { background: rgba(15, 23, 42, 0.55); }
   </style>
 </head>
 <body>
@@ -509,7 +369,7 @@
     <!-- Header -->
     <div class="header">
       <div class="profile-left">
-        <div class="avatar-badge" id="headerAvatar" onclick="switchTab('shop')" title="Customize Avatar">
+        <div class="avatar-badge" id="headerAvatar" onclick="switchTab('glam')" title="Open Glam Studio">
           <span id="headerAvatarEmoji">🦄</span>
           <span class="avatar-accessory" id="headerAccessory"></span>
         </div>
@@ -518,38 +378,98 @@
             <button class="profile-btn active" id="btnProfileAvery" onclick="switchProfile('avery')">Avery</button>
             <button class="profile-btn" id="btnProfilePayton" onclick="switchProfile('payton')">Payton</button>
           </div>
-          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="playerSubtitle">2nd Grade Explorer</div>
+          <div class="rank-badge" id="playerRank">🌱 Math Explorer</div>
         </div>
       </div>
 
       <div class="stats-row">
         <div class="stat-pill">⭐ <span id="statStars">0</span></div>
-        <div class="stat-pill">💎 <span id="statPoints">0</span> pts</div>
-        <div class="stat-pill">🔥 <span id="statStreak">0</span> streak</div>
+        <div class="stat-pill">💎 <span id="statPoints">0</span></div>
+        <div class="stat-pill" title="Current Streak (1 free Streak Freeze per week!)">🔥 <span id="statStreak">0</span> <span id="freezeIcon" title="Streak Freeze Ready">🧊</span></div>
+        <button class="sound-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Sound Effects">🔊</button>
+        <div class="stat-pill" title="Cloud Sync Status"><span class="sync-dot" id="syncDot"></span><span id="syncText">Local</span></div>
       </div>
     </div>
 
     <!-- Navigation -->
     <div class="nav-bar">
       <button class="nav-btn active" id="nav-worlds" onclick="switchTab('worlds')">🗺️ Worlds</button>
-      <button class="nav-btn" id="nav-speed" onclick="switchTab('speed')">⚡ Speed Round</button>
-      <button class="nav-btn" id="nav-shop" onclick="switchTab('shop')">🛍️ Avatar & Shop</button>
+      <button class="nav-btn" id="nav-speed" onclick="switchTab('speed')">⚡ Speed</button>
+      <button class="nav-btn" id="nav-glam" onclick="switchTab('glam')">💅 Glam Studio</button>
+      <button class="nav-btn" id="nav-squishies" onclick="switchTab('squishies')">🧸 Squishies <span id="freeSquishyBadge"></span></button>
+      <button class="nav-btn" id="nav-stickers" onclick="switchTab('stickers')">🎁 Stickers <span id="packBadge"></span></button>
+      <button class="nav-btn" id="nav-shop" onclick="switchTab('shop')">🛍️ Shop</button>
       <button class="nav-btn" id="nav-trophies" onclick="switchTab('trophies')">🏆 Trophies</button>
+      <button class="nav-btn" id="nav-parent" onclick="switchTab('parent')">📊 Parent</button>
     </div>
 
     <!-- Worlds View -->
     <div id="view-worlds">
+      <div class="coop-card">
+        <div class="coop-top">
+          <span>🤝 Team Goal: Avery + Payton Combined Stars</span>
+          <span id="coopLabel">0 / 50 ⭐</span>
+        </div>
+        <div class="coop-bar-bg">
+          <div class="coop-bar-fill" id="coopBar"></div>
+        </div>
+      </div>
+
+      <div class="daily-banner hidden" id="dailyBanner"></div>
+
       <div class="toolbar-row">
-        <label class="toggle-label">
-          <input type="checkbox" id="freePlayToggle" onchange="toggleFreePlay()" />
-          Free Play (Unlock all levels)
-        </label>
+        <span style="font-size:13px; font-weight:700; color:var(--text-muted);">🔒 Earn 9 stars in a world to unlock the next grade!</span>
         <label class="toggle-label">
           <input type="checkbox" id="typeModeToggle" onchange="toggleTypeMode()" />
           Type-in answers (Numpad)
         </label>
       </div>
       <div class="world-grid" id="worldGrid"></div>
+    </div>
+
+    <!-- Glam Studio View -->
+    <div id="view-glam" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <h2 style="margin:0;">💅 Glam Studio</h2>
+        <div class="stat-pill" style="font-size:15px;">💎 <span id="glamPtsBalance">0</span> pts</div>
+      </div>
+      <div class="glam-layout">
+        <div class="glam-stage">
+          <div id="glamSvgContainer"></div>
+          <div style="font-weight:800; font-size:15px; margin-top:6px; color:#1e293b;" id="glamCharName">Avery's Look</div>
+          <div style="font-size:12px; color:#475569; margin-top:2px;">Your glam look dances on 3-star wins!</div>
+        </div>
+        <div>
+          <h3 style="margin-top:0;">🎀 Hair Ties &amp; Bows</h3>
+          <div class="shop-grid" id="glamHairGrid"></div>
+
+          <h3>💅 Nail Polish Salon</h3>
+          <div class="shop-grid" id="glamNailGrid"></div>
+
+          <h3>💄 Makeup &amp; Sparkles</h3>
+          <div class="shop-grid" id="glamMakeupGrid"></div>
+
+          <h3>🕶️ Sunglasses</h3>
+          <div class="shop-grid" id="glamShadesGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Squishy Storefront View -->
+    <div id="view-squishies" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;">🧸 Squishy Storefront</h2>
+        <div class="stat-pill" style="font-size:15px;">💎 <span id="squishyPtsBalance">0</span> pts</div>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin:6px 0 14px;">Spend your points on NeeDoh-style digital squishies! Tap any squishy you own to squeeze &amp; jiggle it.</p>
+
+      <div class="grand-opening-box hidden" id="grandOpeningBox" onclick="claimFreeSquishy()">
+        <div class="gift-emoji-big">🎁</div>
+        <div style="font-size:20px; font-weight:900; margin-top:6px;">GRAND OPENING SALE!</div>
+        <div style="font-size:14px; font-weight:700; margin-top:4px;">Tap the surprise box for 1 FREE random squishy!</div>
+      </div>
+
+      <div class="shop-grid" id="squishyGrid"></div>
     </div>
 
     <!-- Speed Round Setup View -->
@@ -598,7 +518,6 @@
       </div>
 
       <div class="question-box" id="questionText">2 + 2 = ?</div>
-
       <div class="choices-grid" id="choicesGrid"></div>
 
       <div class="input-area hidden" id="inputArea">
@@ -631,27 +550,44 @@
       </div>
     </div>
 
-    <!-- Results View -->
+    <!-- Results View with Dancing Glam Character -->
     <div id="view-results" class="card hidden" style="text-align:center;">
-      <div style="font-size:54px; margin-bottom:6px;" id="resEmoji">🎉</div>
-      <h2 id="resTitle" style="margin:0 0 8px;">Level Complete!</h2>
-      <div style="font-size:32px; margin-bottom:10px;" id="resStars">⭐⭐⭐</div>
-      <p style="font-size:18px; font-weight:700;" id="resSummary">You got 8 out of 8 right!</p>
-      <p style="color:var(--text-muted); font-weight:600;" id="resRewards">+80 pts • +3 stars</p>
+      <div class="res-avatar-stage" id="resAvatarStage"></div>
+      <h2 id="resTitle" style="margin:6px 0 4px;">Level Complete!</h2>
+      <div style="font-size:32px; margin-bottom:8px;" id="resStars">⭐⭐⭐</div>
+      <p style="font-size:18px; font-weight:700; margin:6px 0;" id="resSummary">You got 8 out of 8 right!</p>
+      <p style="color:var(--text-muted); font-weight:600; margin:4px 0;" id="resRewards">+80 pts • +3 stars</p>
+      <p style="color:#d97706; font-weight:800; margin:6px 0;" class="hidden" id="resDailyBonus"></p>
+      <p style="color:#ec4899; font-weight:800; margin:6px 0;" class="hidden" id="resPackBonus"></p>
       <div style="display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;">
         <button class="btn-primary" onclick="retryLast()">Play Again</button>
+        <button class="btn-secondary hidden" onclick="switchTab('stickers')" id="resOpenPackBtn">🎁 Open Sticker Pack</button>
         <button class="btn-secondary" onclick="switchTab('worlds')">Back to Worlds</button>
       </div>
     </div>
 
-    <!-- Shop View -->
-    <div id="view-shop" class="card hidden">
-      <h2 style="margin-top:0;">Choose Avatar (Free!)</h2>
-      <div class="shop-grid" id="avatarGrid"></div>
+    <!-- Stickers Album View -->
+    <div id="view-stickers" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <h2 style="margin:0;">🎁 Sticker Album</h2>
+        <div class="stat-pill" id="stickerProgressLabel">0 / 12 Collected</div>
+      </div>
+      <div class="progress-bar-bg" style="margin-bottom:14px;">
+        <div class="progress-bar-fill" id="stickerProgressBar"></div>
+      </div>
+      <div class="pack-box hidden" id="openPackBanner" onclick="openStickerPack()">
+        🎉 Tap to Open a Mystery Sticker Pack! (<span id="packsCount">0</span> left)
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Earn a Mystery Sticker Pack for every 3-star win and every Daily Practice Bonus!</p>
+      <div class="shop-grid" id="stickerGrid"></div>
+    </div>
 
+    <!-- Shop View (Stars) -->
+    <div id="view-shop" class="card hidden">
+      <h2 style="margin-top:0;">Choose Starter Badge (Free!)</h2>
+      <div class="shop-grid" id="avatarGrid"></div>
       <h3>Accessories (Spend Stars)</h3>
       <div class="shop-grid" id="accessoryGrid"></div>
-
       <h3>Color Themes</h3>
       <div class="shop-grid" id="themeGrid"></div>
     </div>
@@ -662,9 +598,24 @@
       <div class="shop-grid" id="trophyGrid"></div>
       <hr style="border:none; border-top:1px solid rgba(100,116,139,0.2); margin:24px 0 16px;" />
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span style="font-size:13px; color:var(--text-muted);">Progress is saved automatically on this device for both Avery and Payton.</span>
+        <span style="font-size:13px; color:var(--text-muted);">Progress saves locally and syncs to Firestore when configured.</span>
         <button class="btn-secondary" style="color:var(--danger);" onclick="resetCurrentProfile()">Reset Current Player</button>
       </div>
+    </div>
+
+    <!-- Parent Dashboard View -->
+    <div id="view-parent" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <h2 style="margin:0;">📊 Parent Dashboard</h2>
+        <button class="btn-secondary" onclick="clearAllMissed()">Clear Missed History</button>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label class="toggle-label">
+          Team Goal Target (Stars):
+          <input type="number" id="coopGoalInput" min="10" max="500" step="5" style="width:70px; font-weight:800; border:1px solid #cbd5e1; border-radius:8px; padding:4px 6px;" onchange="updateCoopGoal()" />
+        </label>
+      </div>
+      <div class="parent-grid" id="parentGrid"></div>
     </div>
   </div>
 
@@ -682,8 +633,179 @@
     </div>
   </div>
 
-  <script>
-    // ---------- Data Definitions ----------
+  <!-- Reveal Modal -->
+  <div class="modal-backdrop" id="stickerModal">
+    <div class="modal-card">
+      <h2 style="margin-top:0;" id="revealTitle">✨ New Sticker Unlocked!</h2>
+      <div style="font-size:86px; margin:14px 0; cursor:pointer;" class="squishing" id="revealEmoji" onclick="this.classList.remove('squishing'); void this.offsetWidth; this.classList.add('squishing'); sfxSquish();">🦋</div>
+      <h3 id="revealName" style="margin:0 0 6px;">Sparkle Butterfly</h3>
+      <p id="revealSub" style="font-size:13px; color:var(--text-muted); margin:0 0 16px;"></p>
+      <button class="btn-primary" onclick="closeStickerModal()">Awesome!</button>
+    </div>
+  </div>
+
+  <script type="module">
+    // =========================================================================
+    // 👇 OPTIONAL: Paste your Firebase config object here to enable cloud sync!
+    // Leave apiKey as "PASTE_HERE" to run offline/localStorage-only.
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "PASTE_HERE",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+    const FIRESTORE_COLLECTION = "mathQuest";
+    const FIRESTORE_DOC_ID = "family_profiles";
+    // =========================================================================
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    let db = null, docRef = null, ignoringRemote = false;
+
+    function setSyncStatus(mode, label) {
+      document.getElementById("syncDot").className = "sync-dot" + (mode === "ok" ? " ok" : mode === "err" ? " err" : "");
+      document.getElementById("syncText").textContent = label;
+    }
+
+    async function initFirebase() {
+      if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey === "PASTE_HERE" || !FIREBASE_CONFIG.projectId) {
+        setSyncStatus("", "Local"); return;
+      }
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getFirestore(app);
+        docRef = doc(db, FIRESTORE_COLLECTION, FIRESTORE_DOC_ID);
+        setSyncStatus("ok", "Synced");
+
+        const snap = await getDoc(docRef);
+        if (snap.exists()) {
+          const remote = snap.data();
+          if (remote && remote.profiles) {
+            appState.profiles = remote.profiles;
+            if (remote.coopGoal) appState.coopGoal = remote.coopGoal;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            refreshAllViews();
+          }
+        } else {
+          await setDoc(docRef, { profiles: appState.profiles, coopGoal: appState.coopGoal, updatedAt: Date.now() });
+        }
+
+        onSnapshot(docRef, (s) => {
+          if (!s.exists() || ignoringRemote) return;
+          const remote = s.data();
+          if (remote && remote.profiles) {
+            appState.profiles = remote.profiles;
+            if (remote.coopGoal) appState.coopGoal = remote.coopGoal;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            refreshAllViews();
+            setSyncStatus("ok", "Synced");
+          }
+        }, () => setSyncStatus("err", "Offline"));
+      } catch (e) { setSyncStatus("err", "Offline"); }
+    }
+
+    async function pushToCloud() {
+      if (!docRef) return;
+      try {
+        ignoringRemote = true;
+        await setDoc(docRef, { profiles: appState.profiles, coopGoal: appState.coopGoal, updatedAt: Date.now() }, { merge: true });
+        setSyncStatus("ok", "Synced");
+      } catch (e) { setSyncStatus("err", "Offline"); }
+      finally { setTimeout(() => { ignoringRemote = false; }, 400); }
+    }
+
+    // ---------- Audio ----------
+    let audioCtx = null;
+    function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+    function playTone(freq, duration, type = "sine", delay = 0) {
+      if (getProfile().muted) return;
+      try {
+        const ctx = getAudioCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = type; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+    function sfxCorrect() { playTone(523, 0.12, "triangle", 0); playTone(784, 0.18, "triangle", 0.08); }
+    function sfxWrong() { playTone(220, 0.18, "sine", 0); }
+    function sfxSquish() {
+      if (getProfile().muted) return;
+      try {
+        const ctx = getAudioCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(190, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(420, ctx.currentTime + 0.12);
+        osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.24);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+    function sfxFanfare() {
+      playTone(523, 0.14, "triangle", 0); playTone(659, 0.14, "triangle", 0.12);
+      playTone(784, 0.14, "triangle", 0.24); playTone(1047, 0.35, "triangle", 0.36);
+    }
+    window.toggleSound = function() { const p = getProfile(); p.muted = !p.muted; saveState(); updateHeader(); };
+
+    // ---------- Constants & Data ----------
+    const STARS_TO_UNLOCK_NEXT_WORLD = 9;
+
+    const RANKS = [
+      { min: 0, label: "🌱 Math Explorer" },
+      { min: 150, label: "⚡ Number Ninja" },
+      { min: 400, label: "🌟 Star Scholar" },
+      { min: 800, label: "🍕 Fraction Wizard" },
+      { min: 1500, label: "👑 Grand Champion" }
+    ];
+    function getRank(pts) { let r = RANKS[0].label; for (const item of RANKS) if (pts >= item.min) r = item.label; return r; }
+
+    // Glam Studio Catalog (Points)
+    const GLAM_HAIR = [
+      { id: "none", name: "Natural", color: "#cbd5e1", cost: 0 },
+      { id: "pink_bow", name: "Pink Bow", color: "#ec4899", cost: 60 },
+      { id: "purple_scrunchie", name: "Scrunchie", color: "#a855f7", cost: 80 },
+      { id: "gold_tiara", name: "Star Crown", color: "#f59e0b", cost: 180 },
+      { id: "teal_headband", name: "Teal Band", color: "#06b6d4", cost: 120 }
+    ];
+    const GLAM_NAILS = [
+      { id: "natural", name: "Bare", color: "#fde6d8", cost: 0 },
+      { id: "glitter_pink", name: "Glitter Pink", color: "#f472b6", cost: 70 },
+      { id: "lavender", name: "Lavender", color: "#c084fc", cost: 70 },
+      { id: "mint", name: "Mint Teal", color: "#2dd4bf", cost: 90 },
+      { id: "gold", name: "Gold Shine", color: "#fbbf24", cost: 140 }
+    ];
+    const GLAM_MAKEUP = [
+      { id: "none", name: "Fresh Face", color: "#fce7f3", cost: 0 },
+      { id: "blush", name: "Rosy Blush", color: "#fb7185", cost: 60 },
+      { id: "gloss", name: "Pink Gloss", color: "#ec4899", cost: 90 },
+      { id: "sparkles", name: "Star Freckles", color: "#f59e0b", cost: 150 }
+    ];
+    const GLAM_SHADES = [
+      { id: "none", name: "None", color: "#e2e8f0", cost: 0 },
+      { id: "heart_pink", name: "Pink Shades", color: "#ec4899", cost: 130 },
+      { id: "star_cool", name: "Cool Black", color: "#1e293b", cost: 160 }
+    ];
+
+    const SQUISHIES = [
+      { id: "glob", emoji: "🔮", name: "Groovy Glob", desc: "Classic swirl squish", cost: 120 },
+      { id: "butter", emoji: "🧈", name: "Stick of Butter", desc: "Soft yellow block", cost: 150 },
+      { id: "donut", emoji: "🍩", name: "Glazed Donut", desc: "Sprinkle ring squish", cost: 250 },
+      { id: "icecream", emoji: "🍦", name: "Ice Cream Cone", desc: "Sweet swirl cone", cost: 280 },
+      { id: "gummy", emoji: "🧸", name: "Gummy Bear", desc: "Super bouncy bear", cost: 300 },
+      { id: "fuzz", emoji: "🧶", name: "Fuzz Ball", desc: "Fuzzy yarn squish", cost: 320 },
+      { id: "banana", emoji: "🍌", name: "Boss Banana", desc: "Jumbo yellow peel", cost: 400 },
+      { id: "dino", emoji: "🦖", name: "T-Rex Dinosaur", desc: "Roaring dino squish", cost: 450 },
+      { id: "jellyfish", emoji: "🪼", name: "Glitter Jellyfish", desc: "Wiggly tentacles", cost: 500 },
+      { id: "cube", emoji: "🧊", name: "Nice Cube", desc: "Iconic firm square", cost: 550 }
+    ];
+
     const AVATARS = [
       { id: "unicorn", emoji: "🦄", name: "Unicorn" },
       { id: "astronaut", emoji: "👩‍🚀", name: "Astronaut" },
@@ -692,7 +814,6 @@
       { id: "dragon", emoji: "🐉", name: "Dragon" },
       { id: "soccer", emoji: "⚽", name: "Soccer Star" }
     ];
-
     const ACCESSORIES = [
       { id: "none", emoji: "🚫", name: "None", cost: 0 },
       { id: "crown", emoji: "👑", name: "Crown", cost: 5 },
@@ -702,7 +823,6 @@
       { id: "grad", emoji: "🎓", name: "Grad Cap", cost: 15 },
       { id: "trophy", emoji: "🏆", name: "Champ Cup", cost: 20 }
     ];
-
     const THEMES = [
       { id: "default", emoji: "🌈", name: "Candy Sky", cost: 0 },
       { id: "ocean", emoji: "🌊", name: "Ocean Wave", cost: 6 },
@@ -710,70 +830,91 @@
       { id: "sunset", emoji: "🌅", name: "Sunset Glow", cost: 10 },
       { id: "galaxy", emoji: "🌌", name: "Night Galaxy", cost: 15 }
     ];
-
+    const STICKERS = [
+      { id: "butterfly", emoji: "🦋", name: "Sparkle Butterfly" },
+      { id: "dolphin", emoji: "🐬", name: "Splash Dolphin" },
+      { id: "panda", emoji: "🐼", name: "Bamboo Panda" },
+      { id: "rocket", emoji: "🚀", name: "Zoom Rocket" },
+      { id: "rainbow", emoji: "🌈", name: "Sky Rainbow" },
+      { id: "cupcake", emoji: "🧁", name: "Party Cupcake" },
+      { id: "koala", emoji: "🐨", name: "Cozy Koala" },
+      { id: "fox", emoji: "🦊", name: "Clever Fox" },
+      { id: "icecream", emoji: "🍦", name: "Sweet Scoop" },
+      { id: "flamingo", emoji: "🦩", name: "Pink Flamingo" },
+      { id: "planet", emoji: "🪐", name: "Ring Planet" },
+      { id: "medal", emoji: "🥇", name: "Gold Medal" }
+    ];
     const TROPHIES = [
       { id: "first_win", emoji: "🌟", name: "First Steps", desc: "Complete your first level" },
       { id: "streak_5", emoji: "🔥", name: "5 in a Row!", desc: "Get 5 correct in a row" },
       { id: "streak_10", emoji: "⚡", name: "10 in a Row!", desc: "Get 10 correct in a row" },
       { id: "mult_master", emoji: "✖️", name: "Multiply Pro", desc: "Pass 3rd Grade Multiplication" },
       { id: "frac_wizard", emoji: "🍕", name: "Fraction Wizard", desc: "Pass 4th Grade Fractions Test" },
+      { id: "word_hero", emoji: "📖", name: "Story Solver", desc: "Pass any Word Problems level" },
       { id: "boss_slayer", emoji: "🐉", name: "Boss Slayer", desc: "Beat any World Boss level" },
       { id: "speed_star", emoji: "🚀", name: "Speed Star", desc: "Score 10+ in Speed Round" },
-      { id: "shopper", emoji: "👑", name: "Style Icon", desc: "Buy an accessory or theme" },
-      { id: "century", emoji: "💯", name: "500 Club", desc: "Reach 500 total points" }
+      { id: "daily_champ", emoji: "📅", name: "Daily Hero", desc: "Earn a daily practice bonus" }
     ];
 
     const WORLDS = [
       {
-        grade: 2,
-        title: "2nd Grade World",
-        sub: "Add & subtract, skip counting, place value",
+        grade: 2, title: "2nd Grade World", sub: "Add/sub, Make a Ten, Even/Odd, Coins, Place Value, Comparing",
         levels: [
           { id: "2-1", name: "Add & Subtract within 100", count: 8, gen: () => genAddSub(100) },
+          { id: "2-hc1", name: "🏠 Make a Ten & Doubles+1", count: 8, hc: true, gen: () => genMakeTenDoubles() },
+          { id: "2-hc2", name: "🏠 Even & Odd Numbers", count: 8, hc: true, gen: () => genEvenOdd() },
+          { id: "2-hc3", name: "🏠 Counting Coins (Money)", count: 8, hc: true, gen: () => genMoney() },
           { id: "2-2", name: "Skip Counting", count: 8, gen: () => genSkipCount() },
           { id: "2-3", name: "Place Value", count: 8, gen: () => genPlaceValue() },
-          { id: "2-boss", name: "2nd Grade Boss Battle", count: 10, boss: true, gen: () => pick([() => genAddSub(100), genSkipCount, genPlaceValue])() }
+          { id: "2-hc4", name: "🏠 Compare 3-Digit Numbers", count: 8, hc: true, gen: () => genCompare3Digit() },
+          { id: "2-word", name: "📖 Word Problems (2nd)", count: 6, word: true, trophy: "word_hero", gen: () => genWordProb2() },
+          { id: "2-boss", name: "2nd Grade Boss Battle", count: 10, boss: true, gen: () => pick([() => genAddSub(100), genMakeTenDoubles, genMoney, genPlaceValue, genCompare3Digit, genWordProb2])() }
         ]
       },
       {
-        grade: 3,
-        title: "3rd Grade World",
-        sub: "Multiplication, division, rounding, intro fractions",
+        grade: 3, title: "3rd Grade World", sub: "Multiplication, Division, Fact Families, Ratio Tables, Fractions",
         levels: [
           { id: "3-1", name: "Multiplication Facts", count: 8, trophy: "mult_master", gen: () => genMult(10) },
           { id: "3-2", name: "Division Facts", count: 8, gen: () => genDiv(10) },
+          { id: "3-hc1", name: "🏠 Arrays & Fact Families", count: 8, hc: true, gen: () => genFactFamily() },
+          { id: "3-hc2", name: "🏠 Ratio Tables (Scaling)", count: 8, hc: true, gen: () => genRatioTable() },
           { id: "3-3", name: "Rounding Numbers", count: 8, gen: () => genRound() },
           { id: "3-4", name: "Intro to Fractions", count: 8, gen: () => genFracIntro() },
-          { id: "3-boss", name: "3rd Grade Boss Battle", count: 10, boss: true, gen: () => pick([() => genMult(10), () => genDiv(10), genRound, genFracIntro])() }
+          { id: "3-hc3", name: "🏠 Compare Fractions (Same Bottom)", count: 8, hc: true, gen: () => genCompareFracSameD() },
+          { id: "3-word", name: "📖 Word Problems (3rd)", count: 6, word: true, trophy: "word_hero", gen: () => genWordProb3() },
+          { id: "3-boss", name: "3rd Grade Boss Battle", count: 10, boss: true, gen: () => pick([() => genMult(10), () => genDiv(10), genFactFamily, genRatioTable, genRound, genFracIntro, genWordProb3])() }
         ]
       },
       {
-        grade: 4,
-        title: "4th Grade World",
-        sub: "Multi-digit mult, long division, fractions test, area",
+        grade: 4, title: "4th Grade World", sub: "Multi-digit mult, Factors, Primes, Decimals, Conversions, Fractions",
         levels: [
           { id: "4-1", name: "Multi-Digit Multiplication", count: 8, gen: () => genMultiMult() },
           { id: "4-2", name: "Division & Remainders", count: 8, gen: () => genDiv4() },
+          { id: "4-hc1", name: "🏠 Factors & Multiples", count: 8, hc: true, gen: () => genFactorsMultiples() },
+          { id: "4-hc2", name: "🏠 Prime vs. Composite", count: 8, hc: true, gen: () => genPrimeComposite() },
+          { id: "4-hc3", name: "🏠 Fraction ↔ Decimal", count: 8, hc: true, gen: () => genFracToDecimal() },
           { id: "4-3", name: "Area & Perimeter", count: 8, gen: () => genAreaPerim() },
+          { id: "4-hc4", name: "🏠 Unit Conversions", count: 8, hc: true, gen: () => genUnitConversions() },
           { id: "4-frac-test", name: "⭐ Fractions Test (4th Grade)", count: 12, special: true, trophy: "frac_wizard", gen: () => genFracTest4() },
-          { id: "4-boss", name: "4th Grade Boss Battle", count: 10, boss: true, gen: () => pick([genMultiMult, genDiv4, genAreaPerim, genFracTest4])() }
+          { id: "4-word", name: "📖 Word Problems (4th)", count: 6, word: true, trophy: "word_hero", gen: () => genWordProb4() },
+          { id: "4-boss", name: "4th Grade Boss Battle", count: 10, boss: true, gen: () => pick([genMultiMult, genFactorsMultiples, genFracToDecimal, genAreaPerim, genUnitConversions, genFracTest4, genWordProb4])() }
         ]
       },
       {
-        grade: 5,
-        title: "5th Grade World",
-        sub: "Decimals, order of operations, volume, fractions",
+        grade: 5, title: "5th Grade World", sub: "Mental Math, Decimals, Unlike Fractions, PEMDAS, Volume, Layers",
         levels: [
+          { id: "5-hc1", name: "🏠 Mental Math (×5, ×9)", count: 8, hc: true, gen: () => genMentalMath5() },
           { id: "5-1", name: "Decimal Add & Subtract", count: 8, gen: () => genDecimals() },
+          { id: "5-hc2", name: "🏠 Unlike Denominator Fractions", count: 8, hc: true, gen: () => genUnlikeFractions() },
           { id: "5-2", name: "Order of Operations", count: 8, gen: () => genPEMDAS() },
           { id: "5-3", name: "Volume of Prisms", count: 8, gen: () => genVolume() },
-          { id: "5-boss", name: "5th Grade Boss Battle", count: 10, boss: true, gen: () => pick([genDecimals, genPEMDAS, genVolume, genFracTest4])() }
+          { id: "5-hc3", name: "🏠 Volume Layers & Expressions", count: 8, hc: true, gen: () => genVolumeLayers() },
+          { id: "5-word", name: "📖 Word Problems (5th)", count: 6, word: true, trophy: "word_hero", gen: () => genWordProb5() },
+          { id: "5-boss", name: "5th Grade Boss Battle", count: 10, boss: true, gen: () => pick([genMentalMath5, genDecimals, genUnlikeFractions, genPEMDAS, genVolume, genWordProb5])() }
         ]
       },
       {
-        grade: 6,
-        title: "Bonus 6th Grade Challenge",
-        sub: "Exponents, percentages, negative numbers",
+        grade: 6, title: "Bonus 6th Grade Challenge", sub: "Exponents, percentages, negative numbers",
         levels: [
           { id: "6-1", name: "Exponents & Squares", count: 8, gen: () => genExponents() },
           { id: "6-2", name: "Percentages", count: 8, gen: () => genPercent() },
@@ -785,843 +926,452 @@
     // ---------- Helpers ----------
     function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+    function weekKey() { const d = new Date(), first = new Date(d.getFullYear(), 0, 1); return `${d.getFullYear()}-W${Math.ceil(((d - first)/86400000 + first.getDay() + 1)/7)}`; }
     function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
-    function simplifyFrac(n, d) {
-      const g = gcd(Math.abs(n), Math.abs(d));
-      return `${n / g}/${d / g}`;
-    }
-
+    function simplifyFrac(n, d) { const g = gcd(Math.abs(n), Math.abs(d)); return `${n/g}/${d/g}`; }
     function makeChoices(correct, generators) {
-      const set = new Set([String(correct)]);
-      let tries = 0;
-      while (set.size < 4 && tries < 40) {
-        tries++;
-        const cand = String(generators());
-        if (cand && cand !== String(correct) && cand !== "NaN") set.add(cand);
-      }
-      let fallback = 1;
-      while (set.size < 4) {
-        set.add(typeof correct === "number" ? String(correct + fallback) : `${fallback}/${fallback + 1}`);
-        fallback++;
-      }
+      const set = new Set([String(correct)]); let tries = 0;
+      while (set.size < 4 && tries < 50) { tries++; const cand = String(generators()); if (cand && cand !== String(correct) && cand !== "NaN") set.add(cand); }
+      let fallback = 1; while (set.size < 4) { set.add(typeof correct === "number" ? String(correct+fallback) : `${fallback}/${fallback+1}`); fallback++; }
       return Array.from(set).sort(() => Math.random() - 0.5);
     }
 
-    // ---------- Question Generators ----------
+    // ---------- Layered SVG Character Builder ----------
+    function buildGlamSVG(p, sizeClass = "glam-svg") {
+      const g = p.glam || { hair: "none", nails: "natural", makeup: "none", shades: "none" };
+      const nailObj = GLAM_NAILS.find(x => x.id === g.nails) || GLAM_NAILS[0];
+      const nailColor = nailObj.color;
+      const hairColor = p.name === "Payton" ? "#6d4c41" : "#c68642";
+      const shirtColor = p.name === "Payton" ? "#8b5cf6" : "#ec4899";
+
+      let hairAcc = "";
+      if (g.hair === "pink_bow") hairAcc = `<g><ellipse cx="78" cy="40" rx="14" ry="8" fill="#ec4899" transform="rotate(-18 78 40)"/><ellipse cx="102" cy="40" rx="14" ry="8" fill="#ec4899" transform="rotate(18 102 40)"/><circle cx="90" cy="42" r="6" fill="#db2777"/></g>`;
+      if (g.hair === "purple_scrunchie") hairAcc = `<circle cx="90" cy="36" r="13" fill="#a855f7" stroke="#e9d5ff" stroke-width="3"/>`;
+      if (g.hair === "gold_tiara") hairAcc = `<path d="M62 56 L68 32 L80 46 L90 26 L100 46 L112 32 L118 56 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>`;
+      if (g.hair === "teal_headband") hairAcc = `<path d="M46 72 Q90 36 134 72" fill="none" stroke="#06b6d4" stroke-width="10" stroke-linecap="round"/>`;
+
+      let makeupSvg = "";
+      if (g.makeup === "blush" || g.makeup === "gloss" || g.makeup === "sparkles") {
+        makeupSvg += `<ellipse cx="64" cy="108" rx="9" ry="5" fill="#fb7185" opacity="0.55"/><ellipse cx="116" cy="108" rx="9" ry="5" fill="#fb7185" opacity="0.55"/>`;
+      }
+      if (g.makeup === "gloss" || g.makeup === "sparkles") {
+        makeupSvg += `<path d="M80 120 Q90 129 100 120" fill="#ec4899" stroke="#db2777" stroke-width="2" stroke-linecap="round"/>`;
+      }
+      if (g.makeup === "sparkles") {
+        makeupSvg += `<text x="53" y="102" font-size="11">✨</text><text x="118" y="102" font-size="11">✨</text>`;
+      }
+
+      let shadesSvg = "";
+      if (g.shades === "heart_pink") shadesSvg = `<rect x="57" y="83" width="26" height="18" rx="8" fill="#ec4899" stroke="#be185d" stroke-width="2"/><rect x="97" y="83" width="26" height="18" rx="8" fill="#ec4899" stroke="#be185d" stroke-width="2"/><line x1="83" y1="90" x2="97" y2="90" stroke="#be185d" stroke-width="3"/>`;
+      if (g.shades === "star_cool") shadesSvg = `<rect x="57" y="83" width="26" height="17" rx="5" fill="#1e293b"/><rect x="97" y="83" width="26" height="17" rx="5" fill="#1e293b"/><line x1="83" y1="90" x2="97" y2="90" stroke="#1e293b" stroke-width="3"/>`;
+
+      return `<svg viewBox="0 0 180 220" class="${sizeClass}">
+        <!-- Back Hair -->
+        <ellipse cx="90" cy="96" rx="52" ry="56" fill="${hairColor}"/>
+        <!-- Neck & Shirt -->
+        <rect x="78" y="138" width="24" height="22" fill="#fde6d8"/>
+        <path d="M44 210 Q44 156 90 156 Q136 156 136 210 Z" fill="${shirtColor}"/>
+        <!-- Hands with Nail Polish -->
+        <circle cx="44" cy="186" r="14" fill="#fde6d8"/>
+        <circle cx="34" cy="176" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
+        <circle cx="42" cy="172" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
+        <circle cx="50" cy="174" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
+        <circle cx="136" cy="186" r="14" fill="#fde6d8"/>
+        <circle cx="130" cy="174" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
+        <circle cx="138" cy="172" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
+        <circle cx="146" cy="176" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
+        <!-- Face -->
+        <ellipse cx="90" cy="98" rx="44" ry="46" fill="#fde6d8"/>
+        <!-- Bangs -->
+        <path d="M46 86 Q90 48 134 86 Q116 62 90 66 Q64 62 46 86 Z" fill="${hairColor}"/>
+        <!-- Eyes -->
+        <circle cx="72" cy="94" r="5" fill="#1e293b"/>
+        <circle cx="108" cy="94" r="5" fill="#1e293b"/>
+        <circle cx="74" cy="92" r="1.8" fill="#fff"/>
+        <circle cx="110" cy="92" r="1.8" fill="#fff"/>
+        <!-- Smile -->
+        <path d="M80 120 Q90 127 100 120" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+        ${makeupSvg}
+        ${shadesSvg}
+        ${hairAcc}
+      </svg>`;
+    }
+
+    // ---------- Question Generators (No Telling Time) ----------
     function genAddSub(max) {
-      const isAdd = Math.random() > 0.5;
-      if (isAdd) {
-        const a = rand(12, Math.floor(max * 0.6));
-        const b = rand(11, max - a);
-        const ans = a + b;
-        return {
-          q: `${a} + ${b} = ?`,
-          ans: String(ans),
-          choices: makeChoices(ans, () => ans + pick([-10, -2, -1, 1, 2, 10])),
-          hint: `Add the tens first (${Math.floor(a/10)*10} + ${Math.floor(b/10)*10}), then add the ones (${a%10} + ${b%10}).`
-        };
-      } else {
-        const a = rand(25, max);
-        const b = rand(11, a - 5);
-        const ans = a - b;
-        return {
-          q: `${a} − ${b} = ?`,
-          ans: String(ans),
-          choices: makeChoices(ans, () => Math.max(0, ans + pick([-10, -2, -1, 1, 2, 10]))),
-          hint: `Start at ${a} and subtract ${Math.floor(b/10)*10}, then subtract ${b%10}.`
-        };
-      }
+      if (Math.random() > 0.5) { const a=rand(12,Math.floor(max*0.6)), b=rand(11,max-a), ans=a+b; return { q:`${a} + ${b} = ?`, ans:String(ans), choices:makeChoices(ans,()=>ans+pick([-10,-2,-1,1,2,10])), hint:`Add tens (${Math.floor(a/10)*10} + ${Math.floor(b/10)*10}), then ones.` }; }
+      const a=rand(25,max), b=rand(11,a-5), ans=a-b; return { q:`${a} − ${b} = ?`, ans:String(ans), choices:makeChoices(ans,()=>Math.max(0,ans+pick([-10,-2,-1,1,2,10]))), hint:`Subtract ${Math.floor(b/10)*10}, then ${b%10}.` };
     }
-
-    function genSkipCount() {
-      const step = pick([2, 3, 4, 5, 10]);
-      const start = rand(1, 8) * step;
-      const seq = [start, start + step, start + step * 2];
-      const ans = start + step * 3;
-      return {
-        q: `${seq.join(", ")}, ___ ?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => ans + pick([-step, step, 2, -2, step * 2])),
-        hint: `Each number goes up by ${step}. Add ${step} to ${seq[2]}.`
-      };
+    function genMakeTenDoubles() {
+      if (Math.random()>0.5) { const a=pick([7,8,9]), b=rand(4,9), need=10-a, ans=a+b; return { q:`Use Make-a-Ten to solve:\n${a} + ${b} = ?`, ans:String(ans), choices:makeChoices(ans,()=>ans+pick([-2,-1,1,2,3])), hint:`${a} + ${need} = 10, then + ${b-need} = ${ans}!` }; }
+      const n=rand(4,12), ans=n+(n+1); return { q:`Use Doubles + 1 to solve:\n${n} + ${n+1} = ?`, ans:String(ans), choices:makeChoices(ans,()=>ans+pick([-2,-1,1,2])), hint:`Double ${n} = ${n*2}, plus 1 = ${ans}.` };
     }
-
-    function genPlaceValue() {
-      const h = rand(1, 9), t = rand(0, 9), o = rand(0, 9);
-      const num = h * 100 + t * 10 + o;
-      const place = pick(["hundreds", "tens", "ones"]);
-      const ans = place === "hundreds" ? h * 100 : place === "tens" ? t * 10 : o;
-      return {
-        q: `What is the value of the ${place} digit in ${num}?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => pick([h, t, o, h*10, t*10, h*100, t*100, o*10])),
-        hint: `Break ${num} apart: ${h*100} (hundreds) + ${t*10} (tens) + ${o} (ones).`
-      };
+    function genEvenOdd() { const n=rand(11,99), ans=n%2===0?"Even":"Odd"; return { q:`Is ${n} an EVEN or ODD number?`, ans, choices:["Even","Odd"], hint:`Ones digit is ${n%10}.` }; }
+    function genMoney() {
+      const q=rand(0,3), d=rand(0,4), n=rand(0,3), p=rand(0,4), total=q*25+d*10+n*5+p; if (total===0) return genMoney();
+      const parts=[]; if(q)parts.push(`${q} quarter${q>1?"s":""}`); if(d)parts.push(`${d} dime${d>1?"s":""}`); if(n)parts.push(`${n} nickel${n>1?"s":""}`); if(p)parts.push(`${p} penn${p>1?"ies":"y"}`);
+      const ans=`${total}¢`; return { q:`How much money is:\n${parts.join(", ")}?`, ans, choices:makeChoices(ans,()=>`${Math.max(1,total+pick([-10,-5,5,10,25]))}¢`), hint:`Q=${q*25}¢ + D=${d*10}¢ + N=${n*5}¢ + P=${p}¢.` };
     }
-
-    function genMult(max) {
-      const a = rand(2, max), b = rand(2, max);
-      const ans = a * b;
-      return {
-        q: `${a} × ${b} = ?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => ans + pick([-a, a, -b, b, 2, -2])),
-        hint: `Think of ${a} groups of ${b}, or skip-count by ${b} a total of ${a} times.`
-      };
-    }
-
-    function genDiv(max) {
-      const b = rand(2, max), ans = rand(2, max);
-      const a = b * ans;
-      return {
-        q: `${a} ÷ ${b} = ?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => Math.max(1, ans + pick([-2, -1, 1, 2, 3]))),
-        hint: `Turn it into multiplication: ${b} × ? = ${a}.`
-      };
-    }
-
-    function genRound() {
-      const to = pick([10, 100]);
-      const n = to === 10 ? rand(12, 98) : rand(110, 980);
-      const ans = Math.round(n / to) * to;
-      return {
-        q: `Round ${n} to the nearest ${to}`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => ans + pick([-to, to, to * 2, -to * 2])),
-        hint: `Look at the digit to the right of the ${to}s place. If it's 5 or more, round up!`
-      };
-    }
-
-    function genFracIntro() {
-      const d = pick([2, 3, 4, 6, 8]);
-      const n1 = rand(1, d - 1);
-      const n2 = rand(1, d - n1);
-      const ans = `${n1 + n2}/${d}`;
-      return {
-        q: `${n1}/${d} + ${n2}/${d} = ?`,
-        ans,
-        choices: makeChoices(ans, () => `${rand(1, d)}/${d}`),
-        hint: `When the bottom numbers (denominators) match, just add the top numbers: ${n1} + ${n2} = ${n1 + n2}, keep ${d} on the bottom.`
-      };
-    }
-
-    function genMultiMult() {
-      const a = rand(12, 48), b = rand(3, 9);
-      const ans = a * b;
-      return {
-        q: `${a} × ${b} = ?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => ans + pick([-b, b, -10, 10, 20, -20])),
-        hint: `Break ${a} into ${Math.floor(a/10)*10} + ${a%10}. Multiply each by ${b} and add them together!`
-      };
-    }
-
-    function genDiv4() {
-      const b = rand(3, 9), q = rand(11, 29);
-      const a = b * q;
-      return {
-        q: `${a} ÷ ${b} = ?`,
-        ans: String(q),
-        choices: makeChoices(q, () => Math.max(2, q + pick([-3, -2, -1, 1, 2, 3]))),
-        hint: `Estimate with friendly numbers: ${b} × 10 = ${b*10}. Subtract and keep dividing.`
-      };
-    }
-
-    function genAreaPerim() {
-      const w = rand(3, 12), h = rand(3, 12);
-      const isArea = Math.random() > 0.5;
-      const ans = isArea ? w * h : 2 * (w + h);
-      return {
-        q: `Rectangle: ${w} × ${h}. What is the ${isArea ? "AREA" : "PERIMETER"}?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => isArea ? 2 * (w + h) + pick([-2, 0, 2, 4]) : w * h + pick([-2, 0, 2])),
-        hint: isArea ? `Area = length × width = ${w} × ${h}.` : `Perimeter = add all 4 sides: ${w} + ${w} + ${h} + ${h}.`
-      };
-    }
-
-    // Dedicated 4th Grade Fractions Test generator (4 skill types)
+    function genSkipCount() { const step=pick([2,3,4,5,10]), start=rand(1,8)*step, seq=[start,start+step,start+step*2], ans=start+step*3; return { q:`${seq.join(", ")}, ___ ?`, ans:String(ans), choices:makeChoices(ans,()=>ans+pick([-step,step,2,-2,step*2])), hint:`Add ${step}.` }; }
+    function genPlaceValue() { const h=rand(1,9),t=rand(0,9),o=rand(0,9),num=h*100+t*10+o,place=pick(["hundreds","tens","ones"]),ans=place==="hundreds"?h*100:place==="tens"?t*10:o; return { q:`Value of the ${place} digit in ${num}?`, ans:String(ans), choices:makeChoices(ans,()=>pick([h,t,o,h*10,t*10,h*100,t*100,o*10])), hint:`${h*100} + ${t*10} + ${o}.` }; }
+    function genCompare3Digit() { const a=rand(110,980); let b=a+pick([-100,-10,-1,0,1,10,100]); if(b<100)b=a+10; return { q:`Compare:  ${a}  ___  ${b}`, ans:a<b?"<":a>b?">":"=", choices:["<",">","="], hint:`Compare hundreds, tens, ones.` }; }
+    function genMult(max) { const a=rand(2,max),b=rand(2,max),ans=a*b; return { q:`${a} × ${b} = ?`, ans:String(ans), choices:makeChoices(ans,()=>ans+pick([-a,a,-b,b,2,-2])), hint:`${a} groups of ${b}.` }; }
+    function genDiv(max) { const b=rand(2,max),ans=rand(2,max),a=b*ans; return { q:`${a} ÷ ${b} = ?`, ans:String(ans), choices:makeChoices(ans,()=>Math.max(1,ans+pick([-2,-1,1,2,3]))), hint:`${b} × ? = ${a}.` }; }
+    function genFactFamily() { const a=rand(3,9),b=rand(3,9),prod=a*b; return { q:`If ${a} × ${b} = ${prod}, what is ${prod} ÷ ${a}?`, ans:String(b), choices:makeChoices(b,()=>pick([a,b+1,b-1,b+2,prod-a])), hint:`Fact family (${a},${b},${prod}).` }; }
+    function genRatioTable() { const unit=pick([3,4,6,7,8,12]),mult=pick([3,4,5,6]),ans=unit*mult; return { q:`Ratio Table:\n1 box = ${unit} muffins\n2 boxes = ${unit*2} muffins\n${mult} boxes = ___ muffins`, ans:String(ans), choices:makeChoices(ans,()=>ans+pick([-unit,unit,-2,2])), hint:`${mult} × ${unit}.` }; }
+    function genRound() { const to=pick([10,100]),n=to===10?rand(12,98):rand(110,980),ans=Math.round(n/to)*to; return { q:`Round ${n} to the nearest ${to}`, ans:String(ans), choices:makeChoices(ans,()=>ans+pick([-to,to,to*2,-to*2])), hint:`5 or more rounds up.` }; }
+    function genFracIntro() { const d=pick([2,3,4,6,8]),n1=rand(1,d-1),n2=rand(1,d-n1),ans=`${n1+n2}/${d}`; return { q:`${n1}/${d} + ${n2}/${d} = ?`, ans, choices:makeChoices(ans,()=>`${rand(1,d)}/${d}`), hint:`Add tops, keep ${d}.` }; }
+    function genCompareFracSameD() { const d=pick([4,5,6,8,10]),n1=rand(1,d-1),n2=rand(1,d-1); return { q:`Compare:  ${n1}/${d}  ___  ${n2}/${d}`, ans:n1<n2?"<":n1>n2?">":"=", choices:["<",">","="], hint:`Compare tops: ${n1} vs ${n2}.` }; }
+    function genMultiMult() { const a=rand(12,48),b=rand(3,9),ans=a*b; return { q:`${a} × ${b} = ?`, ans:String(ans), choices:makeChoices(ans,()=>ans+pick([-b,b,-10,10,20,-20])), hint:`(${Math.floor(a/10)*10}×${b}) + (${a%10}×${b}).` }; }
+    function genDiv4() { const b=rand(3,9),q=rand(11,29),a=b*q; return { q:`${a} ÷ ${b} = ?`, ans:String(q), choices:makeChoices(q,()=>Math.max(2,q+pick([-3,-2,-1,1,2,3]))), hint:`${b}×10 = ${b*10}.` }; }
+    function genFactorsMultiples() { const n=pick([12,16,18,20,24,30,36]),f=[]; for(let i=2;i<n;i++)if(n%i===0)f.push(i); const ans=pick(f); return { q:`Which number is a FACTOR of ${n}?`, ans:String(ans), choices:makeChoices(ans,()=>{let x=rand(2,11);while(n%x===0)x=rand(2,13);return x;}), hint:`${n} ÷ ${ans} = ${n/ans}.` }; }
+    function genPrimeComposite() { const isP=Math.random()>0.5,n=isP?pick([2,3,5,7,11,13,17,19,23,29,31]):pick([4,6,8,9,10,12,14,15,16,18,21,25,27]); return { q:`Is ${n} a PRIME or COMPOSITE number?`, ans:isP?"Prime":"Composite", choices:["Prime","Composite"], hint:isP?`Only 1 and ${n}.`:`More than two factors.` }; }
+    function genFracToDecimal() { if(Math.random()>0.5){const n=rand(1,9),ans=(n/10).toFixed(1);return{q:`Write ${n}/10 as a decimal:`,ans,choices:makeChoices(ans,()=>pick([`0.0${n}`,`${n}.0`,(n/10+0.1).toFixed(1)])),hint:`Tenths place: ${ans}.`};} const n=pick([5,15,25,50,75,80,95]),ans=(n/100).toFixed(2);return{q:`Write ${n}/100 as a decimal:`,ans,choices:makeChoices(ans,()=>pick([`${(n/10).toFixed(1)}`,`0.0${Math.floor(n/10)}`,(n/100+0.1).toFixed(2)])),hint:`Hundredths place: ${ans}.`}; }
+    function genAreaPerim() { const w=rand(3,12),h=rand(3,12),isA=Math.random()>0.5,ans=isA?w*h:2*(w+h); return { q:`Rectangle: ${w} × ${h}. What is the ${isA?"AREA":"PERIMETER"}?`, ans:String(ans), choices:makeChoices(ans,()=>isA?2*(w+h)+pick([-2,0,2,4]):w*h+pick([-2,0,2])), hint:isA?`${w}×${h}.`:`${w}+${w}+${h}+${h}.` }; }
+    function genUnitConversions() { const t=pick(["ft","yd","min","m"]); if(t==="ft"){const x=rand(2,6),a=x*12;return{q:`${x} feet = ___ inches`,ans:String(a),choices:makeChoices(a,()=>a+pick([-12,12,-2,2])),hint:`1 ft = 12 in.`};} if(t==="yd"){const x=rand(2,8),a=x*3;return{q:`${x} yards = ___ feet`,ans:String(a),choices:makeChoices(a,()=>a+pick([-3,3,6,-2])),hint:`1 yd = 3 ft.`};} if(t==="min"){const x=rand(2,5),a=x*60;return{q:`${x} hours = ___ minutes`,ans:String(a),choices:makeChoices(a,()=>a+pick([-60,60,-30,30])),hint:`1 hr = 60 min.`};} const x=rand(2,9),a=x*100;return{q:`${x} meters = ___ centimeters`,ans:String(a),choices:makeChoices(a,()=>a+pick([-100,100,x*10])),hint:`1 m = 100 cm.`}; }
     function genFracTest4() {
-      const type = pick(["equiv", "compare", "addsub", "mixed"]);
-      if (type === "equiv") {
-        const baseN = rand(1, 4), baseD = rand(baseN + 1, 6);
-        const mult = pick([2, 3, 4]);
-        const ansN = baseN * mult, ansD = baseD * mult;
-        return {
-          q: `Which fraction is equivalent to ${baseN}/${baseD}?`,
-          ans: `${ansN}/${ansD}`,
-          choices: makeChoices(`${ansN}/${ansD}`, () => `${ansN + pick([-1, 1, 2])}/${ansD + pick([0, 1, 2])}`),
-          hint: `Multiply both top and bottom of ${baseN}/${baseD} by ${mult}: (${baseN}×${mult}) / (${baseD}×${mult}) = ${ansN}/${ansD}.`
-        };
-      } else if (type === "compare") {
-        const d1 = pick([3, 4, 5, 6, 8, 10]);
-        let d2 = pick([3, 4, 5, 6, 8, 10]);
-        while (d2 === d1) d2 = pick([3, 4, 5, 6, 8, 10]);
-        const n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1);
-        const v1 = n1 / d1, v2 = n2 / d2;
-        const ans = v1 > v2 ? `${n1}/${d1}` : v2 > v1 ? `${n2}/${d2}` : "Equal";
-        return {
-          q: `Which fraction is BIGGER: ${n1}/${d1} or ${n2}/${d2}?`,
-          ans,
-          choices: [`${n1}/${d1}`, `${n2}/${d2}`, "Equal", "Cannot tell"],
-          hint: `Compare to 1/2, or cross-multiply: ${n1}×${d2} = ${n1*d2} vs ${n2}×${d1} = ${n2*d1}.`
-        };
-      } else if (type === "addsub") {
-        const d = pick([4, 5, 6, 8, 10, 12]);
-        const isAdd = Math.random() > 0.4;
-        if (isAdd) {
-          const n1 = rand(1, d - 2), n2 = rand(1, d - n1);
-          const ans = `${n1 + n2}/${d}`;
-          return {
-            q: `Add: ${n1}/${d} + ${n2}/${d} = ?`,
-            ans,
-            choices: makeChoices(ans, () => `${rand(1, d)}/${d}`),
-            hint: `Keep the denominator ${d} and add the numerators: ${n1} + ${n2} = ${n1 + n2}.`
-          };
-        } else {
-          const n1 = rand(3, d - 1), n2 = rand(1, n1 - 1);
-          const ans = `${n1 - n2}/${d}`;
-          return {
-            q: `Subtract: ${n1}/${d} − ${n2}/${d} = ?`,
-            ans,
-            choices: makeChoices(ans, () => `${rand(1, d)}/${d}`),
-            hint: `Keep the denominator ${d} and subtract the numerators: ${n1} − ${n2} = ${n1 - n2}.`
-          };
-        }
-      } else {
-        const d = pick([2, 3, 4, 5]);
-        const whole = rand(1, 3), rem = rand(1, d - 1);
-        const top = whole * d + rem;
-        return {
-          q: `Convert mixed number ${whole} ${rem}/${d} to an improper fraction`,
-          ans: `${top}/${d}`,
-          choices: makeChoices(`${top}/${d}`, () => `${top + pick([-2, -1, 1, 2])}/${d}`),
-          hint: `Multiply whole × denominator, then add numerator: (${whole} × ${d}) + ${rem} = ${top}. Keep ${d} on the bottom.`
-        };
-      }
+      const t=pick(["equiv","compare","addsub","mixed"]);
+      if(t==="equiv"){const bN=rand(1,4),bD=rand(bN+1,6),m=pick([2,3,4]),aN=bN*m,aD=bD*m;return{q:`Which fraction is equivalent to ${bN}/${bD}?`,ans:`${aN}/${aD}`,choices:makeChoices(`${aN}/${aD}`,()=>`${aN+pick([-1,1,2])}/${aD+pick([0,1,2])}`),hint:`Multiply top & bottom by ${m}.`};}
+      if(t==="compare"){const d1=pick([3,4,5,6,8,10]);let d2=pick([3,4,5,6,8,10]);while(d2===d1)d2=pick([3,4,5,6,8,10]);const n1=rand(1,d1-1),n2=rand(1,d2-1),v1=n1/d1,v2=n2/d2;return{q:`Which fraction is BIGGER: ${n1}/${d1} or ${n2}/${d2}?`,ans:v1>v2?`${n1}/${d1}`:v2>v1?`${n2}/${d2}`:"Equal",choices:[`${n1}/${d1}`,`${n2}/${d2}`,"Equal","Cannot tell"],hint:`Cross-multiply: ${n1*d2} vs ${n2*d1}.`};}
+      if(t==="addsub"){const d=pick([4,5,6,8,10,12]);if(Math.random()>0.4){const n1=rand(1,d-2),n2=rand(1,d-n1),ans=`${n1+n2}/${d}`;return{q:`Add: ${n1}/${d} + ${n2}/${d} = ?`,ans,choices:makeChoices(ans,()=>`${rand(1,d)}/${d}`),hint:`Add tops, keep ${d}.`};}const n1=rand(3,d-1),n2=rand(1,n1-1),ans=`${n1-n2}/${d}`;return{q:`Subtract: ${n1}/${d} − ${n2}/${d} = ?`,ans,choices:makeChoices(ans,()=>`${rand(1,d)}/${d}`),hint:`Subtract tops, keep ${d}.`};}
+      const d=pick([2,3,4,5]),w=rand(1,3),r=rand(1,d-1),top=w*d+r;return{q:`Convert mixed number ${w} ${r}/${d} to an improper fraction`,ans:`${top}/${d}`,choices:makeChoices(`${top}/${d}`,()=>`${top+pick([-2,-1,1,2])}/${d}`),hint:`(${w}×${d}) + ${r} = ${top}.`};
     }
-
-    function genDecimals() {
-      const a = (rand(11, 89) / 10).toFixed(1);
-      const b = (rand(11, 59) / 10).toFixed(1);
-      const ans = (parseFloat(a) + parseFloat(b)).toFixed(1);
-      return {
-        q: `${a} + ${b} = ?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => (parseFloat(ans) + pick([-1, -0.1, 0.1, 0.2, 1])).toFixed(1)),
-        hint: `Line up the decimal points and add tenths, then ones.`
-      };
-    }
-
-    function genPEMDAS() {
-      const a = rand(2, 10), b = rand(2, 6), c = rand(2, 6);
-      const ans = a + b * c;
-      return {
-        q: `${a} + ${b} × ${c} = ?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => pick([(a + b) * c, ans + 2, ans - 2, ans + b])),
-        hint: `Order of operations: multiply FIRST (${b} × ${c} = ${b*c}), then add ${a}.`
-      };
-    }
-
-    function genVolume() {
-      const l = rand(2, 6), w = rand(2, 6), h = rand(2, 5);
-      const ans = l * w * h;
-      return {
-        q: `Box volume: length ${l}, width ${w}, height ${h}`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => pick([l + w + h, l * w, ans + h, ans - w])),
-        hint: `Volume = length × width × height = ${l} × ${w} × ${h}.`
-      };
-    }
-
-    function genExponents() {
-      const base = rand(2, 9), exp = base <= 4 ? pick([2, 3]) : 2;
-      const ans = Math.pow(base, exp);
-      return {
-        q: `${base}${exp === 2 ? "²" : "³"} = ?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => pick([base * exp, ans + base, ans - base, ans + 2])),
-        hint: exp === 2 ? `${base}² means ${base} × ${base}.` : `${base}³ means ${base} × ${base} × ${base}.`
-      };
-    }
-
-    function genPercent() {
-      const p = pick([10, 25, 50, 75]);
-      const base = pick([20, 40, 60, 80, 100, 120]);
-      const ans = (p / 100) * base;
-      return {
-        q: `What is ${p}% of ${base}?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => Math.max(1, ans + pick([-10, -5, 5, 10, 20]))),
-        hint: p === 50 ? `50% means half of ${base}.` : p === 25 ? `25% means divide ${base} by 4.` : p === 10 ? `10% means divide ${base} by 10.` : `Find 25% of ${base} (${base/4}) and multiply by 3.`
-      };
-    }
-
-    function genIntegers() {
-      const a = rand(-10, 5), b = rand(-8, 12);
-      const ans = a + b;
-      return {
-        q: `${a} + (${b}) = ?`,
-        ans: String(ans),
-        choices: makeChoices(ans, () => ans + pick([-2, -1, 1, 2, 4])),
-        hint: `Start at ${a} on a number line and move ${b >= 0 ? b + " spaces right" : Math.abs(b) + " spaces left"}.`
-      };
-    }
+    function genMentalMath5() { const n=pick([14,16,18,22,24,26,28,32,36]); if(Math.random()>0.5){const a=n*5;return{q:`Mental Math (×10 then half):\n${n} × 5 = ?`,ans:String(a),choices:makeChoices(a,()=>a+pick([-10,-5,5,10])),hint:`${n*10} ÷ 2.`};} const a=n*9;return{q:`Mental Math (×10 minus 1 group):\n${n} × 9 = ?`,ans:String(a),choices:makeChoices(a,()=>a+pick([-n,n,-9,9])),hint:`${n*10} − ${n}.`}; }
+    function genUnlikeFractions() { const [n1,d1,n2,d2]=pick([[1,2,1,4],[1,2,1,6],[1,3,1,6],[2,3,1,6],[1,2,1,8],[3,4,1,8],[1,4,1,8]]),m=d2/d1,ans=simplifyFrac(n1*m+n2,d2); return{q:`Add (simplify if needed):\n${n1}/${d1} + ${n2}/${d2} = ?`,ans,choices:makeChoices(ans,()=>`${n1+n2}/${d2}`),hint:`${n1*m}/${d2} + ${n2}/${d2} = ${ans}.`}; }
+    function genDecimals() { const a=(rand(11,89)/10).toFixed(1),b=(rand(11,59)/10).toFixed(1),ans=(parseFloat(a)+parseFloat(b)).toFixed(1); return{q:`${a} + ${b} = ?`,ans:String(ans),choices:makeChoices(ans,()=>(parseFloat(ans)+pick([-1,-0.1,0.1,0.2,1])).toFixed(1)),hint:`Line up the decimals!`}; }
+    function genPEMDAS() { const a=rand(2,10),b=rand(2,6),c=rand(2,6),ans=a+b*c; return{q:`${a} + ${b} × ${c} = ?`,ans:String(ans),choices:makeChoices(ans,()=>pick([(a+b)*c,ans+2,ans-2,ans+b])),hint:`Multiply first!`}; }
+    function genVolume() { const l=rand(2,6),w=rand(2,6),h=rand(2,5),ans=l*w*h; return{q:`Box volume: length ${l}, width ${w}, height ${h}`,ans:String(ans),choices:makeChoices(ans,()=>pick([l+w+h,l*w,ans+h,ans-w])),hint:`${l}×${w}×${h}.`}; }
+    function genVolumeLayers() { const l=rand(2,5),w=rand(2,5),h=rand(2,4),base=l*w,ans=base*h; return{q:`A box has ${h} layers of cubes. Each layer is ${l} × ${w}.\nHow many cubes total?`,ans:String(ans),choices:makeChoices(ans,()=>pick([base+h,base,ans+l,ans-w])),hint:`(${l}×${w})×${h}.`}; }
+    function genExponents() { const b=rand(2,9),e=b<=4?pick([2,3]):2,a=Math.pow(b,e); return{q:`${b}${e===2?"²":"³"} = ?`,ans:String(a),choices:makeChoices(a,()=>pick([b*e,a+b,a-b,a+2])),hint:e===2?`${b}×${b}.`:`${b}×${b}×${b}.`}; }
+    function genPercent() { const p=pick([10,25,50,75]),b=pick([20,40,60,80,100,120]),a=(p/100)*b; return{q:`What is ${p}% of ${b}?`,ans:String(a),choices:makeChoices(a,()=>Math.max(1,a+pick([-10,-5,5,10,20]))),hint:`Use fractions of ${b}.`}; }
+    function genIntegers() { const a=rand(-10,5),b=rand(-8,12),ans=a+b; return{q:`${a} + (${b}) = ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-2,-1,1,2,4])),hint:`Number line from ${a}.`}; }
+    const WP_NAMES=["Avery","Payton","Maya","Liam","Chloe","Noah"];
+    function genWordProb2(){const name=pick(WP_NAMES),item=pick(["stickers","soccer cards","berries","pencils"]),a=rand(18,45),b=rand(12,32);if(Math.random()>0.5){const ans=a+b;return{q:`${name} has ${a} ${item} and gets ${b} more. How many ${item} now?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-10,-2,2,10])),hint:`${a}+${b}.`};}const ans=a-b;return{q:`${name} had ${a} ${item} and gave ${b} away. How many are left?`,ans:String(ans),choices:makeChoices(ans,()=>Math.max(0,ans+pick([-5,-2,2,5]))),hint:`${a}−${b}.`};}
+    function genWordProb3(){const name=pick(WP_NAMES),bags=rand(3,8),each=rand(4,9),ans=bags*each;return{q:`${name} bought ${bags} packs of cards. Each pack has ${each} cards. How many in all?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-each,each,-bags,bags])),hint:`${bags}×${each}.`};}
+    function genWordProb4(){const name=pick(WP_NAMES);if(Math.random()>0.5){const d=pick([6,8,10]),n1=rand(1,3),n2=rand(1,3),ans=`${n1+n2}/${d}`;return{q:`${name} ate ${n1}/${d} of a pizza and a friend ate ${n2}/${d}. What fraction total?`,ans,choices:makeChoices(ans,()=>`${rand(1,d)}/${d}`),hint:`Add tops, keep ${d}.`};}const w=rand(6,12),h=rand(4,9),ans=w*h;return{q:`${name}'s garden is ${w} ft long and ${h} ft wide. Area in sq ft?`,ans:String(ans),choices:makeChoices(ans,()=>pick([2*(w+h),ans+w,ans-h,ans+4])),hint:`${w}×${h}.`};}
+    function genWordProb5(){const name=pick(WP_NAMES),price=(rand(12,35)/10).toFixed(2),count=rand(2,4),ans=(parseFloat(price)*count).toFixed(2);return{q:`${name} bought ${count} notebooks at $${price} each. Total cost?`,ans:`$${ans}`,choices:makeChoices(`$${ans}`,()=>`$${(parseFloat(ans)+pick([-1,-0.5,0.5,1])).toFixed(2)}`),hint:`$${price}×${count}.`};}
 
     // ---------- Profile & Persistence ----------
-    const STORAGE_KEY = "math_quest_profiles_v2";
+    const STORAGE_KEY = "math_quest_profiles_v7";
 
     function createDefaultProfile(name, avatar, startGrade) {
-      const completed = {};
-      // If starting at 3rd grade (like Payton), pre-mark 2nd grade as unlocked via startGrade
       return {
-        name,
-        startGrade,
-        stars: 0,
-        points: 0,
-        streak: 0,
-        bestStreak: 0,
-        speedBest: 0,
-        avatar,
-        accessory: "none",
-        ownedAccessories: ["none"],
-        theme: "default",
-        ownedThemes: ["default"],
-        completed, // levelId: stars (1-3)
-        trophies: [],
-        freePlay: false,
-        typeMode: false
+        name, startGrade, stars: 0, points: 0, streak: 0, bestStreak: 0, speedBest: 0,
+        lastDailyBonus: "", lastFreezeWeek: "", muted: false,
+        avatar, accessory: "none", ownedAccessories: ["none"],
+        theme: "default", ownedThemes: ["default"],
+        glam: { hair: "none", nails: "natural", makeup: "none", shades: "none" },
+        ownedGlam: { hair: ["none"], nails: ["natural"], makeup: ["none"], shades: ["none"] },
+        stickers: [], packs: 0,
+        squishies: [], freeSquishyClaimed: false,
+        completed: {}, missed: [], trophies: [], typeMode: false
       };
     }
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return {
-        active: "avery",
-        profiles: {
-          avery: createDefaultProfile("Avery", "unicorn", 2),
-          payton: createDefaultProfile("Payton", "owl", 3)
-        }
-      };
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      return { active: "avery", coopGoal: 50, profiles: { avery: createDefaultProfile("Avery", "unicorn", 2), payton: createDefaultProfile("Payton", "owl", 3) } };
     }
 
     let appState = loadState();
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); pushToCloud(); }
     function getProfile() {
-      return appState.profiles[appState.active];
+      const p = appState.profiles[appState.active];
+      if (!p.glam) p.glam = { hair: "none", nails: "natural", makeup: "none", shades: "none" };
+      if (!p.ownedGlam) p.ownedGlam = { hair: ["none"], nails: ["natural"], makeup: ["none"], shades: ["none"] };
+      return p;
     }
 
-    // ---------- UI Rendering ----------
-    function switchProfile(id) {
-      appState.active = id;
-      saveState();
-      updateHeader();
-      renderWorlds();
-      renderShop();
-      renderTrophies();
-      document.getElementById("speedBest").textContent = getProfile().speedBest;
+    function getWorldStarsEarned(worldGrade) { const p = getProfile(), w = WORLDS.find(x => x.grade === worldGrade); return w ? w.levels.reduce((s, l) => s + ((p.completed && p.completed[l.id]) || 0), 0) : 0; }
+    function isWorldUnlocked(worldGrade) { const p = getProfile(); return worldGrade <= p.startGrade || getWorldStarsEarned(worldGrade - 1) >= STARS_TO_UNLOCK_NEXT_WORLD; }
+    function refreshAllViews() { updateHeader(); renderWorlds(); renderGlam(); renderSquishies(); renderStickers(); renderShop(); renderTrophies(); renderParent(); }
+
+    // ---------- UI Functions ----------
+    window.switchProfile = function(id) {
+      appState.active = id; saveState(); refreshAllViews();
+      document.getElementById("speedBest").textContent = getProfile().speedBest || 0;
       document.getElementById("speedGradeSelect").value = String(getProfile().startGrade);
-      switchTab("worlds");
-    }
+      window.switchTab("worlds");
+    };
 
     function updateHeader() {
       const p = getProfile();
-      document.body.setAttribute("data-theme", p.theme);
+      document.body.setAttribute("data-theme", p.theme || "default");
       document.getElementById("btnProfileAvery").classList.toggle("active", appState.active === "avery");
       document.getElementById("btnProfilePayton").classList.toggle("active", appState.active === "payton");
-      document.getElementById("playerSubtitle").textContent =
-        p.startGrade === 3 ? "3rd–5th Grade Explorer" : "2nd–5th Grade Explorer";
-
-      const av = AVATARS.find(a => a.id === p.avatar) || AVATARS[0];
-      const ac = ACCESSORIES.find(a => a.id === p.accessory);
+      document.getElementById("playerRank").textContent = getRank(p.points || 0);
+      const av = AVATARS.find(a => a.id === p.avatar) || AVATARS[0], ac = ACCESSORIES.find(a => a.id === p.accessory);
       document.getElementById("headerAvatarEmoji").textContent = av.emoji;
       document.getElementById("headerAccessory").textContent = ac && ac.id !== "none" ? ac.emoji : "";
+      document.getElementById("statStars").textContent = p.stars || 0;
+      document.getElementById("statPoints").textContent = p.points || 0;
+      document.getElementById("statStreak").textContent = p.streak || 0;
+      document.getElementById("freezeIcon").style.opacity = (p.lastFreezeWeek === weekKey()) ? "0.25" : "1";
+      document.getElementById("soundToggleBtn").textContent = p.muted ? "🔇" : "🔊";
+      document.getElementById("typeModeToggle").checked = !!p.typeMode;
+      const packs = p.packs || 0;
+      document.getElementById("packBadge").textContent = packs > 0 ? `(${packs})` : "";
+      document.getElementById("freeSquishyBadge").textContent = !p.freeSquishyClaimed ? "🎁" : "";
 
-      document.getElementById("statStars").textContent = p.stars;
-      document.getElementById("statPoints").textContent = p.points;
-      document.getElementById("statStreak").textContent = p.streak;
-      document.getElementById("freePlayToggle").checked = p.freePlay;
-      document.getElementById("typeModeToggle").checked = p.typeMode;
+      const totalTeam = (appState.profiles.avery.stars || 0) + (appState.profiles.payton.stars || 0), goal = appState.coopGoal || 50;
+      document.getElementById("coopLabel").textContent = `${totalTeam} / ${goal} ⭐`;
+      document.getElementById("coopBar").style.width = Math.min(100, (totalTeam / goal) * 100) + "%";
+
+      const banner = document.getElementById("dailyBanner");
+      if (p.lastDailyBonus !== todayStr()) { banner.textContent = `🎁 Daily Practice Bonus ready for ${p.name}: finish 1 level today for +3 stars & 1 Sticker Pack!`; banner.classList.remove("hidden"); }
+      else banner.classList.add("hidden");
     }
 
-    function switchTab(tab) {
-      ["worlds", "speed", "shop", "trophies", "quiz", "results"].forEach(id => {
-        document.getElementById("view-" + id).classList.add("hidden");
-      });
-      ["worlds", "speed", "shop", "trophies"].forEach(id => {
-        document.getElementById("nav-" + id).classList.remove("active");
-      });
-      document.getElementById("view-" + tab).classList.remove("hidden");
-      const navEl = document.getElementById("nav-" + tab);
-      if (navEl) navEl.classList.add("active");
-
-      if (tab === "worlds") renderWorlds();
-      if (tab === "shop") renderShop();
-      if (tab === "trophies") renderTrophies();
-      if (tab === "speed") {
-        document.getElementById("speedBest").textContent = getProfile().speedBest;
-      }
+    window.switchTab = function(tab) {
+      ["worlds","speed","glam","squishies","stickers","shop","trophies","parent","quiz","results"].forEach(id => document.getElementById("view-"+id).classList.add("hidden"));
+      ["worlds","speed","glam","squishies","stickers","shop","trophies","parent"].forEach(id => document.getElementById("nav-"+id).classList.remove("active"));
+      document.getElementById("view-"+tab).classList.remove("hidden");
+      const navEl = document.getElementById("nav-"+tab); if (navEl) navEl.classList.add("active");
+      if (tab==="worlds") renderWorlds();
+      if (tab==="glam") renderGlam();
+      if (tab==="squishies") renderSquishies();
+      if (tab==="stickers") renderStickers();
+      if (tab==="shop") renderShop();
+      if (tab==="trophies") renderTrophies();
+      if (tab==="parent") renderParent();
+      if (tab==="speed") document.getElementById("speedBest").textContent = getProfile().speedBest || 0;
       stopTimer();
-    }
+    };
+    window.toggleTypeMode = function() { getProfile().typeMode = document.getElementById("typeModeToggle").checked; saveState(); };
 
-    function toggleFreePlay() {
-      getProfile().freePlay = document.getElementById("freePlayToggle").checked;
-      saveState();
-      renderWorlds();
+    // ---------- Glam Studio ----------
+    function renderGlamCategory(gridId, categoryKey, items) {
+      const p = getProfile(), g = document.getElementById(gridId); g.innerHTML = "";
+      items.forEach(item => {
+        const owned = p.ownedGlam[categoryKey].includes(item.id);
+        const equipped = p.glam[categoryKey] === item.id;
+        const div = document.createElement("div");
+        div.className = "shop-item" + (equipped ? " selected" : "");
+        div.innerHTML = `<div class="swatch" style="background:${item.color};"></div><div class="shop-name">${item.name}</div><div class="shop-price">${equipped ? "On ✨" : owned ? "Wear" : "💎 " + item.cost}</div>`;
+        div.onclick = () => {
+          if (owned) p.glam[categoryKey] = item.id;
+          else if ((p.points || 0) >= item.cost) {
+            p.points -= item.cost;
+            p.ownedGlam[categoryKey].push(item.id);
+            p.glam[categoryKey] = item.id;
+            sfxFanfare();
+          } else { alert(`Need ${item.cost} pts! Keep practicing math to earn more.`); return; }
+          saveState(); updateHeader(); renderGlam();
+        };
+        g.appendChild(div);
+      });
     }
-    function toggleTypeMode() {
-      getProfile().typeMode = document.getElementById("typeModeToggle").checked;
-      saveState();
-    }
-
-    function isWorldUnlocked(worldGrade) {
+    function renderGlam() {
       const p = getProfile();
-      if (p.freePlay) return true;
-      if (worldGrade <= p.startGrade) return true;
-      // Unlock next world when previous world's boss OR at least 2 levels are completed
-      const prevWorld = WORLDS.find(w => w.grade === worldGrade - 1);
-      if (!prevWorld) return true;
-      const doneCount = prevWorld.levels.filter(l => (p.completed[l.id] || 0) > 0).length;
-      return doneCount >= 2;
+      document.getElementById("glamPtsBalance").textContent = p.points || 0;
+      document.getElementById("glamCharName").textContent = `${p.name}'s Look`;
+      document.getElementById("glamSvgContainer").innerHTML = buildGlamSVG(p, "glam-svg");
+      renderGlamCategory("glamHairGrid", "hair", GLAM_HAIR);
+      renderGlamCategory("glamNailGrid", "nails", GLAM_NAILS);
+      renderGlamCategory("glamMakeupGrid", "makeup", GLAM_MAKEUP);
+      renderGlamCategory("glamShadesGrid", "shades", GLAM_SHADES);
     }
 
+    // ---------- Squishy Storefront ----------
+    function renderSquishies() {
+      const p = getProfile(); if (!p.squishies) p.squishies = [];
+      document.getElementById("squishyPtsBalance").textContent = p.points || 0;
+      document.getElementById("grandOpeningBox").classList.toggle("hidden", !!p.freeSquishyClaimed);
+      const g = document.getElementById("squishyGrid"); g.innerHTML = "";
+      SQUISHIES.forEach(s => {
+        const owned = p.squishies.includes(s.id);
+        const div = document.createElement("div"); div.className = "shop-item" + (owned ? " owned-squishy" : "");
+        div.innerHTML = `<div class="shop-emoji" id="sq-${s.id}">${s.emoji}</div><div class="shop-name">${s.name}</div><div class="shop-sub">${s.desc}</div><div class="shop-price">${owned ? "Tap to Squish! ✨" : "💎 " + s.cost + " pts"}</div>`;
+        div.onclick = () => {
+          if (owned) { const el = document.getElementById("sq-"+s.id); el.classList.remove("squishing"); void el.offsetWidth; el.classList.add("squishing"); sfxSquish(); }
+          else if ((p.points||0) >= s.cost) { p.points -= s.cost; p.squishies.push(s.id); sfxFanfare(); launchConfetti(); saveState(); updateHeader(); renderSquishies(); showRevealModal("🎉 New Squishy Bought!", s.emoji, s.name, "Tap it anytime on your shelf to squeeze & jiggle!"); }
+          else alert(`Need ${s.cost} pts (you have ${p.points||0} pts).`);
+        };
+        g.appendChild(div);
+      });
+    }
+    window.claimFreeSquishy = function() {
+      const p = getProfile(); if (p.freeSquishyClaimed) return;
+      p.freeSquishyClaimed = true; if (!p.squishies) p.squishies = [];
+      const won = pick(SQUISHIES); if (!p.squishies.includes(won.id)) p.squishies.push(won.id);
+      sfxFanfare(); sfxSquish(); launchConfetti(); saveState(); updateHeader(); renderSquishies();
+      showRevealModal("🎁 Grand Opening Surprise!", won.emoji, won.name, "You unwrapped a FREE squishy! Tap it to squeeze it!");
+    };
+    function showRevealModal(title, emoji, name, sub) {
+      document.getElementById("revealTitle").textContent = title;
+      document.getElementById("revealEmoji").textContent = emoji;
+      document.getElementById("revealName").textContent = name;
+      document.getElementById("revealSub").textContent = sub || "";
+      document.getElementById("stickerModal").classList.add("open");
+    }
+    window.closeStickerModal = () => document.getElementById("stickerModal").classList.remove("open");
+
+    // ---------- Worlds ----------
     function renderWorlds() {
-      const p = getProfile();
-      const grid = document.getElementById("worldGrid");
-      grid.innerHTML = "";
-
+      const p = getProfile(), grid = document.getElementById("worldGrid"); grid.innerHTML = "";
       WORLDS.forEach(world => {
-        const unlocked = isWorldUnlocked(world.grade);
-        const card = document.createElement("div");
-        card.className = "world-card" + (unlocked ? "" : " locked");
-
-        card.innerHTML = `
-          <div class="world-title">
-            <span>${world.title}</span>
-            <span>${unlocked ? "🔓" : "🔒"}</span>
-          </div>
-          <p class="world-sub">${world.sub}</p>
-        `;
-
-        const list = document.createElement("div");
-        list.className = "level-list";
-
+        const unlocked = isWorldUnlocked(world.grade), earned = getWorldStarsEarned(world.grade), totalAvail = world.levels.length*3, prevEarned = world.grade>p.startGrade?getWorldStarsEarned(world.grade-1):0;
+        const card = document.createElement("div"); card.className = "world-card" + (unlocked?"":" locked");
+        const badgeHtml = unlocked ? `<div class="world-progress">⭐ ${earned} / ${totalAvail} stars earned</div>` : `<div class="world-progress locked-badge">🔒 Need ${STARS_TO_UNLOCK_NEXT_WORLD} stars in Grade ${world.grade-1} (${prevEarned}/${STARS_TO_UNLOCK_NEXT_WORLD})</div>`;
+        card.innerHTML = `<div class="world-title"><span>${world.title}</span><span>${unlocked?"🔓":"🔒"}</span></div><p class="world-sub">${world.sub}</p>${badgeHtml}`;
+        const list = document.createElement("div"); list.className = "level-list";
         world.levels.forEach(lvl => {
-          const stars = p.completed[lvl.id] || 0;
-          const btn = document.createElement("button");
-          btn.className = "level-btn" + (lvl.boss ? " boss" : "") + (lvl.special ? " special-test" : "");
-          btn.disabled = !unlocked;
-          btn.onclick = () => startLevel(world.grade, lvl);
-
-          const starStr = stars > 0 ? "⭐".repeat(stars) + "☆".repeat(3 - stars) : "Play →";
-          btn.innerHTML = `<span>${lvl.name}</span><span class="level-stars">${starStr}</span>`;
+          const stars = (p.completed&&p.completed[lvl.id])||0, btn = document.createElement("button");
+          btn.className = "level-btn"+(lvl.boss?" boss":"")+(lvl.special?" special-test":"")+(lvl.word?" word-prob":"")+(lvl.hc?" hc-level":"");
+          btn.disabled = !unlocked; btn.onclick = () => startLevel(world.grade, lvl);
+          btn.innerHTML = `<span>${lvl.name}</span><span class="level-stars">${stars>0?"⭐".repeat(stars)+"☆".repeat(3-stars):"Play →"}</span>`;
           list.appendChild(btn);
         });
-
-        card.appendChild(list);
-        grid.appendChild(card);
+        card.appendChild(list); grid.appendChild(card);
       });
     }
 
     // ---------- Quiz Engine ----------
-    let session = null;
-    let timerInterval = null;
-
-    function startLevel(grade, lvl) {
-      session = {
-        mode: "level",
-        grade,
-        level: lvl,
-        index: 0,
-        total: lvl.count,
-        correct: 0,
-        currentQ: null,
-        answered: false
-      };
-      openQuizUI(lvl.name, false);
+    let session = null, timerInterval = null;
+    function startLevel(grade, lvl) { session={mode:"level",grade,level:lvl,index:0,total:lvl.count,correct:0,currentQ:null,answered:false}; openQuizUI(lvl.name,false); loadQuestion(); }
+    window.startSpeedRound = function() {
+      const gradeVal=document.getElementById("speedGradeSelect").value, timed=document.getElementById("speedTimerToggle").checked;
+      session={mode:"speed",gradeVal,timed,timeLeft:60,index:0,total:timed?999:10,correct:0,currentQ:null,answered:false};
+      openQuizUI("⚡ Speed Round",timed);
+      if(timed){document.getElementById("timerText").textContent="60";timerInterval=setInterval(()=>{session.timeLeft--;document.getElementById("timerText").textContent=session.timeLeft;if(session.timeLeft<=0){stopTimer();finishSession();}},1000);}
       loadQuestion();
+    };
+    function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
+    function openQuizUI(title,showTimer){["worlds","speed","glam","squishies","stickers","shop","trophies","parent","results"].forEach(id=>document.getElementById("view-"+id).classList.add("hidden"));document.getElementById("view-quiz").classList.remove("hidden");document.getElementById("quizTitle").textContent=title;document.getElementById("timerPill").classList.toggle("hidden",!showTimer);}
+    function getSpeedQuestion(gv){if(gv==="2")return pick([()=>genAddSub(100),genMakeTenDoubles,genMoney,genPlaceValue,genCompare3Digit])();if(gv==="3")return pick([()=>genMult(10),()=>genDiv(10),genFactFamily,genRatioTable,genRound])();if(gv==="4")return pick([genMultiMult,genFactorsMultiples,genFracToDecimal,genAreaPerim,genFracTest4])();if(gv==="5")return pick([genMentalMath5,genDecimals,genUnlikeFractions,genPEMDAS,genVolume])();if(gv==="6")return pick([genExponents,genPercent,genIntegers])();return pick([()=>genAddSub(100),()=>genMult(10),genFracTest4,genPEMDAS,genUnitConversions])();}
+    function loadQuestion(){
+      session.answered=false; const q=session.mode==="speed"?getSpeedQuestion(session.gradeVal):session.level.gen(); session.currentQ=q;
+      document.getElementById("questionText").textContent=q.q;
+      document.getElementById("questionCounter").textContent=session.mode==="speed"&&session.timed?`Question ${session.index+1}`:`Question ${session.index+1} of ${session.total}`;
+      document.getElementById("quizScoreText").textContent=`Score: ${session.correct}`;
+      document.getElementById("quizProgress").style.width=(session.mode==="speed"&&session.timed?Math.min(100,((60-session.timeLeft)/60)*100):(session.index/session.total)*100)+"%";
+      document.getElementById("feedbackBox").className="feedback-box"; document.getElementById("hintText").classList.add("hidden"); document.getElementById("hintBtn").classList.add("hidden"); document.getElementById("nextBtn").classList.add("hidden");
+      const nonNum=["<",">","=","Even","Odd","Prime","Composite","Equal","Cannot tell"].includes(q.ans)||q.ans.startsWith("$")||q.ans.endsWith("¢")||q.q.includes("Which fraction");
+      const useInput=getProfile().typeMode&&session.mode==="level"&&!nonNum;
+      document.getElementById("choicesGrid").classList.toggle("hidden",useInput); document.getElementById("inputArea").classList.toggle("hidden",!useInput);
+      if(useInput){document.getElementById("answerInput").value="";document.getElementById("submitInputBtn").disabled=false;}
+      else{const grid=document.getElementById("choicesGrid");grid.innerHTML="";q.choices.forEach(c=>{const btn=document.createElement("button");btn.className="choice-btn";btn.textContent=c;btn.onclick=()=>checkAnswer(c,btn);grid.appendChild(btn);});}
     }
-
-    function startSpeedRound() {
-      const gradeVal = document.getElementById("speedGradeSelect").value;
-      const timed = document.getElementById("speedTimerToggle").checked;
-      session = {
-        mode: "speed",
-        gradeVal,
-        timed,
-        timeLeft: 60,
-        index: 0,
-        total: timed ? 999 : 10,
-        correct: 0,
-        currentQ: null,
-        answered: false
-      };
-      openQuizUI("⚡ Speed Round", timed);
-      if (timed) {
-        document.getElementById("timerText").textContent = "60";
-        timerInterval = setInterval(() => {
-          session.timeLeft--;
-          document.getElementById("timerText").textContent = session.timeLeft;
-          if (session.timeLeft <= 0) {
-            stopTimer();
-            finishSession();
-          }
-        }, 1000);
-      }
-      loadQuestion();
+    window.padKey=function(k){if(session.answered)return;const inp=document.getElementById("answerInput");if(k==="del")inp.value=inp.value.slice(0,-1);else inp.value+=k;};
+    window.submitInputAnswer=function(){const val=document.getElementById("answerInput").value.trim();if(!val||session.answered)return;document.getElementById("submitInputBtn").disabled=true;checkAnswer(val,null);};
+    function checkAnswer(chosen,clickedBtn){
+      if(session.answered)return;session.answered=true;const p=getProfile(),isRight=String(chosen).trim()===String(session.currentQ.ans).trim();
+      document.querySelectorAll(".choice-btn").forEach(b=>{b.disabled=true;if(b.textContent===String(session.currentQ.ans))b.classList.add("correct");});
+      const fb=document.getElementById("feedbackBox"),msg=document.getElementById("feedbackMsg");
+      if(isRight){sfxCorrect();session.correct++;p.streak=(p.streak||0)+1;if(p.streak>(p.bestStreak||0))p.bestStreak=p.streak;p.points=(p.points||0)+10+(p.streak>=3?5:0);fb.className="feedback-box ok";msg.textContent=pick(["Awesome job! 🎉","You nailed it! ⭐","Super smart! 🚀","Correct! Keep going! 💪"]);if(p.streak===5)awardTrophy("streak_5");if(p.streak===10)awardTrophy("streak_10");}
+      else{sfxWrong();if(clickedBtn)clickedBtn.classList.add("wrong");const wk=weekKey();if((p.streak||0)>=3&&p.lastFreezeWeek!==wk){p.lastFreezeWeek=wk;fb.className="feedback-box bad";msg.textContent=`🧊 Streak Freeze saved your ${p.streak} streak! Answer: ${session.currentQ.ans}.`;}else{p.streak=0;fb.className="feedback-box bad";msg.textContent=`Not quite! Answer: ${session.currentQ.ans}.`;}if(!Array.isArray(p.missed))p.missed=[];p.missed.unshift({q:session.currentQ.q,chosen:String(chosen),ans:String(session.currentQ.ans),levelName:session.mode==="level"?session.level.name:"Speed Round",date:todayStr()});if(p.missed.length>25)p.missed.pop();document.getElementById("hintBtn").classList.remove("hidden");}
+      saveState();updateHeader();document.getElementById("nextBtn").classList.remove("hidden");
     }
-
-    function stopTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
-
-    function openQuizUI(title, showTimer) {
-      ["worlds", "speed", "shop", "trophies", "results"].forEach(id => {
-        document.getElementById("view-" + id).classList.add("hidden");
-      });
-      document.getElementById("view-quiz").classList.remove("hidden");
-      document.getElementById("quizTitle").textContent = title;
-      document.getElementById("timerPill").classList.toggle("hidden", !showTimer);
-    }
-
-    function getSpeedQuestion(gradeVal) {
-      if (gradeVal === "2") return pick([() => genAddSub(100), genSkipCount, genPlaceValue])();
-      if (gradeVal === "3") return pick([() => genMult(10), () => genDiv(10), genRound, genFracIntro])();
-      if (gradeVal === "4") return pick([genMultiMult, genDiv4, genAreaPerim, genFracTest4])();
-      if (gradeVal === "5") return pick([genDecimals, genPEMDAS, genVolume, genFracTest4])();
-      if (gradeVal === "6") return pick([genExponents, genPercent, genIntegers])();
-      return pick([() => genAddSub(100), () => genMult(10), genFracTest4, genPEMDAS])();
-    }
-
-    function loadQuestion() {
-      session.answered = false;
-      const q = session.mode === "speed" ? getSpeedQuestion(session.gradeVal) : session.level.gen();
-      session.currentQ = q;
-
-      document.getElementById("questionText").textContent = q.q;
-      document.getElementById("questionCounter").textContent =
-        session.mode === "speed" && session.timed
-          ? `Question ${session.index + 1}`
-          : `Question ${session.index + 1} of ${session.total}`;
-      document.getElementById("quizScoreText").textContent = `Score: ${session.correct}`;
-
-      const pct = session.mode === "speed" && session.timed
-        ? Math.min(100, ((60 - session.timeLeft) / 60) * 100)
-        : (session.index / session.total) * 100;
-      document.getElementById("quizProgress").style.width = pct + "%";
-
-      document.getElementById("feedbackBox").className = "feedback-box";
-      document.getElementById("hintText").classList.add("hidden");
-      document.getElementById("hintBtn").classList.add("hidden");
-      document.getElementById("nextBtn").classList.add("hidden");
-
-      const useInput = getProfile().typeMode && session.mode === "level" && !q.q.includes("Which fraction");
-      document.getElementById("choicesGrid").classList.toggle("hidden", useInput);
-      document.getElementById("inputArea").classList.toggle("hidden", !useInput);
-
-      if (useInput) {
-        document.getElementById("answerInput").value = "";
-        document.getElementById("submitInputBtn").disabled = false;
+    window.showHint=function(){const h=document.getElementById("hintText");h.textContent=session.currentQ.hint;h.classList.remove("hidden");};
+    window.nextQuestion=function(){session.index++;if(session.mode==="level"&&session.index>=session.total)finishSession();else if(session.mode==="speed"&&!session.timed&&session.index>=session.total)finishSession();else loadQuestion();};
+    window.exitQuiz=function(){stopTimer();window.switchTab("worlds");};
+    function awardTrophy(id){const p=getProfile();if(!p.trophies)p.trophies=[];if(!p.trophies.includes(id))p.trophies.push(id);}
+    function finishSession(){
+      stopTimer();const p=getProfile();document.getElementById("view-quiz").classList.add("hidden");document.getElementById("view-results").classList.remove("hidden");
+      const stage=document.getElementById("resAvatarStage");
+      stage.innerHTML=buildGlamSVG(p,"");
+      stage.firstElementChild.style.width="125px"; stage.firstElementChild.style.height="125px";
+      stage.className="res-avatar-stage";
+      const dailyEl=document.getElementById("resDailyBonus"),packEl=document.getElementById("resPackBonus");dailyEl.classList.add("hidden");packEl.classList.add("hidden");
+      let earnedStars=0,earnedPack=false;
+      if(session.mode==="level"){
+        const pct=session.correct/session.total; earnedStars=pct>=0.9?3:pct>=0.7?2:pct>=0.4?1:0;
+        const prev=(p.completed&&p.completed[session.level.id])||0; if(!p.completed)p.completed={};
+        if(earnedStars>prev){p.stars+=(earnedStars-prev);p.completed[session.level.id]=earnedStars;}else if(earnedStars>0)p.stars+=1;
+        if(earnedStars>=1)awardTrophy("first_win"); if(earnedStars>=2&&session.level.boss)awardTrophy("boss_slayer"); if(earnedStars>=2&&session.level.trophy)awardTrophy(session.level.trophy);
+        if(earnedStars===3){p.packs=(p.packs||0)+1;earnedPack=true;stage.classList.add(pick(["dance-bounce","dance-spin","dance-wiggle","dance-disco"]));document.getElementById("resTitle").textContent=pick(["3 Stars! Victory Dance! 🎉","Unstoppable! 🌟","Superstar Dance! 💃"]);sfxFanfare();}
+        else{stage.classList.add("dance-gentle");document.getElementById("resTitle").textContent=earnedStars>=2?"Level Complete!":"Nice Practice!";}
+        if(p.lastDailyBonus!==todayStr()){p.lastDailyBonus=todayStr();p.stars+=3;p.packs=(p.packs||0)+1;earnedPack=true;awardTrophy("daily_champ");dailyEl.textContent="🎁 Daily Practice Bonus: +3 Stars & +1 Sticker Pack!";dailyEl.classList.remove("hidden");}
+        if(earnedPack){packEl.textContent="✨ You earned a Mystery Sticker Pack! Go open it!";packEl.classList.remove("hidden");}
+        document.getElementById("resStars").textContent="⭐".repeat(earnedStars)+"☆".repeat(3-earnedStars);
+        document.getElementById("resSummary").textContent=`You got ${session.correct} out of ${session.total} right!`;
+        document.getElementById("resRewards").textContent=`Stars: ${p.stars} • Points: ${p.points}`;
       } else {
-        const grid = document.getElementById("choicesGrid");
-        grid.innerHTML = "";
-        q.choices.forEach(choice => {
-          const btn = document.createElement("button");
-          btn.className = "choice-btn";
-          btn.textContent = choice;
-          btn.onclick = () => checkAnswer(choice, btn);
-          grid.appendChild(btn);
-        });
+        earnedStars=Math.floor(session.correct/5);p.stars+=earnedStars;if(session.correct>(p.speedBest||0))p.speedBest=session.correct;if(session.correct>=10)awardTrophy("speed_star");
+        stage.classList.add(session.correct>=5?"dance-bounce":"dance-gentle");
+        document.getElementById("resTitle").textContent="Speed Round Done!";
+        document.getElementById("resStars").textContent=earnedStars>0?"⭐".repeat(Math.min(5,earnedStars)):"⚡";
+        document.getElementById("resSummary").textContent=`You answered ${session.correct} correctly!`;
+        document.getElementById("resRewards").textContent=`+${earnedStars} bonus stars • Personal Best: ${p.speedBest}`;
       }
+      document.getElementById("resOpenPackBtn").classList.toggle("hidden",(p.packs||0)<=0);
+      saveState();updateHeader();if(earnedStars>=2||session.correct>=5)launchConfetti();
     }
+    window.retryLast=function(){if(session.mode==="level")startLevel(session.grade,session.level);else window.startSpeedRound();};
 
-    function padKey(k) {
-      if (session.answered) return;
-      const inp = document.getElementById("answerInput");
-      if (k === "del") inp.value = inp.value.slice(0, -1);
-      else inp.value += k;
-    }
-
-    function submitInputAnswer() {
-      const val = document.getElementById("answerInput").value.trim();
-      if (!val || session.answered) return;
-      document.getElementById("submitInputBtn").disabled = true;
-      checkAnswer(val, null);
-    }
-
-    function checkAnswer(chosen, clickedBtn) {
-      if (session.answered) return;
-      session.answered = true;
-      const p = getProfile();
-      const isRight = String(chosen).trim() === String(session.currentQ.ans).trim();
-
-      document.querySelectorAll(".choice-btn").forEach(b => {
-        b.disabled = true;
-        if (b.textContent === String(session.currentQ.ans)) b.classList.add("correct");
-      });
-
-      const fb = document.getElementById("feedbackBox");
-      const msg = document.getElementById("feedbackMsg");
-
-      if (isRight) {
-        session.correct++;
-        p.streak++;
-        if (p.streak > p.bestStreak) p.bestStreak = p.streak;
-        p.points += 10 + (p.streak >= 3 ? 5 : 0);
-        fb.className = "feedback-box ok";
-        msg.textContent = pick(["Awesome job! 🎉", "You nailed it! ⭐", "Super smart! 🚀", "Correct! Keep going! 💪"]);
-        if (p.streak === 5) awardTrophy("streak_5");
-        if (p.streak === 10) awardTrophy("streak_10");
-        if (p.points >= 500) awardTrophy("century");
-      } else {
-        if (clickedBtn) clickedBtn.classList.add("wrong");
-        p.streak = 0;
-        fb.className = "feedback-box bad";
-        msg.textContent = `Not quite! The answer is ${session.currentQ.ans}.`;
-        document.getElementById("hintBtn").classList.remove("hidden");
-      }
-
-      saveState();
-      updateHeader();
-      document.getElementById("nextBtn").classList.remove("hidden");
-    }
-
-    function showHint() {
-      const h = document.getElementById("hintText");
-      h.textContent = session.currentQ.hint;
-      h.classList.remove("hidden");
-    }
-
-    function nextQuestion() {
-      session.index++;
-      if (session.mode === "level" && session.index >= session.total) {
-        finishSession();
-      } else if (session.mode === "speed" && !session.timed && session.index >= session.total) {
-        finishSession();
-      } else {
-        loadQuestion();
-      }
-    }
-
-    function exitQuiz() {
-      stopTimer();
-      switchTab("worlds");
-    }
-
-    function awardTrophy(id) {
-      const p = getProfile();
-      if (!p.trophies.includes(id)) p.trophies.push(id);
-    }
-
-    function finishSession() {
-      stopTimer();
-      const p = getProfile();
-      document.getElementById("view-quiz").classList.add("hidden");
-      document.getElementById("view-results").classList.remove("hidden");
-
-      let earnedStars = 0;
-      if (session.mode === "level") {
-        const pct = session.correct / session.total;
-        earnedStars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
-        const prev = p.completed[session.level.id] || 0;
-        if (earnedStars > prev) {
-          p.stars += (earnedStars - prev);
-          p.completed[session.level.id] = earnedStars;
-        } else if (earnedStars > 0) {
-          p.stars += 1; // Replay bonus star!
-        }
-
-        if (earnedStars >= 1) awardTrophy("first_win");
-        if (earnedStars >= 2 && session.level.boss) awardTrophy("boss_slayer");
-        if (earnedStars >= 2 && session.level.trophy) awardTrophy(session.level.trophy);
-
-        document.getElementById("resTitle").textContent = earnedStars >= 2 ? "Level Complete!" : "Nice Practice!";
-        document.getElementById("resStars").textContent = "⭐".repeat(earnedStars) + "☆".repeat(3 - earnedStars);
-        document.getElementById("resSummary").textContent = `You got ${session.correct} out of ${session.total} right!`;
-        document.getElementById("resRewards").textContent = `Stars balance: ${p.stars} • Points: ${p.points}`;
-      } else {
-        earnedStars = Math.floor(session.correct / 5);
-        p.stars += earnedStars;
-        if (session.correct > p.speedBest) p.speedBest = session.correct;
-        if (session.correct >= 10) awardTrophy("speed_star");
-        document.getElementById("resTitle").textContent = "Speed Round Done!";
-        document.getElementById("resStars").textContent = earnedStars > 0 ? "⭐".repeat(Math.min(5, earnedStars)) : "⚡";
-        document.getElementById("resSummary").textContent = `You answered ${session.correct} correctly!`;
-        document.getElementById("resRewards").textContent = `+${earnedStars} bonus stars • Personal Best: ${p.speedBest}`;
-      }
-
-      saveState();
-      updateHeader();
-      if (earnedStars >= 2 || session.correct >= 5) launchConfetti();
-    }
-
-    function retryLast() {
-      if (session.mode === "level") startLevel(session.grade, session.level);
-      else startSpeedRound();
-    }
-
-    // ---------- Shop & Trophies ----------
-    function renderShop() {
-      const p = getProfile();
-      const ag = document.getElementById("avatarGrid");
-      ag.innerHTML = "";
-      AVATARS.forEach(a => {
-        const div = document.createElement("div");
-        div.className = "shop-item" + (p.avatar === a.id ? " selected" : "");
-        div.innerHTML = `<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${p.avatar === a.id ? "Equipped" : "Free"}</div>`;
-        div.onclick = () => { p.avatar = a.id; saveState(); updateHeader(); renderShop(); };
-        ag.appendChild(div);
-      });
-
-      const acg = document.getElementById("accessoryGrid");
-      acg.innerHTML = "";
-      ACCESSORIES.forEach(a => {
-        const owned = p.ownedAccessories.includes(a.id);
-        const div = document.createElement("div");
-        div.className = "shop-item" + (p.accessory === a.id ? " selected" : "");
-        div.innerHTML = `<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${p.accessory === a.id ? "Equipped" : owned ? "Owned" : "⭐ " + a.cost}</div>`;
-        div.onclick = () => {
-          if (owned) p.accessory = a.id;
-          else if (p.stars >= a.cost) {
-            p.stars -= a.cost;
-            p.ownedAccessories.push(a.id);
-            p.accessory = a.id;
-            awardTrophy("shopper");
-          } else {
-            alert(`Need ${a.cost} stars! Keep practicing to earn more.`);
-            return;
-          }
-          saveState(); updateHeader(); renderShop();
-        };
-        acg.appendChild(div);
-      });
-
-      const tg = document.getElementById("themeGrid");
-      tg.innerHTML = "";
-      THEMES.forEach(t => {
-        const owned = p.ownedThemes.includes(t.id);
-        const div = document.createElement("div");
-        div.className = "shop-item" + (p.theme === t.id ? " selected" : "");
-        div.innerHTML = `<div class="shop-emoji">${t.emoji}</div><div class="shop-name">${t.name}</div><div class="shop-price">${p.theme === t.id ? "Active" : owned ? "Owned" : "⭐ " + t.cost}</div>`;
-        div.onclick = () => {
-          if (owned) p.theme = t.id;
-          else if (p.stars >= t.cost) {
-            p.stars -= t.cost;
-            p.ownedThemes.push(t.id);
-            p.theme = t.id;
-            awardTrophy("shopper");
-          } else {
-            alert(`Need ${t.cost} stars! Keep practicing to earn more.`);
-            return;
-          }
-          saveState(); updateHeader(); renderShop();
-        };
-        tg.appendChild(div);
-      });
-    }
-
-    function renderTrophies() {
-      const p = getProfile();
-      const g = document.getElementById("trophyGrid");
-      g.innerHTML = "";
-      TROPHIES.forEach(t => {
-        const unlocked = p.trophies.includes(t.id);
-        const div = document.createElement("div");
-        div.className = "shop-item" + (unlocked ? " selected" : "");
-        div.style.opacity = unlocked ? "1" : "0.45";
-        div.innerHTML = `<div class="shop-emoji">${unlocked ? t.emoji : "🔒"}</div><div class="shop-name">${t.name}</div><div class="shop-price">${t.desc}</div>`;
+    // ---------- Stickers Album ----------
+    function renderStickers() {
+      const p = getProfile(), packs = p.packs||0, ownedCount = (p.stickers||[]).length;
+      document.getElementById("stickerProgressLabel").textContent = `${ownedCount} / ${STICKERS.length} Collected`;
+      document.getElementById("stickerProgressBar").style.width = `${(ownedCount/STICKERS.length)*100}%`;
+      document.getElementById("openPackBanner").classList.toggle("hidden", packs<=0);
+      document.getElementById("packsCount").textContent = packs;
+      const g = document.getElementById("stickerGrid"); g.innerHTML = "";
+      STICKERS.forEach(s => {
+        const owned = (p.stickers||[]).includes(s.id);
+        const div = document.createElement("div"); div.className = "shop-item"+(owned?" selected":""); div.style.opacity = owned?"1":"0.4";
+        div.innerHTML = `<div class="shop-emoji">${owned?s.emoji:"❓"}</div><div class="shop-name">${owned?s.name:"Locked"}</div>`;
         g.appendChild(div);
       });
     }
+    window.openStickerPack = function() {
+      const p = getProfile(); if ((p.packs||0)<=0) return;
+      p.packs--; if (!p.stickers) p.stickers=[];
+      const locked = STICKERS.filter(s => !p.stickers.includes(s.id)), won = locked.length>0?pick(locked):pick(STICKERS);
+      if (!p.stickers.includes(won.id)) p.stickers.push(won.id);
+      sfxFanfare(); launchConfetti(); showRevealModal("✨ New Sticker Unlocked!", won.emoji, won.name, "Added to your Sticker Album!");
+      saveState(); updateHeader(); renderStickers();
+    };
 
-    function resetCurrentProfile() {
-      const id = appState.active;
+    // ---------- Shop, Trophies & Parent ----------
+    function renderShop() {
       const p = getProfile();
-      if (!confirm(`Reset all stars, points, and progress for ${p.name}?`)) return;
-      appState.profiles[id] = createDefaultProfile(p.name, p.avatar, p.startGrade);
-      saveState();
-      updateHeader();
-      renderTrophies();
-      renderWorlds();
+      const ag = document.getElementById("avatarGrid"); ag.innerHTML = "";
+      AVATARS.forEach(a => { const div=document.createElement("div"); div.className="shop-item"+(p.avatar===a.id?" selected":""); div.innerHTML=`<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${p.avatar===a.id?"Equipped":"Free"}</div>`; div.onclick=()=>{p.avatar=a.id;saveState();updateHeader();renderShop();}; ag.appendChild(div); });
+      const acg = document.getElementById("accessoryGrid"); acg.innerHTML = "";
+      ACCESSORIES.forEach(a => { const owned=(p.ownedAccessories||["none"]).includes(a.id); const div=document.createElement("div"); div.className="shop-item"+(p.accessory===a.id?" selected":""); div.innerHTML=`<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${p.accessory===a.id?"Equipped":owned?"Owned":"⭐ "+a.cost}</div>`; div.onclick=()=>{if(owned)p.accessory=a.id;else if(p.stars>=a.cost){p.stars-=a.cost;p.ownedAccessories.push(a.id);p.accessory=a.id;}else{alert(`Need ${a.cost} stars!`);return;}saveState();updateHeader();renderShop();}; acg.appendChild(div); });
+      const tg = document.getElementById("themeGrid"); tg.innerHTML = "";
+      THEMES.forEach(t => { const owned=(p.ownedThemes||["default"]).includes(t.id); const div=document.createElement("div"); div.className="shop-item"+(p.theme===t.id?" selected":""); div.innerHTML=`<div class="shop-emoji">${t.emoji}</div><div class="shop-name">${t.name}</div><div class="shop-price">${p.theme===t.id?"Active":owned?"Owned":"⭐ "+t.cost}</div>`; div.onclick=()=>{if(owned)p.theme=t.id;else if(p.stars>=t.cost){p.stars-=t.cost;p.ownedThemes.push(t.id);p.theme=t.id;}else{alert(`Need ${t.cost} stars!`);return;}saveState();updateHeader();renderShop();}; tg.appendChild(div); });
     }
+    function renderTrophies() {
+      const p = getProfile(), g = document.getElementById("trophyGrid"); g.innerHTML = "";
+      TROPHIES.forEach(t => { const u=(p.trophies||[]).includes(t.id); const div=document.createElement("div"); div.className="shop-item"+(u?" selected":""); div.style.opacity=u?"1":"0.45"; div.innerHTML=`<div class="shop-emoji">${u?t.emoji:"🔒"}</div><div class="shop-name">${t.name}</div><div class="shop-price">${t.desc}</div>`; g.appendChild(div); });
+    }
+    function renderParent() {
+      document.getElementById("coopGoalInput").value = appState.coopGoal || 50;
+      const grid = document.getElementById("parentGrid"); grid.innerHTML = "";
+      const map = {}; WORLDS.forEach(w => w.levels.forEach(l => { map[l.id] = l.name; }));
+      ["avery","payton"].forEach(id => {
+        const p=appState.profiles[id], col=document.createElement("div"); col.className="parent-col";
+        const mastered=Object.entries(p.completed||{}).filter(([,s])=>s===3).map(([lid])=>`<span class="mastered-chip">⭐ ${map[lid]||lid}</span>`).join("")||`<span style="font-size:13px; color:var(--text-muted);">None at 3 stars yet</span>`;
+        const missed=(p.missed||[]).slice(0,8).map(m=>`<div class="missed-item"><div style="font-weight:700;">${m.levelName} <span style="color:var(--text-muted); font-weight:400;">(${m.date})</span></div><div>${m.q}</div><div>Answered: <b style="color:var(--danger);">${m.chosen}</b> • Correct: <b style="color:var(--success);">${m.ans}</b></div></div>`).join("")||`<div style="font-size:13px; color:var(--text-muted);">No missed questions recorded yet!</div>`;
+        col.innerHTML=`<h3 style="margin:0 0 6px;">${p.name}</h3><div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">⭐ ${p.stars} stars • 💎 ${p.points} pts • Squishies: ${(p.squishies||[]).length}/${SQUISHIES.length} • Stickers: ${(p.stickers||[]).length}/${STICKERS.length}<br/>Daily bonus today: <b>${p.lastDailyBonus===todayStr()?"Earned ✅":"Not yet"}</b></div><div style="font-weight:700; font-size:13px; margin-bottom:4px;">Mastered (3 Stars)</div><div style="margin-bottom:12px;">${mastered}</div><div style="font-weight:700; font-size:13px; margin-bottom:6px;">Recent Missed Questions</div><div>${missed}</div>`;
+        grid.appendChild(col);
+      });
+    }
+    window.updateCoopGoal=function(){const v=parseInt(document.getElementById("coopGoalInput").value,10);if(v>=10){appState.coopGoal=v;saveState();updateHeader();}};
+    window.clearAllMissed=function(){if(!confirm("Clear recent missed questions?"))return;appState.profiles.avery.missed=[];appState.profiles.payton.missed=[];saveState();renderParent();};
+    window.resetCurrentProfile=function(){const id=appState.active,p=getProfile();if(!confirm(`Reset all progress for ${p.name}?`))return;appState.profiles[id]=createDefaultProfile(p.name,p.avatar,p.startGrade);saveState();refreshAllViews();};
 
     // ---------- Scratchpad ----------
-    const sCanvas = document.getElementById("scratchCanvas");
-    const sCtx = sCanvas.getContext("2d");
-    let drawing = false;
-    sCtx.lineWidth = 4;
-    sCtx.lineCap = "round";
-    sCtx.strokeStyle = "#334155";
-
-    function getPos(e) {
-      const rect = sCanvas.getBoundingClientRect();
-      const t = e.touches ? e.touches[0] : e;
-      return {
-        x: (t.clientX - rect.left) * (sCanvas.width / rect.width),
-        y: (t.clientY - rect.top) * (sCanvas.height / rect.height)
-      };
-    }
-    sCanvas.addEventListener("pointerdown", e => {
-      drawing = true;
-      const pos = getPos(e);
-      sCtx.beginPath();
-      sCtx.moveTo(pos.x, pos.y);
-    });
-    sCanvas.addEventListener("pointermove", e => {
-      if (!drawing) return;
-      const pos = getPos(e);
-      sCtx.lineTo(pos.x, pos.y);
-      sCtx.stroke();
-    });
-    window.addEventListener("pointerup", () => drawing = false);
-
-    function openScratchpad() { document.getElementById("scratchModal").classList.add("open"); }
-    function closeScratchpad() { document.getElementById("scratchModal").classList.remove("open"); }
-    function clearCanvas() { sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height); }
+    const sCanvas=document.getElementById("scratchCanvas"), sCtx=sCanvas.getContext("2d"); let drawing=false; sCtx.lineWidth=4; sCtx.lineCap="round"; sCtx.strokeStyle="#334155";
+    function getPos(e){const r=sCanvas.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(sCanvas.width/r.width),y:(t.clientY-r.top)*(sCanvas.height/r.height)};}
+    sCanvas.addEventListener("pointerdown",e=>{drawing=true;const p=getPos(e);sCtx.beginPath();sCtx.moveTo(p.x,p.y);});
+    sCanvas.addEventListener("pointermove",e=>{if(!drawing)return;const p=getPos(e);sCtx.lineTo(p.x,p.y);sCtx.stroke();});
+    window.addEventListener("pointerup",()=>drawing=false);
+    window.openScratchpad=()=>document.getElementById("scratchModal").classList.add("open");
+    window.closeScratchpad=()=>document.getElementById("scratchModal").classList.remove("open");
+    window.clearCanvas=()=>sCtx.clearRect(0,0,sCanvas.width,sCanvas.height);
 
     // ---------- Confetti ----------
-    function launchConfetti() {
-      const c = document.getElementById("confettiCanvas");
-      const ctx = c.getContext("2d");
-      c.width = window.innerWidth;
-      c.height = window.innerHeight;
-      const pieces = Array.from({ length: 70 }, () => ({
-        x: Math.random() * c.width,
-        y: -20 - Math.random() * 100,
-        r: 4 + Math.random() * 6,
-        vy: 3 + Math.random() * 4,
-        vx: (Math.random() - 0.5) * 4,
-        color: pick(["#6366f1", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"])
-      }));
-      let frames = 0;
-      function anim() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        pieces.forEach(p => {
-          p.y += p.vy;
-          p.x += p.vx;
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
-        });
-        frames++;
-        if (frames < 95) requestAnimationFrame(anim);
-        else ctx.clearRect(0, 0, c.width, c.height);
-      }
-      anim();
-    }
+    function launchConfetti(){const c=document.getElementById("confettiCanvas"),ctx=c.getContext("2d");c.width=window.innerWidth;c.height=window.innerHeight;const ps=Array.from({length:75},()=>({x:Math.random()*c.width,y:-20-Math.random()*100,r:4+Math.random()*6,vy:3+Math.random()*4,vx:(Math.random()-0.5)*4,color:pick(["#6366f1","#ec4899","#f59e0b","#10b981","#3b82f6"])}));let f=0;function a(){ctx.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.r,p.r*1.4);});f++;if(f<95)requestAnimationFrame(a);else ctx.clearRect(0,0,c.width,c.height);}a();}
 
     // ---------- Init ----------
     updateHeader();
     renderWorlds();
     document.getElementById("speedGradeSelect").value = String(getProfile().startGrade);
+    initFirebase();
   </script>
 </body>
 </html>
