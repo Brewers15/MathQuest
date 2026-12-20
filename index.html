@@ -326,6 +326,32 @@
     .dance-disco { animation: danceDisco 0.85s ease-in-out infinite; }
     .dance-gentle { animation: gentleNod 1.6s ease-in-out infinite; }
 
+    /* Squishy Playroom Modal */
+    .playroom-stage {
+      width: 100%; height: 240px;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%);
+      border-radius: 18px; border: 3px dashed rgba(236, 72, 153, 0.4);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; margin: 10px 0 14px; touch-action: none;
+    }
+    body[data-theme="galaxy"] .playroom-stage {
+      background: radial-gradient(circle at 50% 45%, #334155 0%, #0f172a 100%);
+    }
+    #playSquishy {
+      font-size: 112px; user-select: none; cursor: grab; display: inline-block; line-height: 1;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); will-change: transform; touch-action: none;
+    }
+    #playSquishy:active { cursor: grabbing; }
+    #playSquishy.dragging { transition: none; }
+
+    .color-swatches-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 14px; }
+    .color-dot {
+      width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.85);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18); cursor: pointer; transition: transform 0.12s;
+    }
+    .color-dot:hover { transform: scale(1.12); }
+    .color-dot.active { outline: 3px solid var(--primary); outline-offset: 2px; transform: scale(1.12); }
+
     /* Shop, Stickers, Squishies & Trophies */
     .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 12px; margin-top: 10px; margin-bottom: 20px; }
     .shop-item { border: 2px solid rgba(100, 116, 139, 0.2); border-radius: 16px; padding: 12px 10px; text-align: center; cursor: pointer; transition: all 0.15s; user-select: none; }
@@ -335,6 +361,68 @@
     .shop-name { font-weight: 800; font-size: 13px; }
     .shop-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     .shop-price { font-size: 12px; color: var(--primary); margin-top: 5px; font-weight: 800; }
+
+    /* Rarity Tiers & Reveal Fanfare */
+    .rarity-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+    .rarity-badge.common { background: rgba(148,163,184,0.22); color: #475569; }
+    .rarity-badge.rare { background: linear-gradient(90deg, #8b5cf6, #3b82f6); color: #fff; }
+    .rarity-badge.ultra { background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6); color: #fff; }
+
+    @keyframes rareShimmer {
+      0%, 100% { box-shadow: 0 0 12px rgba(139, 92, 246, 0.35); }
+      50% { box-shadow: 0 0 26px rgba(59, 130, 246, 0.75); }
+    }
+    @keyframes ultraGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.75), 0 0 36px rgba(236, 72, 153, 0.5); border-color: #f59e0b; }
+      50% { box-shadow: 0 0 28px rgba(236, 72, 153, 0.85), 0 0 46px rgba(139, 92, 246, 0.65); border-color: #ec4899; }
+    }
+
+    .shop-item.rare-owned {
+      border-color: #8b5cf6;
+      background: linear-gradient(135deg, rgba(139,92,246,0.14), rgba(59,130,246,0.14));
+      animation: rareShimmer 2.6s ease-in-out infinite;
+    }
+    .shop-item.ultra-owned {
+      border: 3px solid #f59e0b;
+      background: linear-gradient(135deg, rgba(254,240,138,0.45), rgba(252,231,243,0.45), rgba(224,242,254,0.45));
+      animation: ultraGlow 1.9s ease-in-out infinite;
+    }
+
+    .modal-card.rare-reveal {
+      border: 4px solid #8b5cf6;
+      background: linear-gradient(160deg, #ffffff 0%, #f5f3ff 60%, #eff6ff 100%);
+      animation: rareShimmer 1.6s ease-in-out infinite;
+    }
+    body[data-theme="galaxy"] .modal-card.rare-reveal {
+      background: linear-gradient(160deg, #1e293b 0%, #312e81 100%);
+    }
+    .modal-card.ultra-reveal {
+      border: 5px solid #f59e0b;
+      background: linear-gradient(160deg, #fef9c3 0%, #fce7f3 50%, #ede9fe 100%);
+      color: #1e293b;
+      animation: ultraGlow 1.2s ease-in-out infinite;
+    }
+    .reveal-banner {
+      display: inline-block;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .reveal-banner.rare { background: linear-gradient(90deg, #8b5cf6, #3b82f6); color: #fff; }
+    .reveal-banner.ultra { background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6); color: #fff; font-size: 15px; }
 
     .pack-box {
       background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; border-radius: 18px; padding: 18px;
@@ -351,7 +439,7 @@
     body[data-theme="galaxy"] .mastered-chip { color: #6ee7b7; }
 
     /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
     .modal-card { background: var(--card-bg); border-radius: var(--radius); padding: 20px; width: 100%; max-width: 500px; box-shadow: var(--shadow); text-align: center; }
     #scratchCanvas { width: 100%; height: 300px; background: #ffffff; border: 2px dashed #94a3b8; border-radius: 14px; touch-action: none; cursor: crosshair; display: block; margin: 10px 0; }
@@ -461,7 +549,7 @@
         <h2 style="margin:0;">🧸 Squishy Storefront</h2>
         <div class="stat-pill" style="font-size:15px;">💎 <span id="squishyPtsBalance">0</span> pts</div>
       </div>
-      <p style="font-size:13px; color:var(--text-muted); margin:6px 0 14px;">Spend your points on NeeDoh-style digital squishies! Tap any squishy you own to squeeze &amp; jiggle it.</p>
+      <p style="font-size:13px; color:var(--text-muted); margin:6px 0 14px;">Spend your points on NeeDoh-style digital squishies! Tap any squishy you own to open the <b>Squishy Playroom</b> — drag, stretch, bounce, and pick custom colors!</p>
 
       <div class="grand-opening-box hidden" id="grandOpeningBox" onclick="claimFreeSquishy()">
         <div class="gift-emoji-big">🎁</div>
@@ -570,7 +658,7 @@
     <div id="view-stickers" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
         <h2 style="margin:0;">🎁 Sticker Album</h2>
-        <div class="stat-pill" id="stickerProgressLabel">0 / 12 Collected</div>
+        <div class="stat-pill" id="stickerProgressLabel">0 / 22 Collected</div>
       </div>
       <div class="progress-bar-bg" style="margin-bottom:14px;">
         <div class="progress-bar-fill" id="stickerProgressBar"></div>
@@ -578,7 +666,9 @@
       <div class="pack-box hidden" id="openPackBanner" onclick="openStickerPack()">
         🎉 Tap to Open a Mystery Sticker Pack! (<span id="packsCount">0</span> left)
       </div>
-      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Earn a Mystery Sticker Pack for every 3-star win and every Daily Practice Bonus!</p>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+        Every pack has a chance at <b>Common (65%)</b>, <b style="color:#7c3aed;">✨ Rare (25%)</b>, or <b style="color:#d97706;">👑 Ultra Rare (10%)</b> stickers!
+      </p>
       <div class="shop-grid" id="stickerGrid"></div>
     </div>
 
@@ -633,11 +723,36 @@
     </div>
   </div>
 
-  <!-- Reveal Modal -->
-  <div class="modal-backdrop" id="stickerModal">
+  <!-- Squishy Playroom Modal -->
+  <div class="modal-backdrop" id="playroomModal">
     <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 style="margin:0;" id="playroomTitle">Squishy Playroom</h3>
+        <div class="stat-pill">Squishes: <span id="playSquishCount">0</span></div>
+      </div>
+      <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Grab &amp; drag it to stretch! Let go to watch it snap back.</div>
+
+      <div class="playroom-stage" id="playStage">
+        <div id="playSquishy">🔮</div>
+      </div>
+
+      <div style="font-size:12.5px; font-weight:800; color:var(--text-muted);">Choose Squishy Color:</div>
+      <div class="color-swatches-row" id="playColorRow"></div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="pokeSquishy()">🤏 Poke / Squeeze</button>
+        <button class="btn-secondary" onclick="bounceSquishy()">🏀 Toss &amp; Bounce</button>
+        <button class="btn-primary" onclick="closePlayroom()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reveal Modal (with Rare / Ultra Rare Fanfare) -->
+  <div class="modal-backdrop" id="stickerModal">
+    <div class="modal-card" id="revealCard">
+      <div id="revealBanner" class="reveal-banner hidden"></div>
       <h2 style="margin-top:0;" id="revealTitle">✨ New Sticker Unlocked!</h2>
-      <div style="font-size:86px; margin:14px 0; cursor:pointer;" class="squishing" id="revealEmoji" onclick="this.classList.remove('squishing'); void this.offsetWidth; this.classList.add('squishing'); sfxSquish();">🦋</div>
+      <div style="font-size:90px; margin:14px 0; cursor:pointer;" class="squishing" id="revealEmoji" onclick="this.classList.remove('squishing'); void this.offsetWidth; this.classList.add('squishing'); sfxSquish();">🦋</div>
       <h3 id="revealName" style="margin:0 0 6px;">Sparkle Butterfly</h3>
       <p id="revealSub" style="font-size:13px; color:var(--text-muted); margin:0 0 16px;"></p>
       <button class="btn-primary" onclick="closeStickerModal()">Awesome!</button>
@@ -713,12 +828,12 @@
     // ---------- Audio ----------
     let audioCtx = null;
     function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
-    function playTone(freq, duration, type = "sine", delay = 0) {
+    function playTone(freq, duration, type = "sine", delay = 0, vol = 0.08) {
       if (getProfile().muted) return;
       try {
         const ctx = getAudioCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = type; osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.08, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
         osc.connect(gain); gain.connect(ctx.destination);
         osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + duration);
@@ -744,6 +859,17 @@
       playTone(523, 0.14, "triangle", 0); playTone(659, 0.14, "triangle", 0.12);
       playTone(784, 0.14, "triangle", 0.24); playTone(1047, 0.35, "triangle", 0.36);
     }
+    function sfxRare() {
+      playTone(587, 0.12, "triangle", 0, 0.1);
+      playTone(740, 0.12, "triangle", 0.1, 0.1);
+      playTone(880, 0.14, "triangle", 0.2, 0.1);
+      playTone(1175, 0.38, "triangle", 0.32, 0.12);
+    }
+    function sfxUltra() {
+      [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => {
+        playTone(f, i === 5 ? 0.55 : 0.13, "triangle", i * 0.09, 0.13);
+      });
+    }
     window.toggleSound = function() { const p = getProfile(); p.muted = !p.muted; saveState(); updateHeader(); };
 
     // ---------- Constants & Data ----------
@@ -757,6 +883,21 @@
       { min: 1500, label: "👑 Grand Champion" }
     ];
     function getRank(pts) { let r = RANKS[0].label; for (const item of RANKS) if (pts >= item.min) r = item.label; return r; }
+
+    // Squishy Custom Colors (NeeDoh-style translucent gel tints)
+    const SQUISHY_COLORS = [
+      { id: "classic", name: "Classic", hex: "#e2e8f0", filter: "none" },
+      { id: "pink", name: "Bubblegum Pink", hex: "#f472b6", filter: "hue-rotate(300deg) saturate(1.55) brightness(1.06) drop-shadow(0 0 10px rgba(244,114,182,0.75))" },
+      { id: "blue", name: "Electric Blue", hex: "#38bdf8", filter: "hue-rotate(175deg) saturate(1.5) brightness(1.05) drop-shadow(0 0 10px rgba(56,189,248,0.75))" },
+      { id: "green", name: "Slime Green", hex: "#4ade80", filter: "hue-rotate(80deg) saturate(1.55) brightness(1.06) drop-shadow(0 0 10px rgba(74,222,128,0.75))" },
+      { id: "purple", name: "Lavender", hex: "#c084fc", filter: "hue-rotate(245deg) saturate(1.45) brightness(1.06) drop-shadow(0 0 10px rgba(192,132,252,0.75))" },
+      { id: "yellow", name: "Neon Yellow", hex: "#fde047", filter: "hue-rotate(22deg) saturate(1.65) brightness(1.1) drop-shadow(0 0 10px rgba(253,224,71,0.8))" },
+      { id: "coral", name: "Coral Sunset", hex: "#fb7185", filter: "hue-rotate(-25deg) saturate(1.55) brightness(1.05) drop-shadow(0 0 10px rgba(251,113,133,0.75))" },
+      { id: "mint", name: "Mint Teal", hex: "#2dd4bf", filter: "hue-rotate(140deg) saturate(1.4) brightness(1.08) drop-shadow(0 0 10px rgba(45,212,191,0.75))" }
+    ];
+    function getSquishyColorObj(colorId) {
+      return SQUISHY_COLORS.find(c => c.id === colorId) || SQUISHY_COLORS[0];
+    }
 
     // Glam Studio Catalog (Points)
     const GLAM_HAIR = [
@@ -822,20 +963,35 @@
       { id: "sunset", emoji: "🌅", name: "Sunset Glow", cost: 10 },
       { id: "galaxy", emoji: "🌌", name: "Night Galaxy", cost: 15 }
     ];
+
+    // Stickers with Common (12), Rare (6), Ultra Rare (4) tiers
     const STICKERS = [
-      { id: "butterfly", emoji: "🦋", name: "Sparkle Butterfly" },
-      { id: "dolphin", emoji: "🐬", name: "Splash Dolphin" },
-      { id: "panda", emoji: "🐼", name: "Bamboo Panda" },
-      { id: "rocket", emoji: "🚀", name: "Zoom Rocket" },
-      { id: "rainbow", emoji: "🌈", name: "Sky Rainbow" },
-      { id: "cupcake", emoji: "🧁", name: "Party Cupcake" },
-      { id: "koala", emoji: "🐨", name: "Cozy Koala" },
-      { id: "fox", emoji: "🦊", name: "Clever Fox" },
-      { id: "icecream", emoji: "🍦", name: "Sweet Scoop" },
-      { id: "flamingo", emoji: "🦩", name: "Pink Flamingo" },
-      { id: "planet", emoji: "🪐", name: "Ring Planet" },
-      { id: "medal", emoji: "🥇", name: "Gold Medal" }
+      { id: "butterfly", emoji: "🦋", name: "Sparkle Butterfly", rarity: "common" },
+      { id: "dolphin", emoji: "🐬", name: "Splash Dolphin", rarity: "common" },
+      { id: "panda", emoji: "🐼", name: "Bamboo Panda", rarity: "common" },
+      { id: "rocket", emoji: "🚀", name: "Zoom Rocket", rarity: "common" },
+      { id: "rainbow", emoji: "🌈", name: "Sky Rainbow", rarity: "common" },
+      { id: "cupcake", emoji: "🧁", name: "Party Cupcake", rarity: "common" },
+      { id: "koala", emoji: "🐨", name: "Cozy Koala", rarity: "common" },
+      { id: "fox", emoji: "🦊", name: "Clever Fox", rarity: "common" },
+      { id: "icecream", emoji: "🍦", name: "Sweet Scoop", rarity: "common" },
+      { id: "flamingo", emoji: "🦩", name: "Pink Flamingo", rarity: "common" },
+      { id: "planet", emoji: "🪐", name: "Ring Planet", rarity: "common" },
+      { id: "medal", emoji: "🥇", name: "Gold Medal", rarity: "common" },
+      // Rare (6)
+      { id: "crystal_uni", emoji: "🦄", name: "Crystal Unicorn", rarity: "rare" },
+      { id: "mermaid", emoji: "🧜‍♀️", name: "Mermaid Tail", rarity: "rare" },
+      { id: "shooting_star", emoji: "🌠", name: "Shooting Star", rarity: "rare" },
+      { id: "roller_skate", emoji: "🛼", name: "Disco Skate", rarity: "rare" },
+      { id: "lotus", emoji: "🪷", name: "Crystal Lotus", rarity: "rare" },
+      { id: "golden_pup", emoji: "🐕", name: "Golden Puppy", rarity: "rare" },
+      // Ultra Rare (4)
+      { id: "diamond_crown", emoji: "👑", name: "Diamond Crown", rarity: "ultra" },
+      { id: "galaxy_dragon", emoji: "🐉", name: "Galaxy Dragon", rarity: "ultra" },
+      { id: "rainbow_gem", emoji: "💎", name: "Prism Diamond", rarity: "ultra" },
+      { id: "math_trophy", emoji: "🏆", name: "Math Queen Cup", rarity: "ultra" }
     ];
+
     const TROPHIES = [
       { id: "first_win", emoji: "🌟", name: "First Steps", desc: "Complete your first level" },
       { id: "streak_5", emoji: "🔥", name: "5 in a Row!", desc: "Get 5 correct in a row" },
@@ -1049,7 +1205,7 @@
         glam: { hair: "none", nails: "natural", makeup: "none", shades: "none" },
         ownedGlam: { hair: ["none"], nails: ["natural"], makeup: ["none"], shades: ["none"] },
         stickers: [], packs: 0,
-        squishies: [], freeSquishyClaimed: false,
+        squishies: [], squishyColors: {}, squishCount: 0, freeSquishyClaimed: false,
         completed: {}, missed: [], trophies: [], typeMode: false
       };
     }
@@ -1065,6 +1221,8 @@
       const p = appState.profiles[appState.active];
       if (!p.glam) p.glam = { hair: "none", nails: "natural", makeup: "none", shades: "none" };
       if (!p.ownedGlam) p.ownedGlam = { hair: ["none"], nails: ["natural"], makeup: ["none"], shades: ["none"] };
+      if (!p.squishyColors) p.squishyColors = {};
+      if (typeof p.squishCount !== "number") p.squishCount = 0;
       return p;
     }
 
@@ -1158,7 +1316,9 @@
       renderGlamCategory("glamShadesGrid", "shades", GLAM_SHADES);
     }
 
-    // ---------- Squishy Storefront ----------
+    // ---------- Squishy Storefront & Interactive Playroom ----------
+    let activeSquishyId = null;
+
     function renderSquishies() {
       const p = getProfile(); if (!p.squishies) p.squishies = [];
       document.getElementById("squishyPtsBalance").textContent = p.points || 0;
@@ -1166,26 +1326,125 @@
       const g = document.getElementById("squishyGrid"); g.innerHTML = "";
       SQUISHIES.forEach(s => {
         const owned = p.squishies.includes(s.id);
+        const colorObj = getSquishyColorObj(p.squishyColors[s.id] || "classic");
         const div = document.createElement("div"); div.className = "shop-item" + (owned ? " owned-squishy" : "");
-        div.innerHTML = `<div class="shop-emoji" id="sq-${s.id}">${s.emoji}</div><div class="shop-name">${s.name}</div><div class="shop-sub">${s.desc}</div><div class="shop-price">${owned ? "Tap to Squish! ✨" : "💎 " + s.cost + " pts"}</div>`;
+        div.innerHTML = `<div class="shop-emoji" id="sq-${s.id}" style="filter:${owned ? colorObj.filter : 'none'};">${s.emoji}</div><div class="shop-name">${s.name}</div><div class="shop-sub">${owned ? colorObj.name : s.desc}</div><div class="shop-price">${owned ? "Tap to Play! ✨" : "💎 " + s.cost + " pts"}</div>`;
         div.onclick = () => {
-          if (owned) { const el = document.getElementById("sq-"+s.id); el.classList.remove("squishing"); void el.offsetWidth; el.classList.add("squishing"); sfxSquish(); }
-          else if ((p.points||0) >= s.cost) { p.points -= s.cost; p.squishies.push(s.id); sfxFanfare(); launchConfetti(); saveState(); updateHeader(); renderSquishies(); showRevealModal("🎉 New Squishy Bought!", s.emoji, s.name, "Tap it anytime on your shelf to squeeze & jiggle!"); }
-          else alert(`Need ${s.cost} pts (you have ${p.points||0} pts).`);
+          if (owned) openPlayroom(s.id);
+          else if ((p.points||0) >= s.cost) {
+            p.points -= s.cost; p.squishies.push(s.id);
+            sfxFanfare(); launchConfetti(); saveState(); updateHeader(); renderSquishies(); openPlayroom(s.id);
+          } else alert(`Need ${s.cost} pts (you have ${p.points||0} pts).`);
         };
         g.appendChild(div);
       });
     }
+
     window.claimFreeSquishy = function() {
       const p = getProfile(); if (p.freeSquishyClaimed) return;
       p.freeSquishyClaimed = true; if (!p.squishies) p.squishies = [];
       const won = pick(SQUISHIES); if (!p.squishies.includes(won.id)) p.squishies.push(won.id);
-      sfxFanfare(); sfxSquish(); launchConfetti(); saveState(); updateHeader(); renderSquishies();
-      showRevealModal("🎁 Grand Opening Surprise!", won.emoji, won.name, "You unwrapped a FREE squishy! Tap it to squeeze it!");
+      sfxFanfare(); sfxSquish(); launchConfetti(); saveState(); updateHeader(); renderSquishies(); openPlayroom(won.id);
     };
-    function showRevealModal(title, emoji, name, sub) {
+
+    function openPlayroom(squishyId) {
+      activeSquishyId = squishyId;
+      const p = getProfile(), s = SQUISHIES.find(x => x.id === squishyId);
+      if (!s) return;
+      document.getElementById("playroomTitle").textContent = `${s.name} Playroom`;
+      document.getElementById("playSquishCount").textContent = p.squishCount || 0;
+      const el = document.getElementById("playSquishy");
+      el.textContent = s.emoji;
+      el.style.transform = "translate(0px, 0px) scale(1, 1) rotate(0deg)";
+      applyPlayroomColor(p.squishyColors[squishyId] || "classic");
+      renderPlayroomSwatches();
+      document.getElementById("playroomModal").classList.add("open");
+    }
+    function applyPlayroomColor(colorId) { document.getElementById("playSquishy").style.filter = getSquishyColorObj(colorId).filter; }
+    function renderPlayroomSwatches() {
+      const p = getProfile(), current = p.squishyColors[activeSquishyId] || "classic", row = document.getElementById("playColorRow");
+      row.innerHTML = "";
+      SQUISHY_COLORS.forEach(c => {
+        const dot = document.createElement("div");
+        dot.className = "color-dot" + (c.id === current ? " active" : "");
+        dot.style.background = c.hex; dot.title = c.name;
+        dot.onclick = () => {
+          p.squishyColors[activeSquishyId] = c.id; applyPlayroomColor(c.id);
+          sfxSquish(); saveState(); renderPlayroomSwatches(); renderSquishies();
+        };
+        row.appendChild(dot);
+      });
+    }
+    window.closePlayroom = () => document.getElementById("playroomModal").classList.remove("open");
+
+    function bumpSquishCount() {
+      const p = getProfile(); p.squishCount = (p.squishCount || 0) + 1;
+      document.getElementById("playSquishCount").textContent = p.squishCount; saveState();
+    }
+    window.pokeSquishy = function() {
+      const el = document.getElementById("playSquishy");
+      el.classList.remove("squishing"); void el.offsetWidth; el.classList.add("squishing");
+      sfxSquish(); bumpSquishCount();
+    };
+    window.bounceSquishy = function() {
+      const el = document.getElementById("playSquishy");
+      const rx = (Math.random() - 0.5) * 140, ry = (Math.random() - 0.5) * 80, rot = (Math.random() - 0.5) * 50;
+      el.style.transform = `translate(${rx}px, ${ry}px) scale(1.22, 0.8) rotate(${rot}deg)`;
+      sfxSquish(); bumpSquishCount();
+      setTimeout(() => { el.style.transform = `translate(${-rx*0.35}px, ${-ry*0.35}px) scale(0.9, 1.15) rotate(${-rot*0.4}deg)`; }, 220);
+      setTimeout(() => { el.style.transform = "translate(0px, 0px) scale(1, 1) rotate(0deg)"; }, 480);
+    };
+
+    (function setupSquishyDrag() {
+      const el = document.getElementById("playSquishy");
+      let dragging = false, startX = 0, startY = 0;
+      el.addEventListener("pointerdown", (e) => {
+        dragging = true; startX = e.clientX; startY = e.clientY;
+        el.classList.add("dragging"); el.classList.remove("squishing");
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = Math.max(-135, Math.min(135, e.clientX - startX));
+        const dy = Math.max(-95, Math.min(95, e.clientY - startY));
+        const sx = 1 + Math.min(0.65, Math.abs(dx)/140) - Math.min(0.28, Math.abs(dy)/220);
+        const sy = 1 + Math.min(0.65, Math.abs(dy)/140) - Math.min(0.28, Math.abs(dx)/220);
+        el.style.transform = `translate(${dx*0.65}px, ${dy*0.65}px) scale(${sx.toFixed(2)}, ${sy.toFixed(2)}) rotate(${(dx*0.14).toFixed(1)}deg)`;
+        if (Math.hypot(dx, dy) > 10 && !el.dataset.pulled) { el.dataset.pulled = "1"; sfxSquish(); }
+      });
+      window.addEventListener("pointerup", () => {
+        if (!dragging) return;
+        dragging = false; delete el.dataset.pulled;
+        el.classList.remove("dragging");
+        el.style.transform = "translate(0px, 0px) scale(1, 1) rotate(0deg)";
+        el.classList.remove("squishing"); void el.offsetWidth; el.classList.add("squishing");
+        sfxSquish(); bumpSquishCount();
+      });
+    })();
+
+    // ---------- Reveal Modal (with Rare / Ultra Rare Fanfare) ----------
+    function showRevealModal(title, emoji, name, sub, rarity = "common") {
+      const card = document.getElementById("revealCard");
+      const banner = document.getElementById("revealBanner");
+      const emojiEl = document.getElementById("revealEmoji");
+      card.className = "modal-card";
+      banner.className = "reveal-banner hidden";
+      emojiEl.className = "squishing";
+
+      if (rarity === "rare") {
+        card.classList.add("rare-reveal");
+        banner.className = "reveal-banner rare";
+        banner.textContent = "✨ RARE PULL! ✨";
+        emojiEl.className = "dance-wiggle";
+      } else if (rarity === "ultra") {
+        card.classList.add("ultra-reveal");
+        banner.className = "reveal-banner ultra";
+        banner.textContent = "👑 ULTRA RARE!! 👑";
+        emojiEl.className = "dance-spin";
+      }
+
       document.getElementById("revealTitle").textContent = title;
-      document.getElementById("revealEmoji").textContent = emoji;
+      emojiEl.textContent = emoji;
       document.getElementById("revealName").textContent = name;
       document.getElementById("revealSub").textContent = sub || "";
       document.getElementById("stickerModal").classList.add("open");
@@ -1285,7 +1544,7 @@
     }
     window.retryLast=function(){if(session.mode==="level")startLevel(session.grade,session.level);else window.startSpeedRound();};
 
-    // ---------- Stickers Album ----------
+    // ---------- Stickers Album (Common / Rare / Ultra Rare) ----------
     function renderStickers() {
       const p = getProfile(), packs = p.packs||0, ownedCount = (p.stickers||[]).length;
       document.getElementById("stickerProgressLabel").textContent = `${ownedCount} / ${STICKERS.length} Collected`;
@@ -1295,17 +1554,72 @@
       const g = document.getElementById("stickerGrid"); g.innerHTML = "";
       STICKERS.forEach(s => {
         const owned = (p.stickers||[]).includes(s.id);
-        const div = document.createElement("div"); div.className = "shop-item"+(owned?" selected":""); div.style.opacity = owned?"1":"0.4";
-        div.innerHTML = `<div class="shop-emoji">${owned?s.emoji:"❓"}</div><div class="shop-name">${owned?s.name:"Locked"}</div>`;
+        const div = document.createElement("div");
+        let cls = "shop-item";
+        if (owned) {
+          if (s.rarity === "ultra") cls += " ultra-owned";
+          else if (s.rarity === "rare") cls += " rare-owned";
+          else cls += " selected";
+        }
+        div.className = cls;
+        div.style.opacity = owned ? "1" : "0.42";
+        const badgeLabel = s.rarity === "ultra" ? "👑 Ultra Rare" : s.rarity === "rare" ? "✨ Rare" : "Common";
+        div.innerHTML = `
+          <div class="rarity-badge ${s.rarity}">${badgeLabel}</div>
+          <div class="shop-emoji">${owned ? s.emoji : "❓"}</div>
+          <div class="shop-name">${owned ? s.name : "Locked"}</div>
+        `;
         g.appendChild(div);
       });
     }
+
     window.openStickerPack = function() {
       const p = getProfile(); if ((p.packs||0)<=0) return;
       p.packs--; if (!p.stickers) p.stickers=[];
-      const locked = STICKERS.filter(s => !p.stickers.includes(s.id)), won = locked.length>0?pick(locked):pick(STICKERS);
-      if (!p.stickers.includes(won.id)) p.stickers.push(won.id);
-      sfxFanfare(); launchConfetti(); showRevealModal("✨ New Sticker Unlocked!", won.emoji, won.name, "Added to your Sticker Album!");
+
+      // Roll rarity: 10% Ultra Rare, 25% Rare, 65% Common
+      const roll = Math.random();
+      const targetRarity = roll < 0.10 ? "ultra" : roll < 0.35 ? "rare" : "common";
+      let pool = STICKERS.filter(s => s.rarity === targetRarity && !p.stickers.includes(s.id));
+      if (pool.length === 0) pool = STICKERS.filter(s => !p.stickers.includes(s.id));
+      if (pool.length === 0) pool = STICKERS.filter(s => s.rarity === targetRarity);
+      const won = pick(pool);
+      const isNew = !p.stickers.includes(won.id);
+      if (isNew) p.stickers.push(won.id);
+
+      if (won.rarity === "ultra") {
+        sfxUltra();
+        launchConfetti(160);
+        setTimeout(() => launchConfetti(120), 450);
+        showRevealModal(
+          "WHOA!! Unbelievable Pull!",
+          won.emoji,
+          won.name,
+          isNew ? "You pulled an ULTRA RARE sticker for your album!" : "Duplicate Ultra Rare! So shiny!",
+          "ultra"
+        );
+      } else if (won.rarity === "rare") {
+        sfxRare();
+        launchConfetti(110);
+        showRevealModal(
+          "✨ Awesome! Rare Sticker!",
+          won.emoji,
+          won.name,
+          isNew ? "Added a shimmering Rare sticker to your album!" : "Duplicate Rare sticker!",
+          "rare"
+        );
+      } else {
+        sfxFanfare();
+        launchConfetti(70);
+        showRevealModal(
+          "New Sticker Unlocked!",
+          won.emoji,
+          won.name,
+          isNew ? "Added to your Sticker Album!" : "You already own this one — keep opening packs!",
+          "common"
+        );
+      }
+
       saveState(); updateHeader(); renderStickers();
     };
 
@@ -1350,7 +1664,14 @@
     window.clearCanvas=()=>sCtx.clearRect(0,0,sCanvas.width,sCanvas.height);
 
     // ---------- Confetti ----------
-    function launchConfetti(){const c=document.getElementById("confettiCanvas"),ctx=c.getContext("2d");c.width=window.innerWidth;c.height=window.innerHeight;const ps=Array.from({length:75},()=>({x:Math.random()*c.width,y:-20-Math.random()*100,r:4+Math.random()*6,vy:3+Math.random()*4,vx:(Math.random()-0.5)*4,color:pick(["#6366f1","#ec4899","#f59e0b","#10b981","#3b82f6"])}));let f=0;function a(){ctx.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.r,p.r*1.4);});f++;if(f<95)requestAnimationFrame(a);else ctx.clearRect(0,0,c.width,c.height);}a();}
+    function launchConfetti(count = 75){
+      const c=document.getElementById("confettiCanvas"),ctx=c.getContext("2d");
+      c.width=window.innerWidth; c.height=window.innerHeight;
+      const ps=Array.from({length:count},()=>({x:Math.random()*c.width,y:-20-Math.random()*120,r:4+Math.random()*7,vy:3+Math.random()*5,vx:(Math.random()-0.5)*5,color:pick(["#6366f1","#ec4899","#f59e0b","#10b981","#3b82f6","#a855f7","#fbbf24"])}));
+      let f=0;
+      function a(){ctx.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx;ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,p.r,p.r*1.4);});f++;if(f<110)requestAnimationFrame(a);else ctx.clearRect(0,0,c.width,c.height);}
+      a();
+    }
 
     // ---------- Init ----------
     updateHeader();
