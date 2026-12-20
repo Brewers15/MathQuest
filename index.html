@@ -598,7 +598,7 @@
       <div class="shop-grid" id="trophyGrid"></div>
       <hr style="border:none; border-top:1px solid rgba(100,116,139,0.2); margin:24px 0 16px;" />
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <span style="font-size:13px; color:var(--text-muted);">Progress saves locally and syncs to Firestore when configured.</span>
+        <span style="font-size:13px; color:var(--text-muted);">Progress saves locally and syncs to Firestore automatically.</span>
         <button class="btn-secondary" style="color:var(--danger);" onclick="resetCurrentProfile()">Reset Current Player</button>
       </div>
     </div>
@@ -645,21 +645,16 @@
   </div>
 
   <script type="module">
-    // =========================================================================
-    // 👇 OPTIONAL: Paste your Firebase config object here to enable cloud sync!
-    // Leave apiKey as "PASTE_HERE" to run offline/localStorage-only.
-    // =========================================================================
     const FIREBASE_CONFIG = {
-      apiKey: "PASTE_HERE",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyDiSwuPS6d6h6xkqZKTNCV30j--eqPwmHc",
+      authDomain: "movie-portal-d0737.firebaseapp.com",
+      projectId: "movie-portal-d0737",
+      storageBucket: "movie-portal-d0737.firebasestorage.app",
+      messagingSenderId: "572039151592",
+      appId: "1:572039151592:web:e05a8f2cbed8a89557ee5d"
     };
     const FIRESTORE_COLLECTION = "mathQuest";
     const FIRESTORE_DOC_ID = "family_profiles";
-    // =========================================================================
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -672,9 +667,6 @@
     }
 
     async function initFirebase() {
-      if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey === "PASTE_HERE" || !FIREBASE_CONFIG.projectId) {
-        setSyncStatus("", "Local"); return;
-      }
       try {
         const app = initializeApp(FIREBASE_CONFIG);
         db = getFirestore(app);
@@ -967,12 +959,9 @@
       if (g.shades === "star_cool") shadesSvg = `<rect x="57" y="83" width="26" height="17" rx="5" fill="#1e293b"/><rect x="97" y="83" width="26" height="17" rx="5" fill="#1e293b"/><line x1="83" y1="90" x2="97" y2="90" stroke="#1e293b" stroke-width="3"/>`;
 
       return `<svg viewBox="0 0 180 220" class="${sizeClass}">
-        <!-- Back Hair -->
         <ellipse cx="90" cy="96" rx="52" ry="56" fill="${hairColor}"/>
-        <!-- Neck & Shirt -->
         <rect x="78" y="138" width="24" height="22" fill="#fde6d8"/>
         <path d="M44 210 Q44 156 90 156 Q136 156 136 210 Z" fill="${shirtColor}"/>
-        <!-- Hands with Nail Polish -->
         <circle cx="44" cy="186" r="14" fill="#fde6d8"/>
         <circle cx="34" cy="176" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
         <circle cx="42" cy="172" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
@@ -981,16 +970,12 @@
         <circle cx="130" cy="174" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
         <circle cx="138" cy="172" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
         <circle cx="146" cy="176" r="3.5" fill="${nailColor}" stroke="#fff" stroke-width="0.6"/>
-        <!-- Face -->
         <ellipse cx="90" cy="98" rx="44" ry="46" fill="#fde6d8"/>
-        <!-- Bangs -->
         <path d="M46 86 Q90 48 134 86 Q116 62 90 66 Q64 62 46 86 Z" fill="${hairColor}"/>
-        <!-- Eyes -->
         <circle cx="72" cy="94" r="5" fill="#1e293b"/>
         <circle cx="108" cy="94" r="5" fill="#1e293b"/>
         <circle cx="74" cy="92" r="1.8" fill="#fff"/>
         <circle cx="110" cy="92" r="1.8" fill="#fff"/>
-        <!-- Smile -->
         <path d="M80 120 Q90 127 100 120" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
         ${makeupSvg}
         ${shadesSvg}
