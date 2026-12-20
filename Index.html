@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Math Quest</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #fce7f3 100%);
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.1), 0 8px 10px -6px rgba(30, 41, 59, 0.08);
+      --radius: 20px;
+    }
+
+    body[data-theme="ocean"] {
+      --bg-gradient: linear-gradient(135deg, #cffafe 0%, #bfdbfe 50%, #a5f3fc 100%);
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+    }
+    body[data-theme="forest"] {
+      --bg-gradient: linear-gradient(135deg, #dcfce7 0%, #d1fae5 50%, #fef9c3 100%);
+      --primary: #059669;
+      --primary-dark: #047857;
+    }
+    body[data-theme="sunset"] {
+      --bg-gradient: linear-gradient(135deg, #ffedd5 0%, #fecdd3 50%, #fde68a 100%);
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+    }
+    body[data-theme="galaxy"] {
+      --bg-gradient: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #8b5cf6;
+      --primary-dark: #7c3aed;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 12px 40px;
+      transition: background 0.4s ease;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 900px;
+    }
+
+    /* Header / Profile Bar */
+    .header {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-badge {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a, #fbcfe8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      cursor: pointer;
+      border: 3px solid var(--primary);
+      user-select: none;
+    }
+    .avatar-accessory {
+      position: absolute;
+      top: -12px;
+      right: -6px;
+      font-size: 22px;
+    }
+
+    .player-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .profile-switcher {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .profile-btn {
+      border: 2px solid transparent;
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--text-main);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .profile-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: rgba(100, 116, 139, 0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      transition: transform 0.1s, border-color 0.2s;
+    }
+    .nav-btn:hover { transform: translateY(-1px); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      background: rgba(100, 116, 139, 0.1);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    /* Worlds & Levels */
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .world-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--primary);
+    }
+    .world-card.locked {
+      opacity: 0.65;
+    }
+    .world-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .world-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .level-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .level-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid rgba(100, 116, 139, 0.18);
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .level-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.08);
+    }
+    .level-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+    .level-btn.special-test {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .level-btn.boss {
+      border-color: #ec4899;
+      background: rgba(236, 72, 153, 0.1);
+    }
+    .level-stars {
+      font-size: 14px;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    /* Quiz Arena */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(100, 116, 139, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #ec4899);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 24px 14px;
+      font-size: 28px;
+      font-weight: 800;
+      border-radius: 16px;
+      background: rgba(99, 102, 241, 0.07);
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .choice-btn {
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 800;
+      border-radius: 16px;
+      border: 3px solid rgba(100, 116, 139, 0.2);
+      background: var(--card-bg);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .choice-btn.correct {
+      background: #10b981;
+      border-color: #059669;
+      color: #fff;
+    }
+    .choice-btn.wrong {
+      background: #ef4444;
+      border-color: #dc2626;
+      color: #fff;
+    }
+
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .answer-input {
+      width: 220px;
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      padding: 12px;
+      border-radius: 14px;
+      border: 3px solid var(--primary);
+      background: var(--card-bg);
+      color: var(--text-main);
+    }
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 68px);
+      gap: 8px;
+    }
+    .num-key {
+      padding: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: none;
+      background: rgba(100, 116, 139, 0.15);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .num-key:active { transform: scale(0.95); }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.45;
+    }
+    .feedback-box.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #047857;
+    }
+    body[data-theme="galaxy"] .feedback-box.ok { color: #6ee7b7; }
+    .feedback-box.bad {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      color: #b91c1c;
+    }
+    body[data-theme="galaxy"] .feedback-box.bad { color: #fca5a5; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: rgba(100, 116, 139, 0.16);
+      color: var(--text-main);
+      border: none;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Shop & Trophies */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    .shop-item {
+      border: 2px solid rgba(100, 116, 139, 0.2);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .shop-item.selected {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.12);
+    }
+    .shop-emoji { font-size: 36px; margin-bottom: 6px; }
+    .shop-name { font-weight: 700; font-size: 14px; }
+    .shop-price { font-size: 13px; color: var(--text-muted); margin-top: 4px; font-weight: 700; }
+
+    /* Scratchpad Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 16px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+    }
+    #scratchCanvas {
+      width: 100%;
+      height: 300px;
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+      margin: 10px 0;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .hidden { display: none !important; }
+    .hint-text {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.65);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    body[data-theme="galaxy"] .hint-text {
+      background: rgba(15, 23, 42, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="profile-left">
+        <div class="avatar-badge" id="headerAvatar" onclick="switchTab('shop')" title="Customize Avatar">
+          <span id="headerAvatarEmoji">🦄</span>
+          <span class="avatar-accessory" id="headerAccessory"></span>
+        </div>
+        <div class="player-info">
+          <div class="profile-switcher">
+            <button class="profile-btn active" id="btnProfileAvery" onclick="switchProfile('avery')">Avery</button>
+            <button class="profile-btn" id="btnProfilePayton" onclick="switchProfile('payton')">Payton</button>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="playerSubtitle">2nd Grade Explorer</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-pill">⭐ <span id="statStars">0</span></div>
+        <div class="stat-pill">💎 <span id="statPoints">0</span> pts</div>
+        <div class="stat-pill">🔥 <span id="statStreak">0</span> streak</div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-bar">
+      <button class="nav-btn active" id="nav-worlds" onclick="switchTab('worlds')">🗺️ Worlds</button>
+      <button class="nav-btn" id="nav-speed" onclick="switchTab('speed')">⚡ Speed Round</button>
+      <button class="nav-btn" id="nav-shop" onclick="switchTab('shop')">🛍️ Avatar & Shop</button>
+      <button class="nav-btn" id="nav-trophies" onclick="switchTab('trophies')">🏆 Trophies</button>
+    </div>
+
+    <!-- Worlds View -->
+    <div id="view-worlds">
+      <div class="toolbar-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="freePlayToggle" onchange="toggleFreePlay()" />
+          Free Play (Unlock all levels)
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="typeModeToggle" onchange="toggleTypeMode()" />
+          Type-in answers (Numpad)
+        </label>
+      </div>
+      <div class="world-grid" id="worldGrid"></div>
+    </div>
+
+    <!-- Speed Round Setup View -->
+    <div id="view-speed" class="card hidden">
+      <h2 style="margin-top:0;">⚡ Speed Round</h2>
+      <p style="color:var(--text-muted);">Beat your personal best score! Earn bonus stars for every 5 correct answers.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <label class="toggle-label">
+          Grade Mix:
+          <select id="speedGradeSelect" style="font-weight:700; border:none; background:transparent; font-size:14px;">
+            <option value="2">2nd Grade</option>
+            <option value="3">3rd Grade</option>
+            <option value="4">4th Grade</option>
+            <option value="5">5th Grade</option>
+            <option value="6">6th Grade Bonus</option>
+            <option value="mix">Mixed (Grades 2–5)</option>
+          </select>
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="speedTimerToggle" checked />
+          60-second timer
+        </label>
+      </div>
+      <div style="font-weight:800; margin-bottom:16px;">Personal Best: <span id="speedBest">0</span> correct</div>
+      <button class="btn-primary" onclick="startSpeedRound()">Start Speed Round</button>
+    </div>
+
+    <!-- Quiz Arena View -->
+    <div id="view-quiz" class="card hidden">
+      <div class="quiz-top">
+        <button class="btn-secondary" onclick="exitQuiz()">← Back</button>
+        <div style="font-weight:800;" id="quizTitle">Level</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="stat-pill hidden" id="timerPill">⏱️ <span id="timerText">60</span>s</span>
+          <button class="btn-secondary" onclick="openScratchpad()">✏️ Scratchpad</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="quizProgress"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">
+        <span id="questionCounter">Question 1 of 8</span>
+        <span id="quizScoreText">Score: 0</span>
+      </div>
+
+      <div class="question-box" id="questionText">2 + 2 = ?</div>
+
+      <div class="choices-grid" id="choicesGrid"></div>
+
+      <div class="input-area hidden" id="inputArea">
+        <input type="text" class="answer-input" id="answerInput" placeholder="Answer" readonly />
+        <div class="numpad">
+          <button class="num-key" onclick="padKey('1')">1</button>
+          <button class="num-key" onclick="padKey('2')">2</button>
+          <button class="num-key" onclick="padKey('3')">3</button>
+          <button class="num-key" onclick="padKey('4')">4</button>
+          <button class="num-key" onclick="padKey('5')">5</button>
+          <button class="num-key" onclick="padKey('6')">6</button>
+          <button class="num-key" onclick="padKey('7')">7</button>
+          <button class="num-key" onclick="padKey('8')">8</button>
+          <button class="num-key" onclick="padKey('9')">9</button>
+          <button class="num-key" onclick="padKey('del')">⌫</button>
+          <button class="num-key" onclick="padKey('0')">0</button>
+          <button class="num-key" onclick="padKey('/')">/</button>
+        </div>
+        <button class="btn-primary" id="submitInputBtn" onclick="submitInputAnswer()">Submit Answer</button>
+      </div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <div id="feedbackMsg"></div>
+        <div class="hint-text hidden" id="hintText"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-secondary hidden" id="hintBtn" onclick="showHint()">💡 Show Me How</button>
+        <button class="btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+
+    <!-- Results View -->
+    <div id="view-results" class="card hidden" style="text-align:center;">
+      <div style="font-size:54px; margin-bottom:6px;" id="resEmoji">🎉</div>
+      <h2 id="resTitle" style="margin:0 0 8px;">Level Complete!</h2>
+      <div style="font-size:32px; margin-bottom:10px;" id="resStars">⭐⭐⭐</div>
+      <p style="font-size:18px; font-weight:700;" id="resSummary">You got 8 out of 8 right!</p>
+      <p style="color:var(--text-muted); font-weight:600;" id="resRewards">+80 pts • +3 stars</p>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="retryLast()">Play Again</button>
+        <button class="btn-secondary" onclick="switchTab('worlds')">Back to Worlds</button>
+      </div>
+    </div>
+
+    <!-- Shop View -->
+    <div id="view-shop" class="card hidden">
+      <h2 style="margin-top:0;">Choose Avatar (Free!)</h2>
+      <div class="shop-grid" id="avatarGrid"></div>
+
+      <h3>Accessories (Spend Stars)</h3>
+      <div class="shop-grid" id="accessoryGrid"></div>
+
+      <h3>Color Themes</h3>
+      <div class="shop-grid" id="themeGrid"></div>
+    </div>
+
+    <!-- Trophies View -->
+    <div id="view-trophies" class="card hidden">
+      <h2 style="margin-top:0;">🏆 Trophy Case</h2>
+      <div class="shop-grid" id="trophyGrid"></div>
+      <hr style="border:none; border-top:1px solid rgba(100,116,139,0.2); margin:24px 0 16px;" />
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span style="font-size:13px; color:var(--text-muted);">Progress is saved automatically on this device for both Avery and Payton.</span>
+        <button class="btn-secondary" style="color:var(--danger);" onclick="resetCurrentProfile()">Reset Current Player</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scratchpad Modal -->
+  <div class="modal-backdrop" id="scratchModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">✏️ Scratchpad</h3>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" onclick="clearCanvas()">Clear</button>
+          <button class="btn-primary" onclick="closeScratchpad()">Done</button>
+        </div>
+      </div>
+      <canvas id="scratchCanvas" width="480" height="300"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Data Definitions ----------
+    const AVATARS = [
+      { id: "unicorn", emoji: "🦄", name: "Unicorn" },
+      { id: "astronaut", emoji: "👩‍🚀", name: "Astronaut" },
+      { id: "puppy", emoji: "🐶", name: "Puppy" },
+      { id: "owl", emoji: "🦉", name: "Owl" },
+      { id: "dragon", emoji: "🐉", name: "Dragon" },
+      { id: "soccer", emoji: "⚽", name: "Soccer Star" }
+    ];
+
+    const ACCESSORIES = [
+      { id: "none", emoji: "🚫", name: "None", cost: 0 },
+      { id: "crown", emoji: "👑", name: "Crown", cost: 5 },
+      { id: "party", emoji: "🎉", name: "Party Hat", cost: 8 },
+      { id: "star", emoji: "🌟", name: "Gold Star", cost: 10 },
+      { id: "glasses", emoji: "😎", name: "Cool Shades", cost: 12 },
+      { id: "grad", emoji: "🎓", name: "Grad Cap", cost: 15 },
+      { id: "trophy", emoji: "🏆", name: "Champ Cup", cost: 20 }
+    ];
+
+    const THEMES = [
+      { id: "default", emoji: "🌈", name: "Candy Sky", cost: 0 },
+      { id: "ocean", emoji: "🌊", name: "Ocean Wave", cost: 6 },
+      { id: "forest", emoji: "🌲", name: "Mint Forest", cost: 8 },
+      { id: "sunset", emoji: "🌅", name: "Sunset Glow", cost: 10 },
+      { id: "galaxy", emoji: "🌌", name: "Night Galaxy", cost: 15 }
+    ];
+
+    const TROPHIES = [
+      { id: "first_win", emoji: "🌟", name: "First Steps", desc: "Complete your first level" },
+      { id: "streak_5", emoji: "🔥", name: "5 in a Row!", desc: "Get 5 correct in a row" },
+      { id: "streak_10", emoji: "⚡", name: "10 in a Row!", desc: "Get 10 correct in a row" },
+      { id: "mult_master", emoji: "✖️", name: "Multiply Pro", desc: "Pass 3rd Grade Multiplication" },
+      { id: "frac_wizard", emoji: "🍕", name: "Fraction Wizard", desc: "Pass 4th Grade Fractions Test" },
+      { id: "boss_slayer", emoji: "🐉", name: "Boss Slayer", desc: "Beat any World Boss level" },
+      { id: "speed_star", emoji: "🚀", name: "Speed Star", desc: "Score 10+ in Speed Round" },
+      { id: "shopper", emoji: "👑", name: "Style Icon", desc: "Buy an accessory or theme" },
+      { id: "century", emoji: "💯", name: "500 Club", desc: "Reach 500 total points" }
+    ];
+
+    const WORLDS = [
+      {
+        grade: 2,
+        title: "2nd Grade World",
+        sub: "Add & subtract, skip counting, place value",
+        levels: [
+          { id: "2-1", name: "Add & Subtract within 100", count: 8, gen: () => genAddSub(100) },
+          { id: "2-2", name: "Skip Counting", count: 8, gen: () => genSkipCount() },
+          { id: "2-3", name: "Place Value", count: 8, gen: () => genPlaceValue() },
+          { id: "2-boss", name: "2nd Grade Boss Battle", count: 10, boss: true, gen: () => pick([() => genAddSub(100), genSkipCount, genPlaceValue])() }
+        ]
+      },
+      {
+        grade: 3,
+        title: "3rd Grade World",
+        sub: "Multiplication, division, rounding, intro fractions",
+        levels: [
+          { id: "3-1", name: "Multiplication Facts", count: 8, trophy: "mult_master", gen: () => genMult(10) },
+          { id: "3-2", name: "Division Facts", count: 8, gen: () => genDiv(10) },
+          { id: "3-3", name: "Rounding Numbers", count: 8, gen: () => genRound() },
+          { id: "3-4", name: "Intro to Fractions", count: 8, gen: () => genFracIntro() },
+          { id: "3-boss", name: "3rd Grade Boss Battle", count: 10, boss: true, gen: () => pick([() => genMult(10), () => genDiv(10), genRound, genFracIntro])() }
+        ]
+      },
+      {
+        grade: 4,
+        title: "4th Grade World",
+        sub: "Multi-digit mult, long division, fractions test, area",
+        levels: [
+          { id: "4-1", name: "Multi-Digit Multiplication", count: 8, gen: () => genMultiMult() },
+          { id: "4-2", name: "Division & Remainders", count: 8, gen: () => genDiv4() },
+          { id: "4-3", name: "Area & Perimeter", count: 8, gen: () => genAreaPerim() },
+          { id: "4-frac-test", name: "⭐ Fractions Test (4th Grade)", count: 12, special: true, trophy: "frac_wizard", gen: () => genFracTest4() },
+          { id: "4-boss", name: "4th Grade Boss Battle", count: 10, boss: true, gen: () => pick([genMultiMult, genDiv4, genAreaPerim, genFracTest4])() }
+        ]
+      },
+      {
+        grade: 5,
+        title: "5th Grade World",
+        sub: "Decimals, order of operations, volume, fractions",
+        levels: [
+          { id: "5-1", name: "Decimal Add & Subtract", count: 8, gen: () => genDecimals() },
+          { id: "5-2", name: "Order of Operations", count: 8, gen: () => genPEMDAS() },
+          { id: "5-3", name: "Volume of Prisms", count: 8, gen: () => genVolume() },
+          { id: "5-boss", name: "5th Grade Boss Battle", count: 10, boss: true, gen: () => pick([genDecimals, genPEMDAS, genVolume, genFracTest4])() }
+        ]
+      },
+      {
+        grade: 6,
+        title: "Bonus 6th Grade Challenge",
+        sub: "Exponents, percentages, negative numbers",
+        levels: [
+          { id: "6-1", name: "Exponents & Squares", count: 8, gen: () => genExponents() },
+          { id: "6-2", name: "Percentages", count: 8, gen: () => genPercent() },
+          { id: "6-3", name: "Integers & Negatives", count: 8, gen: () => genIntegers() }
+        ]
+      }
+    ];
+
+    // ---------- Helpers ----------
+    function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+    function simplifyFrac(n, d) {
+      const g = gcd(Math.abs(n), Math.abs(d));
+      return `${n / g}/${d / g}`;
+    }
+
+    function makeChoices(correct, generators) {
+      const set = new Set([String(correct)]);
+      let tries = 0;
+      while (set.size < 4 && tries < 40) {
+        tries++;
+        const cand = String(generators());
+        if (cand && cand !== String(correct) && cand !== "NaN") set.add(cand);
+      }
+      let fallback = 1;
+      while (set.size < 4) {
+        set.add(typeof correct === "number" ? String(correct + fallback) : `${fallback}/${fallback + 1}`);
+        fallback++;
+      }
+      return Array.from(set).sort(() => Math.random() - 0.5);
+    }
+
+    // ---------- Question Generators ----------
+    function genAddSub(max) {
+      const isAdd = Math.random() > 0.5;
+      if (isAdd) {
+        const a = rand(12, Math.floor(max * 0.6));
+        const b = rand(11, max - a);
+        const ans = a + b;
+        return {
+          q: `${a} + ${b} = ?`,
+          ans: String(ans),
+          choices: makeChoices(ans, () => ans + pick([-10, -2, -1, 1, 2, 10])),
+          hint: `Add the tens first (${Math.floor(a/10)*10} + ${Math.floor(b/10)*10}), then add the ones (${a%10} + ${b%10}).`
+        };
+      } else {
+        const a = rand(25, max);
+        const b = rand(11, a - 5);
+        const ans = a - b;
+        return {
+          q: `${a} − ${b} = ?`,
+          ans: String(ans),
+          choices: makeChoices(ans, () => Math.max(0, ans + pick([-10, -2, -1, 1, 2, 10]))),
+          hint: `Start at ${a} and subtract ${Math.floor(b/10)*10}, then subtract ${b%10}.`
+        };
+      }
+    }
+
+    function genSkipCount() {
+      const step = pick([2, 3, 4, 5, 10]);
+      const start = rand(1, 8) * step;
+      const seq = [start, start + step, start + step * 2];
+      const ans = start + step * 3;
+      return {
+        q: `${seq.join(", ")}, ___ ?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => ans + pick([-step, step, 2, -2, step * 2])),
+        hint: `Each number goes up by ${step}. Add ${step} to ${seq[2]}.`
+      };
+    }
+
+    function genPlaceValue() {
+      const h = rand(1, 9), t = rand(0, 9), o = rand(0, 9);
+      const num = h * 100 + t * 10 + o;
+      const place = pick(["hundreds", "tens", "ones"]);
+      const ans = place === "hundreds" ? h * 100 : place === "tens" ? t * 10 : o;
+      return {
+        q: `What is the value of the ${place} digit in ${num}?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => pick([h, t, o, h*10, t*10, h*100, t*100, o*10])),
+        hint: `Break ${num} apart: ${h*100} (hundreds) + ${t*10} (tens) + ${o} (ones).`
+      };
+    }
+
+    function genMult(max) {
+      const a = rand(2, max), b = rand(2, max);
+      const ans = a * b;
+      return {
+        q: `${a} × ${b} = ?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => ans + pick([-a, a, -b, b, 2, -2])),
+        hint: `Think of ${a} groups of ${b}, or skip-count by ${b} a total of ${a} times.`
+      };
+    }
+
+    function genDiv(max) {
+      const b = rand(2, max), ans = rand(2, max);
+      const a = b * ans;
+      return {
+        q: `${a} ÷ ${b} = ?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => Math.max(1, ans + pick([-2, -1, 1, 2, 3]))),
+        hint: `Turn it into multiplication: ${b} × ? = ${a}.`
+      };
+    }
+
+    function genRound() {
+      const to = pick([10, 100]);
+      const n = to === 10 ? rand(12, 98) : rand(110, 980);
+      const ans = Math.round(n / to) * to;
+      return {
+        q: `Round ${n} to the nearest ${to}`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => ans + pick([-to, to, to * 2, -to * 2])),
+        hint: `Look at the digit to the right of the ${to}s place. If it's 5 or more, round up!`
+      };
+    }
+
+    function genFracIntro() {
+      const d = pick([2, 3, 4, 6, 8]);
+      const n1 = rand(1, d - 1);
+      const n2 = rand(1, d - n1);
+      const ans = `${n1 + n2}/${d}`;
+      return {
+        q: `${n1}/${d} + ${n2}/${d} = ?`,
+        ans,
+        choices: makeChoices(ans, () => `${rand(1, d)}/${d}`),
+        hint: `When the bottom numbers (denominators) match, just add the top numbers: ${n1} + ${n2} = ${n1 + n2}, keep ${d} on the bottom.`
+      };
+    }
+
+    function genMultiMult() {
+      const a = rand(12, 48), b = rand(3, 9);
+      const ans = a * b;
+      return {
+        q: `${a} × ${b} = ?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => ans + pick([-b, b, -10, 10, 20, -20])),
+        hint: `Break ${a} into ${Math.floor(a/10)*10} + ${a%10}. Multiply each by ${b} and add them together!`
+      };
+    }
+
+    function genDiv4() {
+      const b = rand(3, 9), q = rand(11, 29);
+      const a = b * q;
+      return {
+        q: `${a} ÷ ${b} = ?`,
+        ans: String(q),
+        choices: makeChoices(q, () => Math.max(2, q + pick([-3, -2, -1, 1, 2, 3]))),
+        hint: `Estimate with friendly numbers: ${b} × 10 = ${b*10}. Subtract and keep dividing.`
+      };
+    }
+
+    function genAreaPerim() {
+      const w = rand(3, 12), h = rand(3, 12);
+      const isArea = Math.random() > 0.5;
+      const ans = isArea ? w * h : 2 * (w + h);
+      return {
+        q: `Rectangle: ${w} × ${h}. What is the ${isArea ? "AREA" : "PERIMETER"}?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => isArea ? 2 * (w + h) + pick([-2, 0, 2, 4]) : w * h + pick([-2, 0, 2])),
+        hint: isArea ? `Area = length × width = ${w} × ${h}.` : `Perimeter = add all 4 sides: ${w} + ${w} + ${h} + ${h}.`
+      };
+    }
+
+    // Dedicated 4th Grade Fractions Test generator (4 skill types)
+    function genFracTest4() {
+      const type = pick(["equiv", "compare", "addsub", "mixed"]);
+      if (type === "equiv") {
+        const baseN = rand(1, 4), baseD = rand(baseN + 1, 6);
+        const mult = pick([2, 3, 4]);
+        const ansN = baseN * mult, ansD = baseD * mult;
+        return {
+          q: `Which fraction is equivalent to ${baseN}/${baseD}?`,
+          ans: `${ansN}/${ansD}`,
+          choices: makeChoices(`${ansN}/${ansD}`, () => `${ansN + pick([-1, 1, 2])}/${ansD + pick([0, 1, 2])}`),
+          hint: `Multiply both top and bottom of ${baseN}/${baseD} by ${mult}: (${baseN}×${mult}) / (${baseD}×${mult}) = ${ansN}/${ansD}.`
+        };
+      } else if (type === "compare") {
+        const d1 = pick([3, 4, 5, 6, 8, 10]);
+        let d2 = pick([3, 4, 5, 6, 8, 10]);
+        while (d2 === d1) d2 = pick([3, 4, 5, 6, 8, 10]);
+        const n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1);
+        const v1 = n1 / d1, v2 = n2 / d2;
+        const ans = v1 > v2 ? `${n1}/${d1}` : v2 > v1 ? `${n2}/${d2}` : "Equal";
+        return {
+          q: `Which fraction is BIGGER: ${n1}/${d1} or ${n2}/${d2}?`,
+          ans,
+          choices: [`${n1}/${d1}`, `${n2}/${d2}`, "Equal", "Cannot tell"],
+          hint: `Compare to 1/2, or cross-multiply: ${n1}×${d2} = ${n1*d2} vs ${n2}×${d1} = ${n2*d1}.`
+        };
+      } else if (type === "addsub") {
+        const d = pick([4, 5, 6, 8, 10, 12]);
+        const isAdd = Math.random() > 0.4;
+        if (isAdd) {
+          const n1 = rand(1, d - 2), n2 = rand(1, d - n1);
+          const ans = `${n1 + n2}/${d}`;
+          return {
+            q: `Add: ${n1}/${d} + ${n2}/${d} = ?`,
+            ans,
+            choices: makeChoices(ans, () => `${rand(1, d)}/${d}`),
+            hint: `Keep the denominator ${d} and add the numerators: ${n1} + ${n2} = ${n1 + n2}.`
+          };
+        } else {
+          const n1 = rand(3, d - 1), n2 = rand(1, n1 - 1);
+          const ans = `${n1 - n2}/${d}`;
+          return {
+            q: `Subtract: ${n1}/${d} − ${n2}/${d} = ?`,
+            ans,
+            choices: makeChoices(ans, () => `${rand(1, d)}/${d}`),
+            hint: `Keep the denominator ${d} and subtract the numerators: ${n1} − ${n2} = ${n1 - n2}.`
+          };
+        }
+      } else {
+        const d = pick([2, 3, 4, 5]);
+        const whole = rand(1, 3), rem = rand(1, d - 1);
+        const top = whole * d + rem;
+        return {
+          q: `Convert mixed number ${whole} ${rem}/${d} to an improper fraction`,
+          ans: `${top}/${d}`,
+          choices: makeChoices(`${top}/${d}`, () => `${top + pick([-2, -1, 1, 2])}/${d}`),
+          hint: `Multiply whole × denominator, then add numerator: (${whole} × ${d}) + ${rem} = ${top}. Keep ${d} on the bottom.`
+        };
+      }
+    }
+
+    function genDecimals() {
+      const a = (rand(11, 89) / 10).toFixed(1);
+      const b = (rand(11, 59) / 10).toFixed(1);
+      const ans = (parseFloat(a) + parseFloat(b)).toFixed(1);
+      return {
+        q: `${a} + ${b} = ?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => (parseFloat(ans) + pick([-1, -0.1, 0.1, 0.2, 1])).toFixed(1)),
+        hint: `Line up the decimal points and add tenths, then ones.`
+      };
+    }
+
+    function genPEMDAS() {
+      const a = rand(2, 10), b = rand(2, 6), c = rand(2, 6);
+      const ans = a + b * c;
+      return {
+        q: `${a} + ${b} × ${c} = ?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => pick([(a + b) * c, ans + 2, ans - 2, ans + b])),
+        hint: `Order of operations: multiply FIRST (${b} × ${c} = ${b*c}), then add ${a}.`
+      };
+    }
+
+    function genVolume() {
+      const l = rand(2, 6), w = rand(2, 6), h = rand(2, 5);
+      const ans = l * w * h;
+      return {
+        q: `Box volume: length ${l}, width ${w}, height ${h}`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => pick([l + w + h, l * w, ans + h, ans - w])),
+        hint: `Volume = length × width × height = ${l} × ${w} × ${h}.`
+      };
+    }
+
+    function genExponents() {
+      const base = rand(2, 9), exp = base <= 4 ? pick([2, 3]) : 2;
+      const ans = Math.pow(base, exp);
+      return {
+        q: `${base}${exp === 2 ? "²" : "³"} = ?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => pick([base * exp, ans + base, ans - base, ans + 2])),
+        hint: exp === 2 ? `${base}² means ${base} × ${base}.` : `${base}³ means ${base} × ${base} × ${base}.`
+      };
+    }
+
+    function genPercent() {
+      const p = pick([10, 25, 50, 75]);
+      const base = pick([20, 40, 60, 80, 100, 120]);
+      const ans = (p / 100) * base;
+      return {
+        q: `What is ${p}% of ${base}?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => Math.max(1, ans + pick([-10, -5, 5, 10, 20]))),
+        hint: p === 50 ? `50% means half of ${base}.` : p === 25 ? `25% means divide ${base} by 4.` : p === 10 ? `10% means divide ${base} by 10.` : `Find 25% of ${base} (${base/4}) and multiply by 3.`
+      };
+    }
+
+    function genIntegers() {
+      const a = rand(-10, 5), b = rand(-8, 12);
+      const ans = a + b;
+      return {
+        q: `${a} + (${b}) = ?`,
+        ans: String(ans),
+        choices: makeChoices(ans, () => ans + pick([-2, -1, 1, 2, 4])),
+        hint: `Start at ${a} on a number line and move ${b >= 0 ? b + " spaces right" : Math.abs(b) + " spaces left"}.`
+      };
+    }
+
+    // ---------- Profile & Persistence ----------
+    const STORAGE_KEY = "math_quest_profiles_v2";
+
+    function createDefaultProfile(name, avatar, startGrade) {
+      const completed = {};
+      // If starting at 3rd grade (like Payton), pre-mark 2nd grade as unlocked via startGrade
+      return {
+        name,
+        startGrade,
+        stars: 0,
+        points: 0,
+        streak: 0,
+        bestStreak: 0,
+        speedBest: 0,
+        avatar,
+        accessory: "none",
+        ownedAccessories: ["none"],
+        theme: "default",
+        ownedThemes: ["default"],
+        completed, // levelId: stars (1-3)
+        trophies: [],
+        freePlay: false,
+        typeMode: false
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        active: "avery",
+        profiles: {
+          avery: createDefaultProfile("Avery", "unicorn", 2),
+          payton: createDefaultProfile("Payton", "owl", 3)
+        }
+      };
+    }
+
+    let appState = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+    function getProfile() {
+      return appState.profiles[appState.active];
+    }
+
+    // ---------- UI Rendering ----------
+    function switchProfile(id) {
+      appState.active = id;
+      saveState();
+      updateHeader();
+      renderWorlds();
+      renderShop();
+      renderTrophies();
+      document.getElementById("speedBest").textContent = getProfile().speedBest;
+      document.getElementById("speedGradeSelect").value = String(getProfile().startGrade);
+      switchTab("worlds");
+    }
+
+    function updateHeader() {
+      const p = getProfile();
+      document.body.setAttribute("data-theme", p.theme);
+      document.getElementById("btnProfileAvery").classList.toggle("active", appState.active === "avery");
+      document.getElementById("btnProfilePayton").classList.toggle("active", appState.active === "payton");
+      document.getElementById("playerSubtitle").textContent =
+        p.startGrade === 3 ? "3rd–5th Grade Explorer" : "2nd–5th Grade Explorer";
+
+      const av = AVATARS.find(a => a.id === p.avatar) || AVATARS[0];
+      const ac = ACCESSORIES.find(a => a.id === p.accessory);
+      document.getElementById("headerAvatarEmoji").textContent = av.emoji;
+      document.getElementById("headerAccessory").textContent = ac && ac.id !== "none" ? ac.emoji : "";
+
+      document.getElementById("statStars").textContent = p.stars;
+      document.getElementById("statPoints").textContent = p.points;
+      document.getElementById("statStreak").textContent = p.streak;
+      document.getElementById("freePlayToggle").checked = p.freePlay;
+      document.getElementById("typeModeToggle").checked = p.typeMode;
+    }
+
+    function switchTab(tab) {
+      ["worlds", "speed", "shop", "trophies", "quiz", "results"].forEach(id => {
+        document.getElementById("view-" + id).classList.add("hidden");
+      });
+      ["worlds", "speed", "shop", "trophies"].forEach(id => {
+        document.getElementById("nav-" + id).classList.remove("active");
+      });
+      document.getElementById("view-" + tab).classList.remove("hidden");
+      const navEl = document.getElementById("nav-" + tab);
+      if (navEl) navEl.classList.add("active");
+
+      if (tab === "worlds") renderWorlds();
+      if (tab === "shop") renderShop();
+      if (tab === "trophies") renderTrophies();
+      if (tab === "speed") {
+        document.getElementById("speedBest").textContent = getProfile().speedBest;
+      }
+      stopTimer();
+    }
+
+    function toggleFreePlay() {
+      getProfile().freePlay = document.getElementById("freePlayToggle").checked;
+      saveState();
+      renderWorlds();
+    }
+    function toggleTypeMode() {
+      getProfile().typeMode = document.getElementById("typeModeToggle").checked;
+      saveState();
+    }
+
+    function isWorldUnlocked(worldGrade) {
+      const p = getProfile();
+      if (p.freePlay) return true;
+      if (worldGrade <= p.startGrade) return true;
+      // Unlock next world when previous world's boss OR at least 2 levels are completed
+      const prevWorld = WORLDS.find(w => w.grade === worldGrade - 1);
+      if (!prevWorld) return true;
+      const doneCount = prevWorld.levels.filter(l => (p.completed[l.id] || 0) > 0).length;
+      return doneCount >= 2;
+    }
+
+    function renderWorlds() {
+      const p = getProfile();
+      const grid = document.getElementById("worldGrid");
+      grid.innerHTML = "";
+
+      WORLDS.forEach(world => {
+        const unlocked = isWorldUnlocked(world.grade);
+        const card = document.createElement("div");
+        card.className = "world-card" + (unlocked ? "" : " locked");
+
+        card.innerHTML = `
+          <div class="world-title">
+            <span>${world.title}</span>
+            <span>${unlocked ? "🔓" : "🔒"}</span>
+          </div>
+          <p class="world-sub">${world.sub}</p>
+        `;
+
+        const list = document.createElement("div");
+        list.className = "level-list";
+
+        world.levels.forEach(lvl => {
+          const stars = p.completed[lvl.id] || 0;
+          const btn = document.createElement("button");
+          btn.className = "level-btn" + (lvl.boss ? " boss" : "") + (lvl.special ? " special-test" : "");
+          btn.disabled = !unlocked;
+          btn.onclick = () => startLevel(world.grade, lvl);
+
+          const starStr = stars > 0 ? "⭐".repeat(stars) + "☆".repeat(3 - stars) : "Play →";
+          btn.innerHTML = `<span>${lvl.name}</span><span class="level-stars">${starStr}</span>`;
+          list.appendChild(btn);
+        });
+
+        card.appendChild(list);
+        grid.appendChild(card);
+      });
+    }
+
+    // ---------- Quiz Engine ----------
+    let session = null;
+    let timerInterval = null;
+
+    function startLevel(grade, lvl) {
+      session = {
+        mode: "level",
+        grade,
+        level: lvl,
+        index: 0,
+        total: lvl.count,
+        correct: 0,
+        currentQ: null,
+        answered: false
+      };
+      openQuizUI(lvl.name, false);
+      loadQuestion();
+    }
+
+    function startSpeedRound() {
+      const gradeVal = document.getElementById("speedGradeSelect").value;
+      const timed = document.getElementById("speedTimerToggle").checked;
+      session = {
+        mode: "speed",
+        gradeVal,
+        timed,
+        timeLeft: 60,
+        index: 0,
+        total: timed ? 999 : 10,
+        correct: 0,
+        currentQ: null,
+        answered: false
+      };
+      openQuizUI("⚡ Speed Round", timed);
+      if (timed) {
+        document.getElementById("timerText").textContent = "60";
+        timerInterval = setInterval(() => {
+          session.timeLeft--;
+          document.getElementById("timerText").textContent = session.timeLeft;
+          if (session.timeLeft <= 0) {
+            stopTimer();
+            finishSession();
+          }
+        }, 1000);
+      }
+      loadQuestion();
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function openQuizUI(title, showTimer) {
+      ["worlds", "speed", "shop", "trophies", "results"].forEach(id => {
+        document.getElementById("view-" + id).classList.add("hidden");
+      });
+      document.getElementById("view-quiz").classList.remove("hidden");
+      document.getElementById("quizTitle").textContent = title;
+      document.getElementById("timerPill").classList.toggle("hidden", !showTimer);
+    }
+
+    function getSpeedQuestion(gradeVal) {
+      if (gradeVal === "2") return pick([() => genAddSub(100), genSkipCount, genPlaceValue])();
+      if (gradeVal === "3") return pick([() => genMult(10), () => genDiv(10), genRound, genFracIntro])();
+      if (gradeVal === "4") return pick([genMultiMult, genDiv4, genAreaPerim, genFracTest4])();
+      if (gradeVal === "5") return pick([genDecimals, genPEMDAS, genVolume, genFracTest4])();
+      if (gradeVal === "6") return pick([genExponents, genPercent, genIntegers])();
+      return pick([() => genAddSub(100), () => genMult(10), genFracTest4, genPEMDAS])();
+    }
+
+    function loadQuestion() {
+      session.answered = false;
+      const q = session.mode === "speed" ? getSpeedQuestion(session.gradeVal) : session.level.gen();
+      session.currentQ = q;
+
+      document.getElementById("questionText").textContent = q.q;
+      document.getElementById("questionCounter").textContent =
+        session.mode === "speed" && session.timed
+          ? `Question ${session.index + 1}`
+          : `Question ${session.index + 1} of ${session.total}`;
+      document.getElementById("quizScoreText").textContent = `Score: ${session.correct}`;
+
+      const pct = session.mode === "speed" && session.timed
+        ? Math.min(100, ((60 - session.timeLeft) / 60) * 100)
+        : (session.index / session.total) * 100;
+      document.getElementById("quizProgress").style.width = pct + "%";
+
+      document.getElementById("feedbackBox").className = "feedback-box";
+      document.getElementById("hintText").classList.add("hidden");
+      document.getElementById("hintBtn").classList.add("hidden");
+      document.getElementById("nextBtn").classList.add("hidden");
+
+      const useInput = getProfile().typeMode && session.mode === "level" && !q.q.includes("Which fraction");
+      document.getElementById("choicesGrid").classList.toggle("hidden", useInput);
+      document.getElementById("inputArea").classList.toggle("hidden", !useInput);
+
+      if (useInput) {
+        document.getElementById("answerInput").value = "";
+        document.getElementById("submitInputBtn").disabled = false;
+      } else {
+        const grid = document.getElementById("choicesGrid");
+        grid.innerHTML = "";
+        q.choices.forEach(choice => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.textContent = choice;
+          btn.onclick = () => checkAnswer(choice, btn);
+          grid.appendChild(btn);
+        });
+      }
+    }
+
+    function padKey(k) {
+      if (session.answered) return;
+      const inp = document.getElementById("answerInput");
+      if (k === "del") inp.value = inp.value.slice(0, -1);
+      else inp.value += k;
+    }
+
+    function submitInputAnswer() {
+      const val = document.getElementById("answerInput").value.trim();
+      if (!val || session.answered) return;
+      document.getElementById("submitInputBtn").disabled = true;
+      checkAnswer(val, null);
+    }
+
+    function checkAnswer(chosen, clickedBtn) {
+      if (session.answered) return;
+      session.answered = true;
+      const p = getProfile();
+      const isRight = String(chosen).trim() === String(session.currentQ.ans).trim();
+
+      document.querySelectorAll(".choice-btn").forEach(b => {
+        b.disabled = true;
+        if (b.textContent === String(session.currentQ.ans)) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      const msg = document.getElementById("feedbackMsg");
+
+      if (isRight) {
+        session.correct++;
+        p.streak++;
+        if (p.streak > p.bestStreak) p.bestStreak = p.streak;
+        p.points += 10 + (p.streak >= 3 ? 5 : 0);
+        fb.className = "feedback-box ok";
+        msg.textContent = pick(["Awesome job! 🎉", "You nailed it! ⭐", "Super smart! 🚀", "Correct! Keep going! 💪"]);
+        if (p.streak === 5) awardTrophy("streak_5");
+        if (p.streak === 10) awardTrophy("streak_10");
+        if (p.points >= 500) awardTrophy("century");
+      } else {
+        if (clickedBtn) clickedBtn.classList.add("wrong");
+        p.streak = 0;
+        fb.className = "feedback-box bad";
+        msg.textContent = `Not quite! The answer is ${session.currentQ.ans}.`;
+        document.getElementById("hintBtn").classList.remove("hidden");
+      }
+
+      saveState();
+      updateHeader();
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    function showHint() {
+      const h = document.getElementById("hintText");
+      h.textContent = session.currentQ.hint;
+      h.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      session.index++;
+      if (session.mode === "level" && session.index >= session.total) {
+        finishSession();
+      } else if (session.mode === "speed" && !session.timed && session.index >= session.total) {
+        finishSession();
+      } else {
+        loadQuestion();
+      }
+    }
+
+    function exitQuiz() {
+      stopTimer();
+      switchTab("worlds");
+    }
+
+    function awardTrophy(id) {
+      const p = getProfile();
+      if (!p.trophies.includes(id)) p.trophies.push(id);
+    }
+
+    function finishSession() {
+      stopTimer();
+      const p = getProfile();
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-results").classList.remove("hidden");
+
+      let earnedStars = 0;
+      if (session.mode === "level") {
+        const pct = session.correct / session.total;
+        earnedStars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
+        const prev = p.completed[session.level.id] || 0;
+        if (earnedStars > prev) {
+          p.stars += (earnedStars - prev);
+          p.completed[session.level.id] = earnedStars;
+        } else if (earnedStars > 0) {
+          p.stars += 1; // Replay bonus star!
+        }
+
+        if (earnedStars >= 1) awardTrophy("first_win");
+        if (earnedStars >= 2 && session.level.boss) awardTrophy("boss_slayer");
+        if (earnedStars >= 2 && session.level.trophy) awardTrophy(session.level.trophy);
+
+        document.getElementById("resTitle").textContent = earnedStars >= 2 ? "Level Complete!" : "Nice Practice!";
+        document.getElementById("resStars").textContent = "⭐".repeat(earnedStars) + "☆".repeat(3 - earnedStars);
+        document.getElementById("resSummary").textContent = `You got ${session.correct} out of ${session.total} right!`;
+        document.getElementById("resRewards").textContent = `Stars balance: ${p.stars} • Points: ${p.points}`;
+      } else {
+        earnedStars = Math.floor(session.correct / 5);
+        p.stars += earnedStars;
+        if (session.correct > p.speedBest) p.speedBest = session.correct;
+        if (session.correct >= 10) awardTrophy("speed_star");
+        document.getElementById("resTitle").textContent = "Speed Round Done!";
+        document.getElementById("resStars").textContent = earnedStars > 0 ? "⭐".repeat(Math.min(5, earnedStars)) : "⚡";
+        document.getElementById("resSummary").textContent = `You answered ${session.correct} correctly!`;
+        document.getElementById("resRewards").textContent = `+${earnedStars} bonus stars • Personal Best: ${p.speedBest}`;
+      }
+
+      saveState();
+      updateHeader();
+      if (earnedStars >= 2 || session.correct >= 5) launchConfetti();
+    }
+
+    function retryLast() {
+      if (session.mode === "level") startLevel(session.grade, session.level);
+      else startSpeedRound();
+    }
+
+    // ---------- Shop & Trophies ----------
+    function renderShop() {
+      const p = getProfile();
+      const ag = document.getElementById("avatarGrid");
+      ag.innerHTML = "";
+      AVATARS.forEach(a => {
+        const div = document.createElement("div");
+        div.className = "shop-item" + (p.avatar === a.id ? " selected" : "");
+        div.innerHTML = `<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${p.avatar === a.id ? "Equipped" : "Free"}</div>`;
+        div.onclick = () => { p.avatar = a.id; saveState(); updateHeader(); renderShop(); };
+        ag.appendChild(div);
+      });
+
+      const acg = document.getElementById("accessoryGrid");
+      acg.innerHTML = "";
+      ACCESSORIES.forEach(a => {
+        const owned = p.ownedAccessories.includes(a.id);
+        const div = document.createElement("div");
+        div.className = "shop-item" + (p.accessory === a.id ? " selected" : "");
+        div.innerHTML = `<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${p.accessory === a.id ? "Equipped" : owned ? "Owned" : "⭐ " + a.cost}</div>`;
+        div.onclick = () => {
+          if (owned) p.accessory = a.id;
+          else if (p.stars >= a.cost) {
+            p.stars -= a.cost;
+            p.ownedAccessories.push(a.id);
+            p.accessory = a.id;
+            awardTrophy("shopper");
+          } else {
+            alert(`Need ${a.cost} stars! Keep practicing to earn more.`);
+            return;
+          }
+          saveState(); updateHeader(); renderShop();
+        };
+        acg.appendChild(div);
+      });
+
+      const tg = document.getElementById("themeGrid");
+      tg.innerHTML = "";
+      THEMES.forEach(t => {
+        const owned = p.ownedThemes.includes(t.id);
+        const div = document.createElement("div");
+        div.className = "shop-item" + (p.theme === t.id ? " selected" : "");
+        div.innerHTML = `<div class="shop-emoji">${t.emoji}</div><div class="shop-name">${t.name}</div><div class="shop-price">${p.theme === t.id ? "Active" : owned ? "Owned" : "⭐ " + t.cost}</div>`;
+        div.onclick = () => {
+          if (owned) p.theme = t.id;
+          else if (p.stars >= t.cost) {
+            p.stars -= t.cost;
+            p.ownedThemes.push(t.id);
+            p.theme = t.id;
+            awardTrophy("shopper");
+          } else {
+            alert(`Need ${t.cost} stars! Keep practicing to earn more.`);
+            return;
+          }
+          saveState(); updateHeader(); renderShop();
+        };
+        tg.appendChild(div);
+      });
+    }
+
+    function renderTrophies() {
+      const p = getProfile();
+      const g = document.getElementById("trophyGrid");
+      g.innerHTML = "";
+      TROPHIES.forEach(t => {
+        const unlocked = p.trophies.includes(t.id);
+        const div = document.createElement("div");
+        div.className = "shop-item" + (unlocked ? " selected" : "");
+        div.style.opacity = unlocked ? "1" : "0.45";
+        div.innerHTML = `<div class="shop-emoji">${unlocked ? t.emoji : "🔒"}</div><div class="shop-name">${t.name}</div><div class="shop-price">${t.desc}</div>`;
+        g.appendChild(div);
+      });
+    }
+
+    function resetCurrentProfile() {
+      const id = appState.active;
+      const p = getProfile();
+      if (!confirm(`Reset all stars, points, and progress for ${p.name}?`)) return;
+      appState.profiles[id] = createDefaultProfile(p.name, p.avatar, p.startGrade);
+      saveState();
+      updateHeader();
+      renderTrophies();
+      renderWorlds();
+    }
+
+    // ---------- Scratchpad ----------
+    const sCanvas = document.getElementById("scratchCanvas");
+    const sCtx = sCanvas.getContext("2d");
+    let drawing = false;
+    sCtx.lineWidth = 4;
+    sCtx.lineCap = "round";
+    sCtx.strokeStyle = "#334155";
+
+    function getPos(e) {
+      const rect = sCanvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return {
+        x: (t.clientX - rect.left) * (sCanvas.width / rect.width),
+        y: (t.clientY - rect.top) * (sCanvas.height / rect.height)
+      };
+    }
+    sCanvas.addEventListener("pointerdown", e => {
+      drawing = true;
+      const pos = getPos(e);
+      sCtx.beginPath();
+      sCtx.moveTo(pos.x, pos.y);
+    });
+    sCanvas.addEventListener("pointermove", e => {
+      if (!drawing) return;
+      const pos = getPos(e);
+      sCtx.lineTo(pos.x, pos.y);
+      sCtx.stroke();
+    });
+    window.addEventListener("pointerup", () => drawing = false);
+
+    function openScratchpad() { document.getElementById("scratchModal").classList.add("open"); }
+    function closeScratchpad() { document.getElementById("scratchModal").classList.remove("open"); }
+    function clearCanvas() { sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height); }
+
+    // ---------- Confetti ----------
+    function launchConfetti() {
+      const c = document.getElementById("confettiCanvas");
+      const ctx = c.getContext("2d");
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * c.width,
+        y: -20 - Math.random() * 100,
+        r: 4 + Math.random() * 6,
+        vy: 3 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 4,
+        color: pick(["#6366f1", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"])
+      }));
+      let frames = 0;
+      function anim() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        });
+        frames++;
+        if (frames < 95) requestAnimationFrame(anim);
+        else ctx.clearRect(0, 0, c.width, c.height);
+      }
+      anim();
+    }
+
+    // ---------- Init ----------
+    updateHeader();
+    renderWorlds();
+    document.getElementById("speedGradeSelect").value = String(getProfile().startGrade);
+  </script>
+</body>
+</html>
