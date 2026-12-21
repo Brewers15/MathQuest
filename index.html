@@ -118,32 +118,17 @@
     .teach-btn:hover { background: var(--primary); color: #fff; }
 
     /* Stacked Vertical Fractions */
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 4px;
-      line-height: 1.05;
-      font-weight: 800;
-    }
-    .frac-top {
-      border-bottom: 2.5px solid currentColor;
-      padding: 0 5px 2px;
-      min-width: 1.3em;
-      text-align: center;
-    }
-    .frac-bot {
-      padding: 2px 5px 0;
-      min-width: 1.3em;
-      text-align: center;
-    }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; line-height: 1.05; font-weight: 800; }
+    .frac-top { border-bottom: 2.5px solid currentColor; padding: 0 5px 2px; min-width: 1.3em; text-align: center; }
+    .frac-bot { padding: 2px 5px 0; min-width: 1.3em; text-align: center; }
     .choice-btn .frac-top { border-bottom-width: 2px; font-size: 0.9em; }
     .choice-btn .frac-bot { font-size: 0.9em; }
 
-    /* Visual Area/Perimeter Rectangle */
-    .shape-wrap { display: flex; justify-content: center; margin-top: 12px; }
+    /* Visual Shapes & Coins */
+    .shape-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
     .shape-wrap svg { max-width: 260px; height: auto; }
+    .coin-tray { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 14px; padding: 12px; background: rgba(255,255,255,0.6); border-radius: 14px; }
+    body[data-theme="galaxy"] .coin-tray { background: rgba(15,23,42,0.5); }
 
     /* Quiz Arena */
     .quiz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -167,6 +152,30 @@
     .btn-primary { background: var(--primary); color: #fff; border: none; border-radius: 14px; padding: 12px 22px; font-size: 15px; font-weight: 800; cursor: pointer; }
     .btn-secondary { background: rgba(100, 116, 139, 0.16); color: var(--text-main); border: none; border-radius: 14px; padding: 9px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
 
+    /* Sibling Challenges */
+    .challenge-card {
+      background: rgba(99, 102, 241, 0.08);
+      border: 2px solid rgba(99, 102, 241, 0.25);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .challenge-card.incoming { border-color: #ec4899; background: rgba(236, 72, 153, 0.1); }
+    .challenge-card.done { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
+
+    /* PIN Pad Modal */
+    .pin-dots { display: flex; justify-content: center; gap: 14px; margin: 14px 0 18px; }
+    .pin-dot { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--primary); background: transparent; transition: background 0.15s; }
+    .pin-dot.filled { background: var(--primary); }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 68px); gap: 10px; justify-content: center; margin-bottom: 10px; }
+    .pin-key { padding: 14px; font-size: 22px; font-weight: 800; border-radius: 14px; border: none; background: rgba(100,116,139,0.16); color: var(--text-main); cursor: pointer; }
+    .pin-key:active { transform: scale(0.94); }
+
     /* Glam Studio */
     .glam-layout { display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: start; }
     @media (max-width: 700px) { .glam-layout { grid-template-columns: 1fr; } }
@@ -174,7 +183,7 @@
     .glam-svg { width: 210px; height: 250px; display: block; margin: 0 auto; }
     .swatch { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px; border: 2px solid rgba(0,0,0,0.15); }
 
-    /* Room Decorator + Purchasable Room Themes */
+    /* Room Decorator */
     .room-stage {
       width: 100%; height: 280px; border-radius: 20px; border: 4px solid rgba(99, 102, 241, 0.28);
       position: relative; overflow: hidden; margin-bottom: 18px;
@@ -185,28 +194,11 @@
     .room-stage[data-wall="mint"] { background: linear-gradient(180deg, #bbf7d0 0%, #dcfce7 65%, #fef3c7 65%, #fde68a 100%); }
     .room-stage[data-wall="lavender"] { background: linear-gradient(180deg, #ddd6fe 0%, #f3e8ff 65%, #fce7f3 65%, #fbcfe8 100%); }
     .room-stage[data-wall="starry"] { background: linear-gradient(180deg, #1e1b4b 0%, #312e81 65%, #334155 65%, #1e293b 100%); }
-
-    /* Full Room Theme Overrides */
-    .room-stage[data-room-theme="christmas"] {
-      background: linear-gradient(180deg, #991b1b 0%, #b91c1c 65%, #78350f 65%, #451a03 100%);
-      border-color: #16a34a;
-    }
-    .room-stage[data-room-theme="ocean"] {
-      background: linear-gradient(180deg, #0284c7 0%, #7dd3fc 65%, #fef08a 65%, #facc15 100%);
-      border-color: #0369a1;
-    }
-    .room-stage[data-room-theme="castle"] {
-      background: linear-gradient(180deg, #f472b6 0%, #e9d5ff 65%, #fbcfe8 65%, #d8b4fe 100%);
-      border-color: #f59e0b;
-    }
-    .room-stage[data-room-theme="galaxy"] {
-      background: linear-gradient(180deg, #0f172a 0%, #312e81 65%, #1e293b 65%, #020617 100%);
-      border-color: #8b5cf6;
-    }
-    .room-theme-banner {
-      position: absolute; top: 8px; left: 12px; right: 12px; text-align: center;
-      font-size: 20px; pointer-events: none; letter-spacing: 6px;
-    }
+    .room-stage[data-room-theme="christmas"] { background: linear-gradient(180deg, #991b1b 0%, #b91c1c 65%, #78350f 65%, #451a03 100%); border-color: #16a34a; }
+    .room-stage[data-room-theme="ocean"] { background: linear-gradient(180deg, #0284c7 0%, #7dd3fc 65%, #fef08a 65%, #facc15 100%); border-color: #0369a1; }
+    .room-stage[data-room-theme="castle"] { background: linear-gradient(180deg, #f472b6 0%, #e9d5ff 65%, #fbcfe8 65%, #d8b4fe 100%); border-color: #f59e0b; }
+    .room-stage[data-room-theme="galaxy"] { background: linear-gradient(180deg, #0f172a 0%, #312e81 65%, #1e293b 65%, #020617 100%); border-color: #8b5cf6; }
+    .room-theme-banner { position: absolute; top: 8px; left: 12px; right: 12px; text-align: center; font-size: 20px; pointer-events: none; letter-spacing: 6px; }
     .room-item-art { position: absolute; user-select: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.14)); }
     .room-wall-art { top: 40px; left: 50%; transform: translateX(-50%); font-size: 54px; background: rgba(255,255,255,0.88); padding: 6px 14px; border-radius: 12px; border: 4px solid #a16207; }
     .room-lamp { top: 44px; right: 24px; font-size: 52px; }
@@ -215,7 +207,7 @@
     .room-bed { bottom: 28px; right: 42px; font-size: 74px; }
     .room-doll { bottom: 22px; left: 48%; transform: translateX(-50%); width: 92px; height: 112px; }
 
-    /* Victory Avatar Animations */
+    /* Animations */
     .res-avatar-stage {
       width: 140px; height: 140px; margin: 0 auto 10px; border-radius: 50%;
       background: linear-gradient(135deg, #fef08a, #fbcfe8, #bfdbfe); display: flex; align-items: center; justify-content: center;
@@ -233,12 +225,11 @@
     .dance-wiggle { animation: danceWiggle 0.75s ease-in-out infinite; }
     .dance-disco { animation: danceDisco 0.85s ease-in-out infinite; }
     .dance-gentle { animation: gentleNod 1.6s ease-in-out infinite; }
-
     @keyframes giftShake { 0%,100%{transform:rotate(0deg) scale(1)} 20%{transform:rotate(-8deg) scale(1.05)} 40%{transform:rotate(8deg) scale(1.05)} 60%{transform:rotate(-5deg) scale(1.03)} 80%{transform:rotate(5deg) scale(1.03)} }
     .grand-opening-box { background: linear-gradient(135deg, #ec4899, #8b5cf6, #f59e0b); color: #fff; border-radius: 20px; padding: 20px; text-align: center; cursor: pointer; margin-bottom: 18px; box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35); border: 3px dashed rgba(255,255,255,0.75); }
     .gift-emoji-big { font-size: 64px; display: inline-block; animation: giftShake 1.4s ease-in-out infinite; }
 
-    /* Squishy Playroom Modal */
+    /* Squishy Playroom */
     .playroom-stage { width: 100%; height: 240px; background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%); border-radius: 18px; border: 3px dashed rgba(236, 72, 153, 0.4); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; margin: 10px 0 14px; touch-action: none; }
     body[data-theme="galaxy"] .playroom-stage { background: radial-gradient(circle at 50% 45%, #334155 0%, #0f172a 100%); }
     #playSquishy { font-size: 112px; user-select: none; cursor: grab; display: inline-block; line-height: 1; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); will-change: transform; touch-action: none; }
@@ -248,7 +239,7 @@
     .color-dot { width: 30px; height: 30px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 2px 6px rgba(0,0,0,0.18); cursor: pointer; }
     .color-dot.active { outline: 3px solid var(--primary); outline-offset: 2px; transform: scale(1.12); }
 
-    /* Shop, Stickers, Squishies & Trophies */
+    /* Grids */
     .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 12px; margin-top: 10px; margin-bottom: 20px; }
     .shop-item { border: 2px solid rgba(100, 116, 139, 0.2); border-radius: 16px; padding: 12px 10px; text-align: center; cursor: pointer; transition: all 0.15s; user-select: none; }
     .shop-item.selected { border-color: var(--primary); background: rgba(99, 102, 241, 0.12); }
@@ -258,12 +249,10 @@
     .shop-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     .shop-price { font-size: 12px; color: var(--primary); margin-top: 5px; font-weight: 800; }
 
-    /* Volume Tabs */
+    /* Volume Tabs & Rarity */
     .vol-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .vol-tab { padding: 7px 12px; border-radius: 999px; border: 2px solid rgba(100,116,139,0.22); background: transparent; color: var(--text-main); font-weight: 800; font-size: 12.5px; cursor: pointer; }
     .vol-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* Rarity Tiers */
     .rarity-badge { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 0.4px; padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; text-transform: uppercase; }
     .rarity-badge.common { background: rgba(148,163,184,0.22); color: #475569; }
     .rarity-badge.rare { background: linear-gradient(90deg, #8b5cf6, #3b82f6); color: #fff; }
@@ -284,17 +273,13 @@
     .flip-scene { width: 220px; height: 270px; margin: 12px auto; perspective: 1000px; cursor: pointer; }
     .flip-card { width: 100%; height: 100%; position: relative; transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1); transform-style: preserve-3d; }
     .flip-card.flipped { transform: rotateY(180deg); }
-    .flip-face {
-      position: absolute; inset: 0; border-radius: 20px; backface-visibility: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center;
-    }
+    .flip-face { position: absolute; inset: 0; border-radius: 20px; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; text-align: center; }
     .flip-back { background: linear-gradient(145deg, #1e293b, #4338ca); color: #fff; border: 5px solid #cbd5e1; font-weight: 900; }
     .flip-back.rare-hint { border-color: #8b5cf6; animation: rareShimmer 1.3s ease-in-out infinite; }
     .flip-back.ultra-hint { border-color: #f59e0b; background: linear-gradient(145deg, #78350f, #be185d); animation: ultraGlow 0.9s ease-in-out infinite; }
     .flip-front { background: #fff; color: #1e293b; transform: rotateY(180deg); border: 4px solid #cbd5e1; }
     .flip-front.rare-front { border-color: #8b5cf6; background: linear-gradient(160deg, #fff 0%, #f5f3ff 60%, #eff6ff 100%); }
     .flip-front.ultra-front { border: 5px solid #f59e0b; background: linear-gradient(160deg, #fef9c3 0%, #fce7f3 50%, #ede9fe 100%); }
-
     .pack-box { background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; border-radius: 18px; padding: 18px; text-align: center; cursor: pointer; margin-bottom: 18px; font-weight: 800; font-size: 18px; box-shadow: 0 8px 20px rgba(236, 72, 153, 0.3); }
 
     /* Parent Dashboard */
@@ -330,8 +315,8 @@
         </div>
         <div class="player-info">
           <div class="profile-switcher">
-            <button class="profile-btn active" id="btnProfileAvery" onclick="switchProfile('avery')">Avery</button>
-            <button class="profile-btn" id="btnProfilePayton" onclick="switchProfile('payton')">Payton</button>
+            <button class="profile-btn active" id="btnProfileAvery" onclick="requestSwitchProfile('avery')">Avery</button>
+            <button class="profile-btn" id="btnProfilePayton" onclick="requestSwitchProfile('payton')">Payton</button>
           </div>
           <div class="rank-badge" id="playerRank">🌱 Math Explorer</div>
         </div>
@@ -349,6 +334,7 @@
     <!-- Navigation -->
     <div class="nav-bar">
       <button class="nav-btn active" id="nav-worlds" onclick="switchTab('worlds')">🗺️ Worlds</button>
+      <button class="nav-btn" id="nav-challenges" onclick="switchTab('challenges')">⚔️ Challenge <span id="challengeBadge"></span></button>
       <button class="nav-btn" id="nav-speed" onclick="switchTab('speed')">⚡ Speed</button>
       <button class="nav-btn" id="nav-glam" onclick="switchTab('glam')">💅 Glam &amp; Dolls</button>
       <button class="nav-btn" id="nav-room" onclick="switchTab('room')">🛏️ Room</button>
@@ -374,6 +360,25 @@
         <label class="toggle-label"><input type="checkbox" id="typeModeToggle" onchange="toggleTypeMode()" /> Type-in answers (Numpad)</label>
       </div>
       <div class="world-grid" id="worldGrid"></div>
+    </div>
+
+    <!-- Sibling Challenge View -->
+    <div id="view-challenges" class="card hidden">
+      <h2 style="margin-top:0;">⚔️ Sibling Challenges (Avery vs. Payton)</h2>
+      <p style="color:var(--text-muted); font-size:13.5px; margin-top:0;">
+        Send a head-to-head challenge! Whoever gets the higher score (ties broken by faster time) wins <b>+25 bonus points</b>!
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; background:rgba(99,102,241,0.08); padding:14px; border-radius:16px;">
+        <label style="font-weight:700; font-size:14px;">Pick Level:</label>
+        <select id="challengeLevelSelect" style="font-weight:700; padding:8px 10px; border-radius:10px; border:2px solid rgba(99,102,241,0.3); font-size:14px; flex:1; min-width:190px;"></select>
+        <button class="btn-primary" onclick="sendNewChallenge()">Send Challenge &amp; Play!</button>
+      </div>
+
+      <h3 style="margin-bottom:8px;">📬 Incoming Challenges</h3>
+      <div id="incomingChallenges"></div>
+
+      <h3 style="margin-top:18px; margin-bottom:8px;">🏁 Sent &amp; Completed</h3>
+      <div id="historyChallenges"></div>
     </div>
 
     <!-- Glam Studio & Dolls View -->
@@ -418,7 +423,6 @@
         <div class="room-item-art room-bed" id="roomBed">🛏️</div>
         <div class="room-item-art room-doll" id="roomDoll"></div>
       </div>
-
       <h3 style="margin-top:0;">✨ Room Themes</h3>
       <div class="shop-grid" id="roomThemeGrid"></div>
       <h3>🎨 Wall Paint (Classic Cozy)</h3>
@@ -453,8 +457,7 @@
       <h2 style="margin-top:0;">⚡ Speed Round</h2>
       <p style="color:var(--text-muted);">Beat your personal best score! Earn bonus stars for every 5 correct answers.</p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-        <label class="toggle-label">
-          Grade Mix:
+        <label class="toggle-label">Grade Mix:
           <select id="speedGradeSelect" style="font-weight:700; border:none; background:transparent; font-size:14px;">
             <option value="2">2nd Grade</option><option value="3">3rd Grade</option><option value="4">4th Grade</option>
             <option value="5">5th Grade</option><option value="6">6th Grade Bonus</option><option value="mix">Mixed (Grades 2–5)</option>
@@ -516,11 +519,12 @@
       <div style="display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;">
         <button class="btn-primary" onclick="retryLast()">Play Again</button>
         <button class="btn-secondary hidden" onclick="switchTab('stickers')" id="resOpenPackBtn">🎁 Open Sticker Pack</button>
+        <button class="btn-secondary" onclick="switchTab('challenges')" id="resChalBtn">⚔️ Challenges</button>
         <button class="btn-secondary" onclick="switchTab('worlds')">Back to Worlds</button>
       </div>
     </div>
 
-    <!-- Stickers Album View (Volumes 1-5) -->
+    <!-- Stickers Album View -->
     <div id="view-stickers" class="card hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
         <h2 style="margin:0;">🎁 Sticker Album</h2>
@@ -562,12 +566,36 @@
         <h2 style="margin:0;">📊 Parent Dashboard</h2>
         <button class="btn-secondary" onclick="clearAllMissed()">Clear Missed History</button>
       </div>
-      <div style="margin-bottom:14px;">
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
         <label class="toggle-label">Team Goal Target (Stars):
           <input type="number" id="coopGoalInput" min="10" max="500" step="5" style="width:70px; font-weight:800; border:1px solid #cbd5e1; border-radius:8px; padding:4px 6px;" onchange="updateCoopGoal()" />
         </label>
+        <label class="toggle-label">Avery PIN:
+          <input type="text" id="pinAveryInput" maxlength="4" style="width:62px; font-weight:800; border:1px solid #cbd5e1; border-radius:8px; padding:4px 6px; text-align:center;" onchange="updatePins()" />
+        </label>
+        <label class="toggle-label">Payton PIN:
+          <input type="text" id="pinPaytonInput" maxlength="4" style="width:62px; font-weight:800; border:1px solid #cbd5e1; border-radius:8px; padding:4px 6px; text-align:center;" onchange="updatePins()" />
+        </label>
       </div>
       <div class="parent-grid" id="parentGrid"></div>
+    </div>
+  </div>
+
+  <!-- PIN Pad Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-card" style="max-width:340px;">
+      <h2 style="margin:0 0 4px;" id="pinModalTitle">Enter PIN</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin:0;" id="pinModalErr">Enter your 4-digit code to switch profiles</p>
+      <div class="pin-dots">
+        <div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div>
+        <div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div>
+      </div>
+      <div class="pin-pad">
+        <button class="pin-key" onclick="pinKey('1')">1</button><button class="pin-key" onclick="pinKey('2')">2</button><button class="pin-key" onclick="pinKey('3')">3</button>
+        <button class="pin-key" onclick="pinKey('4')">4</button><button class="pin-key" onclick="pinKey('5')">5</button><button class="pin-key" onclick="pinKey('6')">6</button>
+        <button class="pin-key" onclick="pinKey('7')">7</button><button class="pin-key" onclick="pinKey('8')">8</button><button class="pin-key" onclick="pinKey('9')">9</button>
+        <button class="pin-key" onclick="pinClear()">C</button><button class="pin-key" onclick="pinKey('0')">0</button><button class="pin-key" onclick="closePinModal()">✕</button>
+      </div>
     </div>
   </div>
 
@@ -673,11 +701,13 @@
           if (remote && remote.profiles) {
             appState.profiles = remote.profiles;
             if (remote.coopGoal) appState.coopGoal = remote.coopGoal;
+            if (Array.isArray(remote.challenges)) appState.challenges = remote.challenges;
+            if (remote.pins) appState.pins = remote.pins;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             refreshAllViews();
           }
         } else {
-          await setDoc(docRef, { profiles: appState.profiles, coopGoal: appState.coopGoal, updatedAt: Date.now() });
+          await setDoc(docRef, { profiles: appState.profiles, coopGoal: appState.coopGoal, challenges: appState.challenges, pins: appState.pins, updatedAt: Date.now() });
         }
         onSnapshot(docRef, (s) => {
           if (!s.exists() || ignoringRemote) return;
@@ -685,6 +715,8 @@
           if (remote && remote.profiles) {
             appState.profiles = remote.profiles;
             if (remote.coopGoal) appState.coopGoal = remote.coopGoal;
+            if (Array.isArray(remote.challenges)) appState.challenges = remote.challenges;
+            if (remote.pins) appState.pins = remote.pins;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             refreshAllViews();
             setSyncStatus("ok", "Synced");
@@ -696,7 +728,7 @@
       if (!docRef) return;
       try {
         ignoringRemote = true;
-        await setDoc(docRef, { profiles: appState.profiles, coopGoal: appState.coopGoal, updatedAt: Date.now() }, { merge: true });
+        await setDoc(docRef, { profiles: appState.profiles, coopGoal: appState.coopGoal, challenges: appState.challenges || [], pins: appState.pins || DEFAULT_PINS, updatedAt: Date.now() }, { merge: true });
         setSyncStatus("ok", "Synced");
       } catch (e) { setSyncStatus("err", "Offline"); }
       finally { setTimeout(() => { ignoringRemote = false; }, 400); }
@@ -735,7 +767,7 @@
     function sfxUltra() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => playTone(f, i === 5 ? 0.55 : 0.13, "triangle", i * 0.09, 0.13)); }
     window.toggleSound = function() { const p = getProfile(); p.muted = !p.muted; saveState(); updateHeader(); };
 
-    // ---------- Helpers for Stacked Vertical Fractions & Visual Rectangles ----------
+    // ---------- Helpers: Fractions, Rectangles, & Visual Coins ----------
     function escHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
     function formatFractionsHTML(text) {
       return escHtml(text).replace(/(\d+)\/(\d+)/g, (_, n, d) =>
@@ -751,41 +783,63 @@
         <text x="214" y="75" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">${h}</text>
       </svg>`;
     }
+    function buildCoinSVG(type) {
+      const specs = {
+        q: { r: 30, size: 68, fill: "#cbd5e1", stroke: "#64748b", label: "25¢", sub: "Q" },
+        d: { r: 21, size: 50, fill: "#e2e8f0", stroke: "#94a3b8", label: "10¢", sub: "D" },
+        n: { r: 26, size: 60, fill: "#d1d5db", stroke: "#6b7280", label: "5¢", sub: "N" },
+        p: { r: 23, size: 54, fill: "#d97706", stroke: "#92400e", label: "1¢", sub: "P" }
+      };
+      const c = specs[type];
+      return `<svg width="${c.size}" height="${c.size}" viewBox="0 0 ${c.size} ${c.size}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="${c.size/2}" cy="${c.size/2}" r="${c.r}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="3.5" />
+        <circle cx="${c.size/2}" cy="${c.size/2}" r="${c.r - 4}" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" />
+        <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-size="${type==='d'?12:14}" font-weight="900" fill="${type==='p'?'#fff':'#1e293b'}">${c.label}</text>
+      </svg>`;
+    }
+    function buildCoinsHTML(q, d, n, p) {
+      let out = "";
+      for (let i = 0; i < q; i++) out += buildCoinSVG("q");
+      for (let i = 0; i < d; i++) out += buildCoinSVG("d");
+      for (let i = 0; i < n; i++) out += buildCoinSVG("n");
+      for (let i = 0; i < p; i++) out += buildCoinSVG("p");
+      return `<div class="coin-tray">${out}</div>`;
+    }
 
     // ---------- Constants ----------
+    const DEFAULT_PINS = { avery: "6741", payton: "2016" };
     const RANKS = [
       { min: 0, label: "🌱 Math Explorer" }, { min: 150, label: "⚡ Number Ninja" },
       { min: 400, label: "🌟 Star Scholar" }, { min: 800, label: "🍕 Fraction Wizard" }, { min: 1500, label: "👑 Grand Champion" }
     ];
     function getRank(pts) { let r = RANKS[0].label; for (const item of RANKS) if (pts >= item.min) r = item.label; return r; }
 
-    // Teach Me Mini-Lessons
     const TEACH_ME = {
       "2-1": "Add & Subtract within 100:\nBreak numbers into tens and ones!\nExample: 43 + 25 → (40 + 20) + (3 + 5) = 60 + 8 = 68.",
       "2-hc1": "Make a Ten & Doubles+1:\n• Make a Ten: Turn 8 + 5 into (8 + 2) + 3 = 10 + 3 = 13!\n• Doubles + 1: For 6 + 7, double 6 (12) and add 1 = 13.",
       "2-hc2": "Even & Odd Numbers:\nLook at the LAST digit (ones place)!\n• EVEN ends in 0, 2, 4, 6, or 8.\n• ODD ends in 1, 3, 5, 7, or 9.",
-      "2-hc3": "Counting Coins:\n• Quarter = 25¢\n• Dime = 10¢\n• Nickel = 5¢\n• Penny = 1¢\nStart with the biggest coin and count up!",
+      "2-hc3": "Counting Coins:\n• Quarter (large silver) = 25¢\n• Dime (small silver) = 10¢\n• Nickel (medium silver) = 5¢\n• Penny (copper) = 1¢\nStart with the biggest coin and count up!",
       "2-2": "Skip Counting:\nFind the jump between the first two numbers, then keep adding that same jump!",
-      "2-3": "Place Value:\nIn 347:\n• 3 is in the hundreds place = 300\n• 4 is in the tens place = 40\n• 7 is in the ones place = 7.",
-      "2-hc4": "Compare 3-Digit Numbers:\nCompare from LEFT to RIGHT: hundreds, then tens, then ones.",
+      "2-3": "Place Value:\nIn 347:\n• 3 is hundreds = 300\n• 4 is tens = 40\n• 7 is ones = 7.",
+      "2-hc4": "Compare 3-Digit Numbers:\nCompare LEFT to RIGHT: hundreds, then tens, then ones.",
       "2-word": "Word Problems Tip:\n• Getting more / total → ADD (+).\n• Left over / gave away → SUBTRACT (−).",
       "2-boss": "2nd Grade Boss Battle:\nA mix of all 2nd grade skills!",
-      "3-1": "Multiplication Facts:\nMultiplication is fast equal groups! 4 × 3 = 3 + 3 + 3 + 3 = 12.",
+      "3-1": "Multiplication Facts:\nFast equal groups! 4 × 3 = 3 + 3 + 3 + 3 = 12.",
       "3-2": "Division Facts:\nThink backward: for 24 ÷ 6, ask 6 × ? = 24. Answer: 4!",
       "3-hc1": "Fact Families:\nIf 4 × 7 = 28, then 28 ÷ 4 = 7 and 28 ÷ 7 = 4.",
       "3-hc2": "Ratio Tables:\nIf 1 box holds 6 muffins, multiply the number of boxes by 6!",
       "3-3": "Rounding Numbers:\n0–4 rounds DOWN. 5–9 rounds UP!",
-      "3-4": "Intro to Fractions:\nWhen the bottom numbers match, add the top numbers and keep the bottom the same!",
-      "3-hc3": "Compare Fractions (Same Bottom):\nWhen the bottom numbers match, just compare the top numbers!",
-      "3-word": "3rd Grade Word Problems:\nLook for 'each pack has...' — that's a clue to multiply (×)!",
+      "3-4": "Intro to Fractions:\nWhen bottoms match, add the tops and keep the bottom the same!",
+      "3-hc3": "Compare Fractions (Same Bottom):\nJust compare the top numbers!",
+      "3-word": "3rd Grade Word Problems:\n'Each pack has...' is a clue to multiply (×)!",
       "3-boss": "3rd Grade Boss Battle:\nA mix of all 3rd grade skills!",
       "4-1": "Multi-Digit Multiplication:\nBreak apart! 24 × 5 → (20 × 5) + (4 × 5) = 120.",
       "4-2": "Division:\nSubtract big chunks! 72 ÷ 6 → 60 + 12 → 10 + 2 = 12.",
       "4-hc1": "Factors & Multiples:\nA FACTOR divides evenly with NO remainder.",
-      "4-hc2": "Prime vs. Composite:\n• PRIME numbers have ONLY 2 factors: 1 and themselves!\n  Examples: 2, 3, 5, 7, 11, 13, 17, 19.\n• COMPOSITE numbers have MORE than 2 factors.\n  Examples: 4 (2×2), 6 (2×3), 9 (3×3), 12 (3×4).\n  (Quick check: Any even number bigger than 2 is ALWAYS composite!)",
-      "4-hc3": "Fraction ↔ Decimal:\n• Tenths (/10) = 1 spot after the decimal: 7/10 = 0.7\n• Hundredths (/100) = 2 spots after the decimal: 25/100 = 0.25",
-      "4-3": "Area & Perimeter:\n• AREA (inside space) = length × width.\n• PERIMETER (around the outside) = add all 4 sides!",
-      "4-hc4": "Unit Conversions:\n• 1 ft = 12 in\n• 1 yd = 3 ft\n• 1 hr = 60 min\n• 1 m = 100 cm",
+      "4-hc2": "Prime vs. Composite:\n• PRIME numbers have ONLY 2 factors: 1 and themselves! (2, 3, 5, 7, 11, 13, 17, 19...)\n• COMPOSITE numbers have MORE than 2 factors. (4, 6, 8, 9, 12...)",
+      "4-hc3": "Fraction ↔ Decimal:\n• Tenths (/10) = 1 spot after decimal (7/10 = 0.7)\n• Hundredths (/100) = 2 spots after decimal (25/100 = 0.25)",
+      "4-3": "Area & Perimeter:\n• AREA (inside) = length × width.\n• PERIMETER (around) = add all 4 sides!",
+      "4-hc4": "Unit Conversions:\n1 ft = 12 in • 1 yd = 3 ft • 1 hr = 60 min • 1 m = 100 cm",
       "4-frac-test": "4th Grade Fractions:\n• Equivalent: Multiply top & bottom by the same number.\n• Compare: Cross-multiply diagonally.\n• Mixed to Improper: (whole × bottom) + top.",
       "4-word": "4th Grade Word Problems:\nRead carefully for area (×) or adding fractions.",
       "4-boss": "4th Grade Boss Battle:\nA mix of all 4th grade skills!",
@@ -794,7 +848,7 @@
       "5-hc2": "Unlike Denominators:\nMake both bottoms match first, then add the tops!",
       "5-2": "Order of Operations:\nAlways multiply (×) BEFORE adding (+)!",
       "5-3": "Volume of Prisms:\nVolume = length × width × height.",
-      "5-hc3": "Volume Layers:\nFind 1 layer (length × width), then multiply by how many layers!",
+      "5-hc3": "Volume Layers:\nFind 1 layer (l × w), then multiply by layers tall!",
       "5-word": "5th Grade Word Problems:\nMultiply money like normal numbers, then place the decimal back!",
       "5-boss": "5th Grade Boss Battle:\nA mix of all 5th grade skills!",
       "6-1": "Exponents:\nMultiply the number by ITSELF! 4² = 4 × 4 = 16.",
@@ -802,7 +856,6 @@
       "6-3": "Integers & Negatives:\nAdding positive moves RIGHT; adding negative moves LEFT."
     };
 
-    // Dolls & Glam Catalog
     const GLAM_DOLLS = [
       { id: "classic_girl", name: "Classic Girl", hair: "#c68642", shirt: "#ec4899", skin: "#fde6d8", cost: 0 },
       { id: "brunette_star", name: "Purple Star", hair: "#6d4c41", shirt: "#8b5cf6", skin: "#f5cba7", cost: 100 },
@@ -812,32 +865,20 @@
       { id: "unicorn_doll", name: "Pastel Dream", hair: "#f472b6", shirt: "#fbbf24", skin: "#fce4d6", cost: 300 }
     ];
     const GLAM_HAIR = [
-      { id: "none", name: "Natural", color: "#cbd5e1", cost: 0 },
-      { id: "pink_bow", name: "Pink Bow", color: "#ec4899", cost: 60 },
-      { id: "purple_scrunchie", name: "Scrunchie", color: "#a855f7", cost: 80 },
-      { id: "gold_tiara", name: "Star Crown", color: "#f59e0b", cost: 180 },
-      { id: "teal_headband", name: "Teal Band", color: "#06b6d4", cost: 120 }
+      { id: "none", name: "Natural", color: "#cbd5e1", cost: 0 }, { id: "pink_bow", name: "Pink Bow", color: "#ec4899", cost: 60 },
+      { id: "purple_scrunchie", name: "Scrunchie", color: "#a855f7", cost: 80 }, { id: "gold_tiara", name: "Star Crown", color: "#f59e0b", cost: 180 }, { id: "teal_headband", name: "Teal Band", color: "#06b6d4", cost: 120 }
     ];
     const GLAM_NAILS = [
-      { id: "natural", name: "Bare", color: "#fde6d8", cost: 0 },
-      { id: "glitter_pink", name: "Glitter Pink", color: "#f472b6", cost: 70 },
-      { id: "lavender", name: "Lavender", color: "#c084fc", cost: 70 },
-      { id: "mint", name: "Mint Teal", color: "#2dd4bf", cost: 90 },
-      { id: "gold", name: "Gold Shine", color: "#fbbf24", cost: 140 }
+      { id: "natural", name: "Bare", color: "#fde6d8", cost: 0 }, { id: "glitter_pink", name: "Glitter Pink", color: "#f472b6", cost: 70 },
+      { id: "lavender", name: "Lavender", color: "#c084fc", cost: 70 }, { id: "mint", name: "Mint Teal", color: "#2dd4bf", cost: 90 }, { id: "gold", name: "Gold Shine", color: "#fbbf24", cost: 140 }
     ];
     const GLAM_MAKEUP = [
-      { id: "none", name: "Fresh Face", color: "#fce7f3", cost: 0 },
-      { id: "blush", name: "Rosy Blush", color: "#fb7185", cost: 60 },
-      { id: "gloss", name: "Pink Gloss", color: "#ec4899", cost: 90 },
-      { id: "sparkles", name: "Star Freckles", color: "#f59e0b", cost: 150 }
+      { id: "none", name: "Fresh Face", color: "#fce7f3", cost: 0 }, { id: "blush", name: "Rosy Blush", color: "#fb7185", cost: 60 },
+      { id: "gloss", name: "Pink Gloss", color: "#ec4899", cost: 90 }, { id: "sparkles", name: "Star Freckles", color: "#f59e0b", cost: 150 }
     ];
     const GLAM_SHADES = [
-      { id: "none", name: "None", color: "#e2e8f0", cost: 0 },
-      { id: "heart_pink", name: "Pink Shades", color: "#ec4899", cost: 130 },
-      { id: "star_cool", name: "Cool Black", color: "#1e293b", cost: 160 }
+      { id: "none", name: "None", color: "#e2e8f0", cost: 0 }, { id: "heart_pink", name: "Pink Shades", color: "#ec4899", cost: 130 }, { id: "star_cool", name: "Cool Black", color: "#1e293b", cost: 160 }
     ];
-
-    // Room Decorator Catalog (including Purchasable Room Themes)
     const ROOM_THEMES = [
       { id: "classic", emoji: "🏠", name: "Classic Cozy", banner: "", cost: 0 },
       { id: "christmas", emoji: "🎄", name: "Christmas Wonderland", banner: "❄️ ✨ 🎄 ✨ ❄️", cost: 140 },
@@ -846,42 +887,26 @@
       { id: "galaxy", emoji: "🌌", name: "Galaxy Loft", banner: "⭐ 🌙 🪐 🌙 ⭐", cost: 220 }
     ];
     const ROOM_WALLS = [
-      { id: "pink", name: "Cotton Candy", color: "#fce7f3", cost: 0 },
-      { id: "sky", name: "Sky Blue", color: "#bae6fd", cost: 60 },
-      { id: "mint", name: "Mint Fresh", color: "#bbf7d0", cost: 70 },
-      { id: "lavender", name: "Lavender", color: "#ddd6fe", cost: 90 },
-      { id: "starry", name: "Starry Night", color: "#312e81", cost: 150 }
+      { id: "pink", name: "Cotton Candy", color: "#fce7f3", cost: 0 }, { id: "sky", name: "Sky Blue", color: "#bae6fd", cost: 60 },
+      { id: "mint", name: "Mint Fresh", color: "#bbf7d0", cost: 70 }, { id: "lavender", name: "Lavender", color: "#ddd6fe", cost: 90 }, { id: "starry", name: "Starry Night", color: "#312e81", cost: 150 }
     ];
     const ROOM_BEDS = [
-      { id: "basic", emoji: "🛏️", name: "Cozy Bed", cost: 0 },
-      { id: "pink_bed", emoji: "🛋️", name: "Plush Sofa Bed", cost: 120 },
-      { id: "castle", emoji: "🏰", name: "Castle Bed", cost: 260 },
-      { id: "camping", emoji: "⛺", name: "Glamp Tent", cost: 190 }
+      { id: "basic", emoji: "🛏️", name: "Cozy Bed", cost: 0 }, { id: "pink_bed", emoji: "🛋️", name: "Plush Sofa Bed", cost: 120 },
+      { id: "castle", emoji: "🏰", name: "Castle Bed", cost: 260 }, { id: "camping", emoji: "⛺", name: "Glamp Tent", cost: 190 }
     ];
     const ROOM_ART = [
-      { id: "frame", emoji: "🖼️", name: "Mountain Art", cost: 0 },
-      { id: "rainbow", emoji: "🌈", name: "Rainbow Poster", cost: 60 },
-      { id: "unicorn", emoji: "🦄", name: "Unicorn Print", cost: 90 },
-      { id: "stars", emoji: "🌟", name: "Gold Star Art", cost: 110 },
-      { id: "xmas", emoji: "🎄", name: "Holiday Wreath", cost: 80 }
+      { id: "frame", emoji: "🖼️", name: "Mountain Art", cost: 0 }, { id: "rainbow", emoji: "🌈", name: "Rainbow Poster", cost: 60 },
+      { id: "unicorn", emoji: "🦄", name: "Unicorn Print", cost: 90 }, { id: "stars", emoji: "🌟", name: "Gold Star Art", cost: 110 }, { id: "xmas", emoji: "🎄", name: "Holiday Wreath", cost: 80 }
     ];
     const ROOM_RUGS = [
-      { id: "none", name: "No Rug", color: "transparent", cost: 0 },
-      { id: "pink", name: "Pink Fluffy", color: "#f472b6", cost: 50 },
-      { id: "purple", name: "Purple Shag", color: "#a855f7", cost: 70 },
-      { id: "teal", name: "Teal Wave", color: "#2dd4bf", cost: 80 },
-      { id: "gold", name: "Gold Star Rug", color: "#fbbf24", cost: 120 }
+      { id: "none", name: "No Rug", color: "transparent", cost: 0 }, { id: "pink", name: "Pink Fluffy", color: "#f472b6", cost: 50 },
+      { id: "purple", name: "Purple Shag", color: "#a855f7", cost: 70 }, { id: "teal", name: "Teal Wave", color: "#2dd4bf", cost: 80 }, { id: "gold", name: "Gold Star Rug", color: "#fbbf24", cost: 120 }
     ];
     const ROOM_EXTRAS = [
-      { id: "none", emoji: "🚫", name: "None", slot: "lamp", cost: 0 },
-      { id: "lamp", emoji: "🪔", name: "Glow Lamp", slot: "lamp", cost: 65 },
-      { id: "plant", emoji: "🪴", name: "Room Plant", slot: "extra", cost: 55 },
-      { id: "guitar", emoji: "🎸", name: "Pink Guitar", slot: "extra", cost: 130 },
-      { id: "teddy", emoji: "🧸", name: "Giant Teddy", slot: "extra", cost: 150 },
-      { id: "tree", emoji: "🎄", name: "Mini Xmas Tree", slot: "extra", cost: 110 }
+      { id: "none", emoji: "🚫", name: "None", slot: "lamp", cost: 0 }, { id: "lamp", emoji: "🪔", name: "Glow Lamp", slot: "lamp", cost: 65 },
+      { id: "plant", emoji: "🪴", name: "Room Plant", slot: "extra", cost: 55 }, { id: "guitar", emoji: "🎸", name: "Pink Guitar", slot: "extra", cost: 130 },
+      { id: "teddy", emoji: "🧸", name: "Giant Teddy", slot: "extra", cost: 150 }, { id: "tree", emoji: "🎄", name: "Mini Xmas Tree", slot: "extra", cost: 110 }
     ];
-
-    // Squishies
     const SQUISHY_COLORS = [
       { id: "classic", name: "Classic", hex: "#e2e8f0", filter: "none" },
       { id: "pink", name: "Bubblegum Pink", hex: "#f472b6", filter: "hue-rotate(300deg) saturate(1.55) brightness(1.06) drop-shadow(0 0 10px rgba(244,114,182,0.75))" },
@@ -894,18 +919,12 @@
     ];
     function getSquishyColorObj(cid) { return SQUISHY_COLORS.find(c => c.id === cid) || SQUISHY_COLORS[0]; }
     const SQUISHIES = [
-      { id: "glob", emoji: "🔮", name: "Groovy Glob", desc: "Classic swirl squish", cost: 120 },
-      { id: "butter", emoji: "🧈", name: "Stick of Butter", desc: "Soft yellow block", cost: 150 },
-      { id: "donut", emoji: "🍩", name: "Glazed Donut", desc: "Sprinkle ring squish", cost: 250 },
-      { id: "icecream", emoji: "🍦", name: "Ice Cream Cone", desc: "Sweet swirl cone", cost: 280 },
-      { id: "gummy", emoji: "🧸", name: "Gummy Bear", desc: "Super bouncy bear", cost: 300 },
-      { id: "fuzz", emoji: "🧶", name: "Fuzz Ball", desc: "Fuzzy yarn squish", cost: 320 },
-      { id: "banana", emoji: "🍌", name: "Boss Banana", desc: "Jumbo yellow peel", cost: 400 },
-      { id: "dino", emoji: "🦖", name: "T-Rex Dinosaur", desc: "Roaring dino squish", cost: 450 },
-      { id: "jellyfish", emoji: "🪼", name: "Glitter Jellyfish", desc: "Wiggly tentacles", cost: 500 },
-      { id: "cube", emoji: "🧊", name: "Nice Cube", desc: "Iconic firm square", cost: 550 }
+      { id: "glob", emoji: "🔮", name: "Groovy Glob", desc: "Classic swirl squish", cost: 120 }, { id: "butter", emoji: "🧈", name: "Stick of Butter", desc: "Soft yellow block", cost: 150 },
+      { id: "donut", emoji: "🍩", name: "Glazed Donut", desc: "Sprinkle ring squish", cost: 250 }, { id: "icecream", emoji: "🍦", name: "Ice Cream Cone", desc: "Sweet swirl cone", cost: 280 },
+      { id: "gummy", emoji: "🧸", name: "Gummy Bear", desc: "Super bouncy bear", cost: 300 }, { id: "fuzz", emoji: "🧶", name: "Fuzz Ball", desc: "Fuzzy yarn squish", cost: 320 },
+      { id: "banana", emoji: "🍌", name: "Boss Banana", desc: "Jumbo yellow peel", cost: 400 }, { id: "dino", emoji: "🦖", name: "T-Rex Dinosaur", desc: "Roaring dino squish", cost: 450 },
+      { id: "jellyfish", emoji: "🪼", name: "Glitter Jellyfish", desc: "Wiggly tentacles", cost: 500 }, { id: "cube", emoji: "🧊", name: "Nice Cube", desc: "Iconic firm square", cost: 550 }
     ];
-
     const AVATARS = [
       { id: "unicorn", emoji: "🦄", name: "Unicorn" }, { id: "astronaut", emoji: "👩‍🚀", name: "Astronaut" },
       { id: "puppy", emoji: "🐶", name: "Puppy" }, { id: "owl", emoji: "🦉", name: "Owl" },
@@ -920,82 +939,44 @@
       { id: "default", emoji: "🌈", name: "Candy Sky", cost: 0 }, { id: "ocean", emoji: "🌊", name: "Ocean Wave", cost: 6 },
       { id: "forest", emoji: "🌲", name: "Mint Forest", cost: 8 }, { id: "sunset", emoji: "🌅", name: "Sunset Glow", cost: 10 }, { id: "galaxy", emoji: "🌌", name: "Night Galaxy", cost: 15 }
     ];
-
-    // Sticker Volumes 1-5
     const STICKER_VOLUMES = [
-      { id: 1, name: "Vol. 1: Classic Mix" },
-      { id: 2, name: "Vol. 2: Christmas" },
-      { id: 3, name: "Vol. 3: Ocean & Beach" },
-      { id: 4, name: "Vol. 4: Sweet Treats" },
-      { id: 5, name: "Vol. 5: Space & Galaxy" }
+      { id: 1, name: "Vol. 1: Classic Mix" }, { id: 2, name: "Vol. 2: Christmas" },
+      { id: 3, name: "Vol. 3: Ocean & Beach" }, { id: 4, name: "Vol. 4: Sweet Treats" }, { id: 5, name: "Vol. 5: Space & Galaxy" }
     ];
     const STICKERS = [
-      { id: "butterfly", vol: 1, emoji: "🦋", name: "Sparkle Butterfly", rarity: "common" },
-      { id: "dolphin", vol: 1, emoji: "🐬", name: "Splash Dolphin", rarity: "common" },
-      { id: "panda", vol: 1, emoji: "🐼", name: "Bamboo Panda", rarity: "common" },
-      { id: "rocket", vol: 1, emoji: "🚀", name: "Zoom Rocket", rarity: "common" },
-      { id: "rainbow", vol: 1, emoji: "🌈", name: "Sky Rainbow", rarity: "common" },
-      { id: "cupcake", vol: 1, emoji: "🧁", name: "Party Cupcake", rarity: "common" },
-      { id: "koala", vol: 1, emoji: "🐨", name: "Cozy Koala", rarity: "common" },
-      { id: "fox", vol: 1, emoji: "🦊", name: "Clever Fox", rarity: "common" },
-      { id: "icecream", vol: 1, emoji: "🍦", name: "Sweet Scoop", rarity: "common" },
-      { id: "flamingo", vol: 1, emoji: "🦩", name: "Pink Flamingo", rarity: "common" },
-      { id: "planet", vol: 1, emoji: "🪐", name: "Ring Planet", rarity: "common" },
-      { id: "medal", vol: 1, emoji: "🥇", name: "Gold Medal", rarity: "common" },
-      { id: "crystal_uni", vol: 1, emoji: "🦄", name: "Crystal Unicorn", rarity: "rare" },
-      { id: "mermaid", vol: 1, emoji: "🧜‍♀️", name: "Mermaid Tail", rarity: "rare" },
-      { id: "shooting_star", vol: 1, emoji: "🌠", name: "Shooting Star", rarity: "rare" },
-      { id: "roller_skate", vol: 1, emoji: "🛼", name: "Disco Skate", rarity: "rare" },
-      { id: "lotus", vol: 1, emoji: "🪷", name: "Crystal Lotus", rarity: "rare" },
-      { id: "golden_pup", vol: 1, emoji: "🐕", name: "Golden Puppy", rarity: "rare" },
-      { id: "diamond_crown", vol: 1, emoji: "👑", name: "Diamond Crown", rarity: "ultra" },
-      { id: "galaxy_dragon", vol: 1, emoji: "🐉", name: "Galaxy Dragon", rarity: "ultra" },
-      { id: "rainbow_gem", vol: 1, emoji: "💎", name: "Prism Diamond", rarity: "ultra" },
-      { id: "math_trophy", vol: 1, emoji: "🏆", name: "Math Queen Cup", rarity: "ultra" },
-      { id: "x_tree", vol: 2, emoji: "🎄", name: "Christmas Tree", rarity: "common" },
-      { id: "x_snowman", vol: 2, emoji: "⛄", name: "Jolly Snowman", rarity: "common" },
-      { id: "x_gift", vol: 2, emoji: "🎁", name: "Holiday Gift", rarity: "common" },
-      { id: "x_ginger", vol: 2, emoji: "🍪", name: "Gingerbread Cookie", rarity: "common" },
-      { id: "x_sock", vol: 2, emoji: "🧦", name: "Cozy Stocking", rarity: "common" },
-      { id: "x_flake", vol: 2, emoji: "❄️", name: "Magic Snowflake", rarity: "common" },
-      { id: "x_bell", vol: 2, emoji: "🔔", name: "Jingle Bell", rarity: "common" },
-      { id: "x_cocoa", vol: 2, emoji: "☕", name: "Hot Cocoa", rarity: "common" },
-      { id: "x_deer", vol: 2, emoji: "🦌", name: "Red-Nose Reindeer", rarity: "rare" },
-      { id: "x_elf", vol: 2, emoji: "🧝", name: "Workshop Elf", rarity: "rare" },
-      { id: "x_santa", vol: 2, emoji: "🎅", name: "Santa Claus", rarity: "ultra" },
-      { id: "x_sleigh", vol: 2, emoji: "🛷", name: "Golden Sleigh", rarity: "ultra" },
-      { id: "o_fish", vol: 3, emoji: "🐠", name: "Tropical Fish", rarity: "common" },
-      { id: "o_shell", vol: 3, emoji: "🐚", name: "Spiral Shell", rarity: "common" },
-      { id: "o_crab", vol: 3, emoji: "🦀", name: "Happy Crab", rarity: "common" },
-      { id: "o_star", vol: 3, emoji: "⭐", name: "Sea Star", rarity: "common" },
-      { id: "o_wave", vol: 3, emoji: "🌊", name: "Tidal Wave", rarity: "common" },
-      { id: "o_turtle", vol: 3, emoji: "🐢", name: "Sea Turtle", rarity: "rare" },
-      { id: "o_octo", vol: 3, emoji: "🐙", name: "Pink Octopus", rarity: "rare" },
-      { id: "o_jelly", vol: 3, emoji: "🪼", name: "Glow Jelly", rarity: "rare" },
-      { id: "o_whale", vol: 3, emoji: "🐋", name: "Blue Whale", rarity: "ultra" },
-      { id: "o_pearl", vol: 3, emoji: "🦪", name: "Diamond Pearl", rarity: "ultra" },
-      { id: "t_donut", vol: 4, emoji: "🍩", name: "Sprinkle Donut", rarity: "common" },
-      { id: "t_cookie", vol: 4, emoji: "🍪", name: "Choco Cookie", rarity: "common" },
-      { id: "t_candy", vol: 4, emoji: "🍬", name: "Swirl Candy", rarity: "common" },
-      { id: "t_lolli", vol: 4, emoji: "🍭", name: "Giant Lollipop", rarity: "common" },
-      { id: "t_pie", vol: 4, emoji: "🥧", name: "Warm Pie", rarity: "common" },
-      { id: "t_pancake", vol: 4, emoji: "🥞", name: "Syrup Stack", rarity: "rare" },
-      { id: "t_boba", vol: 4, emoji: "🧋", name: "Boba Tea", rarity: "rare" },
-      { id: "t_macaron", vol: 4, emoji: "🧁", name: "Royal Cupcake", rarity: "rare" },
-      { id: "t_cake", vol: 4, emoji: "🎂", name: "Birthday Cake", rarity: "ultra" },
-      { id: "t_crown_ice", vol: 4, emoji: "🍨", name: "Gold Sundae", rarity: "ultra" },
-      { id: "s_moon", vol: 5, emoji: "🌙", name: "Crescent Moon", rarity: "common" },
-      { id: "s_earth", vol: 5, emoji: "🌍", name: "Planet Earth", rarity: "common" },
-      { id: "s_sat", vol: 5, emoji: "🛰️", name: "Space Satellite", rarity: "common" },
-      { id: "s_star", vol: 5, emoji: "✨", name: "Stardust", rarity: "common" },
-      { id: "s_comet", vol: 5, emoji: "☄️", name: "Blazing Comet", rarity: "common" },
-      { id: "s_ufo", vol: 5, emoji: "🛸", name: "Neon UFO", rarity: "rare" },
-      { id: "s_astro", vol: 5, emoji: "🧑‍🚀", name: "Astronaut", rarity: "rare" },
-      { id: "s_alien", vol: 5, emoji: "👾", name: "Pixel Alien", rarity: "rare" },
-      { id: "s_gal", vol: 5, emoji: "🌌", name: "Milky Way", rarity: "ultra" },
-      { id: "s_sun", vol: 5, emoji: "🌞", name: "Golden Sun", rarity: "ultra" }
+      { id: "butterfly", vol: 1, emoji: "🦋", name: "Sparkle Butterfly", rarity: "common" }, { id: "dolphin", vol: 1, emoji: "🐬", name: "Splash Dolphin", rarity: "common" },
+      { id: "panda", vol: 1, emoji: "🐼", name: "Bamboo Panda", rarity: "common" }, { id: "rocket", vol: 1, emoji: "🚀", name: "Zoom Rocket", rarity: "common" },
+      { id: "rainbow", vol: 1, emoji: "🌈", name: "Sky Rainbow", rarity: "common" }, { id: "cupcake", vol: 1, emoji: "🧁", name: "Party Cupcake", rarity: "common" },
+      { id: "koala", vol: 1, emoji: "🐨", name: "Cozy Koala", rarity: "common" }, { id: "fox", vol: 1, emoji: "🦊", name: "Clever Fox", rarity: "common" },
+      { id: "icecream", vol: 1, emoji: "🍦", name: "Sweet Scoop", rarity: "common" }, { id: "flamingo", vol: 1, emoji: "🦩", name: "Pink Flamingo", rarity: "common" },
+      { id: "planet", vol: 1, emoji: "🪐", name: "Ring Planet", rarity: "common" }, { id: "medal", vol: 1, emoji: "🥇", name: "Gold Medal", rarity: "common" },
+      { id: "crystal_uni", vol: 1, emoji: "🦄", name: "Crystal Unicorn", rarity: "rare" }, { id: "mermaid", vol: 1, emoji: "🧜‍♀️", name: "Mermaid Tail", rarity: "rare" },
+      { id: "shooting_star", vol: 1, emoji: "🌠", name: "Shooting Star", rarity: "rare" }, { id: "roller_skate", vol: 1, emoji: "🛼", name: "Disco Skate", rarity: "rare" },
+      { id: "lotus", vol: 1, emoji: "🪷", name: "Crystal Lotus", rarity: "rare" }, { id: "golden_pup", vol: 1, emoji: "🐕", name: "Golden Puppy", rarity: "rare" },
+      { id: "diamond_crown", vol: 1, emoji: "👑", name: "Diamond Crown", rarity: "ultra" }, { id: "galaxy_dragon", vol: 1, emoji: "🐉", name: "Galaxy Dragon", rarity: "ultra" },
+      { id: "rainbow_gem", vol: 1, emoji: "💎", name: "Prism Diamond", rarity: "ultra" }, { id: "math_trophy", vol: 1, emoji: "🏆", name: "Math Queen Cup", rarity: "ultra" },
+      { id: "x_tree", vol: 2, emoji: "🎄", name: "Christmas Tree", rarity: "common" }, { id: "x_snowman", vol: 2, emoji: "⛄", name: "Jolly Snowman", rarity: "common" },
+      { id: "x_gift", vol: 2, emoji: "🎁", name: "Holiday Gift", rarity: "common" }, { id: "x_ginger", vol: 2, emoji: "🍪", name: "Gingerbread Cookie", rarity: "common" },
+      { id: "x_sock", vol: 2, emoji: "🧦", name: "Cozy Stocking", rarity: "common" }, { id: "x_flake", vol: 2, emoji: "❄️", name: "Magic Snowflake", rarity: "common" },
+      { id: "x_bell", vol: 2, emoji: "🔔", name: "Jingle Bell", rarity: "common" }, { id: "x_cocoa", vol: 2, emoji: "☕", name: "Hot Cocoa", rarity: "common" },
+      { id: "x_deer", vol: 2, emoji: "🦌", name: "Red-Nose Reindeer", rarity: "rare" }, { id: "x_elf", vol: 2, emoji: "🧝", name: "Workshop Elf", rarity: "rare" },
+      { id: "x_santa", vol: 2, emoji: "🎅", name: "Santa Claus", rarity: "ultra" }, { id: "x_sleigh", vol: 2, emoji: "🛷", name: "Golden Sleigh", rarity: "ultra" },
+      { id: "o_fish", vol: 3, emoji: "🐠", name: "Tropical Fish", rarity: "common" }, { id: "o_shell", vol: 3, emoji: "🐚", name: "Spiral Shell", rarity: "common" },
+      { id: "o_crab", vol: 3, emoji: "🦀", name: "Happy Crab", rarity: "common" }, { id: "o_star", vol: 3, emoji: "⭐", name: "Sea Star", rarity: "common" },
+      { id: "o_wave", vol: 3, emoji: "🌊", name: "Tidal Wave", rarity: "common" }, { id: "o_turtle", vol: 3, emoji: "🐢", name: "Sea Turtle", rarity: "rare" },
+      { id: "o_octo", vol: 3, emoji: "🐙", name: "Pink Octopus", rarity: "rare" }, { id: "o_jelly", vol: 3, emoji: "🪼", name: "Glow Jelly", rarity: "rare" },
+      { id: "o_whale", vol: 3, emoji: "🐋", name: "Blue Whale", rarity: "ultra" }, { id: "o_pearl", vol: 3, emoji: "🦪", name: "Diamond Pearl", rarity: "ultra" },
+      { id: "t_donut", vol: 4, emoji: "🍩", name: "Sprinkle Donut", rarity: "common" }, { id: "t_cookie", vol: 4, emoji: "🍪", name: "Choco Cookie", rarity: "common" },
+      { id: "t_candy", vol: 4, emoji: "🍬", name: "Swirl Candy", rarity: "common" }, { id: "t_lolli", vol: 4, emoji: "🍭", name: "Giant Lollipop", rarity: "common" },
+      { id: "t_pie", vol: 4, emoji: "🥧", name: "Warm Pie", rarity: "common" }, { id: "t_pancake", vol: 4, emoji: "🥞", name: "Syrup Stack", rarity: "rare" },
+      { id: "t_boba", vol: 4, emoji: "🧋", name: "Boba Tea", rarity: "rare" }, { id: "t_macaron", vol: 4, emoji: "🧁", name: "Royal Cupcake", rarity: "rare" },
+      { id: "t_cake", vol: 4, emoji: "🎂", name: "Birthday Cake", rarity: "ultra" }, { id: "t_crown_ice", vol: 4, emoji: "🍨", name: "Gold Sundae", rarity: "ultra" },
+      { id: "s_moon", vol: 5, emoji: "🌙", name: "Crescent Moon", rarity: "common" }, { id: "s_earth", vol: 5, emoji: "🌍", name: "Planet Earth", rarity: "common" },
+      { id: "s_sat", vol: 5, emoji: "🛰️", name: "Space Satellite", rarity: "common" }, { id: "s_star", vol: 5, emoji: "✨", name: "Stardust", rarity: "common" },
+      { id: "s_comet", vol: 5, emoji: "☄️", name: "Blazing Comet", rarity: "common" }, { id: "s_ufo", vol: 5, emoji: "🛸", name: "Neon UFO", rarity: "rare" },
+      { id: "s_astro", vol: 5, emoji: "🧑‍🚀", name: "Astronaut", rarity: "rare" }, { id: "s_alien", vol: 5, emoji: "👾", name: "Pixel Alien", rarity: "rare" },
+      { id: "s_gal", vol: 5, emoji: "🌌", name: "Milky Way", rarity: "ultra" }, { id: "s_sun", vol: 5, emoji: "🌞", name: "Golden Sun", rarity: "ultra" }
     ];
-
     const TROPHIES = [
       { id: "first_win", emoji: "🌟", name: "First Steps", desc: "Complete your first level" },
       { id: "streak_5", emoji: "🔥", name: "5 in a Row!", desc: "Get 5 correct in a row" },
@@ -1060,6 +1041,11 @@
       ]}
     ];
 
+    function findLevelById(id) {
+      for (const w of WORLDS) for (const l of w.levels) if (l.id === id) return { grade: w.grade, lvl: l };
+      return null;
+    }
+
     // ---------- Helpers ----------
     function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -1108,11 +1094,16 @@
       </svg>`;
     }
 
-    // ---------- Question Generators (with Area/Perimeter Rectangle SVG) ----------
+    // ---------- Question Generators (with Visual Coins & Rectangles) ----------
     function genAddSub(max) { if (Math.random()>0.5){const a=rand(12,Math.floor(max*0.6)),b=rand(11,max-a),ans=a+b;return{q:`${a} + ${b} = ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-10,-2,-1,1,2,10])),hint:`Add tens, then ones.`};} const a=rand(25,max),b=rand(11,a-5),ans=a-b;return{q:`${a} − ${b} = ?`,ans:String(ans),choices:makeChoices(ans,()=>Math.max(0,ans+pick([-10,-2,-1,1,2,10]))),hint:`Subtract tens, then ones.`}; }
     function genMakeTenDoubles() { if (Math.random()>0.5){const a=pick([7,8,9]),b=rand(4,9),need=10-a,ans=a+b;return{q:`Use Make-a-Ten:\n${a} + ${b} = ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-2,-1,1,2,3])),hint:`${a}+${need}=10, +${b-need}=${ans}.`};} const n=rand(4,12),ans=n+(n+1);return{q:`Doubles + 1:\n${n} + ${n+1} = ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-2,-1,1,2])),hint:`Double ${n} = ${n*2}, +1 = ${ans}.`}; }
     function genEvenOdd() { const n=rand(11,99),ans=n%2===0?"Even":"Odd";return{q:`Is ${n} EVEN or ODD?`,ans,choices:["Even","Odd"],hint:`Ones digit is ${n%10}.`}; }
-    function genMoney() { const q=rand(0,3),d=rand(0,4),n=rand(0,3),p=rand(0,4),total=q*25+d*10+n*5+p;if(total===0)return genMoney();const parts=[];if(q)parts.push(`${q}Q`);if(d)parts.push(`${d}D`);if(n)parts.push(`${n}N`);if(p)parts.push(`${p}P`);const ans=`${total}¢`;return{q:`How much money:\n${parts.join(", ")}?`,ans,choices:makeChoices(ans,()=>`${Math.max(1,total+pick([-10,-5,5,10,25]))}¢`),hint:`Q=25¢ D=10¢ N=5¢ P=1¢.`}; }
+    function genMoney() {
+      const q=rand(0,3),d=rand(0,4),n=rand(0,3),p=rand(0,4),total=q*25+d*10+n*5+p;
+      if(total===0)return genMoney();
+      const ans=`${total}¢`;
+      return{q:`How much money is shown?`,extraHTML:buildCoinsHTML(q,d,n,p),ans,choices:makeChoices(ans,()=>`${Math.max(1,total+pick([-10,-5,5,10,25]))}¢`),hint:`Count the coins: Q=25¢, D=10¢, N=5¢, P=1¢.`};
+    }
     function genSkipCount() { const step=pick([2,3,4,5,10]),s=rand(1,8)*step,seq=[s,s+step,s+step*2],ans=s+step*3;return{q:`${seq.join(", ")}, ___ ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-step,step,2,-2,step*2])),hint:`Add ${step}.`}; }
     function genPlaceValue() { const h=rand(1,9),t=rand(0,9),o=rand(0,9),num=h*100+t*10+o,place=pick(["hundreds","tens","ones"]),ans=place==="hundreds"?h*100:place==="tens"?t*10:o;return{q:`Value of the ${place} digit in ${num}?`,ans:String(ans),choices:makeChoices(ans,()=>pick([h,t,o,h*10,t*10,h*100,t*100,o*10])),hint:`${h*100} + ${t*10} + ${o}.`}; }
     function genCompare3Digit() { const a=rand(110,980);let b=a+pick([-100,-10,-1,0,1,10,100]);if(b<100)b=a+10;return{q:`Compare:  ${a}  ___  ${b}`,ans:a<b?"<":a>b?">":"=",choices:["<",">","="],hint:`Hundreds, tens, ones.`}; }
@@ -1168,11 +1159,12 @@
     }
     function loadState() {
       try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
-      return { active: "avery", coopGoal: 50, profiles: { avery: createDefaultProfile("Avery", "unicorn", 2), payton: createDefaultProfile("Payton", "owl", 3) } };
+      return { active: "avery", coopGoal: 50, pins: { ...DEFAULT_PINS }, challenges: [], profiles: { avery: createDefaultProfile("Avery", "unicorn", 2), payton: createDefaultProfile("Payton", "owl", 3) } };
     }
     let appState = loadState();
     let activeVol = 1;
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); pushToCloud(); }
+    function getPins() { if (!appState.pins) appState.pins = { ...DEFAULT_PINS }; return appState.pins; }
     function getProfile() {
       const p = appState.profiles[appState.active];
       if (!p.glam) p.glam = { doll: p.name === "Payton" ? "brunette_star" : "classic_girl", hair: "none", nails: "natural", makeup: "none", shades: "none" };
@@ -1186,32 +1178,54 @@
       if (!p.levelPlays) p.levelPlays = {};
       if (!p.squishyColors) p.squishyColors = {};
       if (typeof p.squishCount !== "number") p.squishCount = 0;
+      if (!Array.isArray(appState.challenges)) appState.challenges = [];
       return p;
     }
 
-    function getWorldMasteredCount(g) {
-      const p = getProfile(), w = WORLDS.find(x => x.grade === g);
-      return w ? w.levels.filter(l => ((p.completed && p.completed[l.id]) || 0) === 3).length : 0;
-    }
-    function getWorldTotalLevels(g) {
-      const w = WORLDS.find(x => x.grade === g); return w ? w.levels.length : 0;
-    }
+    function getWorldMasteredCount(g) { const p = getProfile(), w = WORLDS.find(x => x.grade === g); return w ? w.levels.filter(l => ((p.completed && p.completed[l.id]) || 0) === 3).length : 0; }
+    function getWorldTotalLevels(g) { const w = WORLDS.find(x => x.grade === g); return w ? w.levels.length : 0; }
     function getWorldStarsEarned(g) { const p = getProfile(), w = WORLDS.find(x => x.grade === g); return w ? w.levels.reduce((s, l) => s + ((p.completed && p.completed[l.id]) || 0), 0) : 0; }
-    // Harder Unlock Rule: Must get 3 stars on EVERY level in previous grade!
-    function isWorldUnlocked(g) {
-      const p = getProfile();
-      if (g <= p.startGrade) return true;
-      return getWorldMasteredCount(g - 1) >= getWorldTotalLevels(g - 1);
-    }
-    function refreshAllViews() { updateHeader(); renderWorlds(); renderGlam(); renderRoom(); renderSquishies(); renderStickers(); renderShop(); renderTrophies(); renderParent(); }
+    function isWorldUnlocked(g) { const p = getProfile(); if (g <= p.startGrade) return true; return getWorldMasteredCount(g - 1) >= getWorldTotalLevels(g - 1); }
+    function refreshAllViews() { updateHeader(); renderWorlds(); renderChallenges(); renderGlam(); renderRoom(); renderSquishies(); renderStickers(); renderShop(); renderTrophies(); renderParent(); }
+
+    // ---------- PIN Pad Profile Switcher ----------
+    let pinTarget = null, pinEntry = "";
+    window.requestSwitchProfile = function(id) {
+      if (id === appState.active) return;
+      pinTarget = id; pinEntry = "";
+      document.getElementById("pinModalTitle").textContent = `PIN for ${id === "avery" ? "Avery" : "Payton"}`;
+      document.getElementById("pinModalErr").textContent = "Enter your 4-digit code to switch profiles";
+      document.getElementById("pinModalErr").style.color = "";
+      updatePinDots();
+      document.getElementById("pinModal").classList.add("open");
+    };
+    function updatePinDots() { for (let i = 0; i < 4; i++) document.getElementById("pd" + i).classList.toggle("filled", i < pinEntry.length); }
+    window.pinKey = function(k) {
+      if (pinEntry.length >= 4) return;
+      pinEntry += k; updatePinDots();
+      if (pinEntry.length === 4) {
+        const expected = String(getPins()[pinTarget] || DEFAULT_PINS[pinTarget]);
+        if (pinEntry === expected) {
+          sfxCorrect();
+          document.getElementById("pinModal").classList.remove("open");
+          appState.active = pinTarget;
+          saveState(); refreshAllViews();
+          document.getElementById("speedBest").textContent = getProfile().speedBest || 0;
+          document.getElementById("speedGradeSelect").value = String(getProfile().startGrade);
+          window.switchTab("worlds");
+        } else {
+          sfxWrong();
+          document.getElementById("pinModalErr").textContent = "Wrong PIN! Try again.";
+          document.getElementById("pinModalErr").style.color = "#ef4444";
+          pinEntry = "";
+          setTimeout(updatePinDots, 180);
+        }
+      }
+    };
+    window.pinClear = function() { pinEntry = ""; updatePinDots(); };
+    window.closePinModal = () => document.getElementById("pinModal").classList.remove("open");
 
     // ---------- UI ----------
-    window.switchProfile = function(id) {
-      appState.active = id; saveState(); refreshAllViews();
-      document.getElementById("speedBest").textContent = getProfile().speedBest || 0;
-      document.getElementById("speedGradeSelect").value = String(getProfile().startGrade);
-      window.switchTab("worlds");
-    };
     function updateHeader() {
       const p = getProfile();
       document.body.setAttribute("data-theme", p.theme || "default");
@@ -1230,6 +1244,8 @@
       const packs = p.packs || 0;
       document.getElementById("packBadge").textContent = packs > 0 ? `(${packs})` : "";
       document.getElementById("freeSquishyBadge").textContent = !p.freeSquishyClaimed ? "🎁" : "";
+      const incoming = (appState.challenges || []).filter(c => c.to === appState.active && c.status === "open").length;
+      document.getElementById("challengeBadge").textContent = incoming > 0 ? `(${incoming})` : "";
       const totalTeam = (appState.profiles.avery.stars || 0) + (appState.profiles.payton.stars || 0), goal = appState.coopGoal || 50;
       document.getElementById("coopLabel").textContent = `${totalTeam} / ${goal} ⭐`;
       document.getElementById("coopBar").style.width = Math.min(100, (totalTeam / goal) * 100) + "%";
@@ -1238,11 +1254,12 @@
       else banner.classList.add("hidden");
     }
     window.switchTab = function(tab) {
-      ["worlds","speed","glam","room","squishies","stickers","shop","trophies","parent","quiz","results"].forEach(id => document.getElementById("view-"+id).classList.add("hidden"));
-      ["worlds","speed","glam","room","squishies","stickers","shop","trophies","parent"].forEach(id => document.getElementById("nav-"+id).classList.remove("active"));
+      ["worlds","challenges","speed","glam","room","squishies","stickers","shop","trophies","parent","quiz","results"].forEach(id => document.getElementById("view-"+id).classList.add("hidden"));
+      ["worlds","challenges","speed","glam","room","squishies","stickers","shop","trophies","parent"].forEach(id => document.getElementById("nav-"+id).classList.remove("active"));
       document.getElementById("view-"+tab).classList.remove("hidden");
       const navEl = document.getElementById("nav-"+tab); if (navEl) navEl.classList.add("active");
       if (tab==="worlds") renderWorlds();
+      if (tab==="challenges") renderChallenges();
       if (tab==="glam") renderGlam();
       if (tab==="room") renderRoom();
       if (tab==="squishies") renderSquishies();
@@ -1254,6 +1271,71 @@
       stopTimer();
     };
     window.toggleTypeMode = function() { getProfile().typeMode = document.getElementById("typeModeToggle").checked; saveState(); };
+
+    // ---------- Sibling Challenges ----------
+    function populateChallengeSelect() {
+      const sel = document.getElementById("challengeLevelSelect");
+      if (!sel || sel.options.length > 0) return;
+      WORLDS.forEach(w => {
+        const og = document.createElement("optgroup"); og.label = w.title;
+        w.levels.forEach(l => { const opt = document.createElement("option"); opt.value = l.id; opt.textContent = l.name; og.appendChild(opt); });
+        sel.appendChild(og);
+      });
+    }
+    function renderChallenges() {
+      populateChallengeSelect();
+      const me = appState.active, otherName = me === "avery" ? "Payton" : "Avery";
+      const list = appState.challenges || [];
+      const incoming = list.filter(c => c.to === me && c.status === "open");
+      const history = list.filter(c => !(c.to === me && c.status === "open")).slice(0, 12);
+
+      const inEl = document.getElementById("incomingChallenges");
+      if (incoming.length === 0) inEl.innerHTML = `<div style="font-size:13.5px; color:var(--text-muted);">No challenges waiting from ${otherName} right now!</div>`;
+      else {
+        inEl.innerHTML = "";
+        incoming.forEach(c => {
+          const info = findLevelById(c.levelId);
+          const div = document.createElement("div"); div.className = "challenge-card incoming";
+          div.innerHTML = `<div><b>${c.from === "avery" ? "Avery" : "Payton"} challenged you!</b><div style="font-size:13px; color:var(--text-muted);">${info ? info.lvl.name : c.levelId} • Score to beat: <b>${c.fromScore}/${c.total}</b> (${c.fromTime}s)</div></div>`;
+          const btn = document.createElement("button"); btn.className = "btn-primary"; btn.textContent = "Accept & Play!";
+          btn.onclick = () => acceptChallenge(c.id);
+          div.appendChild(btn); inEl.appendChild(div);
+        });
+      }
+
+      const hiEl = document.getElementById("historyChallenges");
+      if (history.length === 0) hiEl.innerHTML = `<div style="font-size:13.5px; color:var(--text-muted);">Send a challenge above to get started!</div>`;
+      else {
+        hiEl.innerHTML = "";
+        history.forEach(c => {
+          const info = findLevelById(c.levelId);
+          const div = document.createElement("div"); div.className = "challenge-card" + (c.status === "done" ? " done" : "");
+          const fN = c.from === "avery" ? "Avery" : "Payton", tN = c.to === "avery" ? "Avery" : "Payton";
+          const statusTxt = c.status === "open" ? `Waiting for ${tN} to play...` : `Winner: <b>${c.winner === "tie" ? "Tie! Both get +25 pts" : (c.winner === "avery" ? "Avery" : "Payton") + " 🏆 (+25 pts)"}</b>`;
+          div.innerHTML = `<div><b>${fN} vs. ${tN}</b> — ${info ? info.lvl.name : c.levelId}<div style="font-size:12.5px; color:var(--text-muted);">${fN}: ${c.fromScore}/${c.total} (${c.fromTime}s)${c.status === "done" ? ` • ${tN}: ${c.toScore}/${c.total} (${c.toTime}s)` : ""}</div></div><div style="font-size:13px;">${statusTxt}</div>`;
+          hiEl.appendChild(div);
+        });
+      }
+    }
+    window.sendNewChallenge = function() {
+      const levelId = document.getElementById("challengeLevelSelect").value;
+      const info = findLevelById(levelId); if (!info) return;
+      const other = appState.active === "avery" ? "payton" : "avery";
+      session = { mode: "level", grade: info.grade, level: info.lvl, isPractice: false, index: 0, total: info.lvl.count, correct: 0, currentQ: null, answered: false, challengeAction: { type: "create", to: other }, startTime: Date.now() };
+      openQuizUI(`⚔️ Challenge: ${info.lvl.name}`, false);
+      document.getElementById("quizTeachBtn").classList.remove("hidden");
+      document.getElementById("practiceBanner").classList.add("hidden");
+      loadQuestion();
+    };
+    function acceptChallenge(chId) {
+      const ch = (appState.challenges || []).find(x => x.id === chId); if (!ch) return;
+      const info = findLevelById(ch.levelId); if (!info) return;
+      session = { mode: "level", grade: info.grade, level: info.lvl, isPractice: false, index: 0, total: info.lvl.count, correct: 0, currentQ: null, answered: false, challengeAction: { type: "accept", id: ch.id }, startTime: Date.now() };
+      openQuizUI(`⚔️ vs ${ch.from === "avery" ? "Avery" : "Payton"}: ${info.lvl.name}`, false);
+      document.getElementById("quizTeachBtn").classList.remove("hidden");
+      document.getElementById("practiceBanner").classList.add("hidden");
+      loadQuestion();
+    }
 
     // ---------- Teach Me ----------
     window.openTeach = function(lvlId, lvlName) {
@@ -1268,10 +1350,8 @@
     function renderGlamCategory(gridId, categoryKey, items, isSwatch = true) {
       const p = getProfile(), g = document.getElementById(gridId); g.innerHTML = "";
       items.forEach(item => {
-        const owned = p.ownedGlam[categoryKey].includes(item.id);
-        const equipped = p.glam[categoryKey] === item.id;
-        const div = document.createElement("div");
-        div.className = "shop-item" + (equipped ? " selected" : "");
+        const owned = p.ownedGlam[categoryKey].includes(item.id), equipped = p.glam[categoryKey] === item.id;
+        const div = document.createElement("div"); div.className = "shop-item" + (equipped ? " selected" : "");
         const preview = isSwatch ? `<div class="swatch" style="background:${item.color};"></div>` : `<div class="swatch" style="background:linear-gradient(135deg, ${item.hair}, ${item.shirt});"></div>`;
         div.innerHTML = `${preview}<div class="shop-name">${item.name}</div><div class="shop-price">${equipped ? "On ✨" : owned ? "Wear" : "💎 " + item.cost}</div>`;
         div.onclick = () => {
@@ -1295,7 +1375,7 @@
       renderGlamCategory("glamShadesGrid", "shades", GLAM_SHADES, true);
     }
 
-    // ---------- Room Decorator (with Purchasable Room Themes) ----------
+    // ---------- Room Decorator ----------
     function renderRoom() {
       const p = getProfile();
       document.getElementById("roomPtsBalance").textContent = p.points || 0;
@@ -1306,20 +1386,15 @@
       document.getElementById("roomThemeBanner").textContent = rTheme.banner || "";
       document.getElementById("roomBed").textContent = (ROOM_BEDS.find(x => x.id === p.room.bed) || ROOM_BEDS[0]).emoji;
       document.getElementById("roomWallArt").textContent = (ROOM_ART.find(x => x.id === p.room.art) || ROOM_ART[0]).emoji;
-      const rug = ROOM_RUGS.find(x => x.id === p.room.rug) || ROOM_RUGS[0];
-      document.getElementById("roomRug").style.background = rug.color;
-      const lamp = ROOM_EXTRAS.find(x => x.id === p.room.lamp);
-      document.getElementById("roomLamp").textContent = lamp && lamp.id !== "none" ? lamp.emoji : "";
-      const extra = ROOM_EXTRAS.find(x => x.id === p.room.extra);
-      document.getElementById("roomExtra").textContent = extra && extra.id !== "none" ? extra.emoji : "";
+      document.getElementById("roomRug").style.background = (ROOM_RUGS.find(x => x.id === p.room.rug) || ROOM_RUGS[0]).color;
+      const lamp = ROOM_EXTRAS.find(x => x.id === p.room.lamp); document.getElementById("roomLamp").textContent = lamp && lamp.id !== "none" ? lamp.emoji : "";
+      const extra = ROOM_EXTRAS.find(x => x.id === p.room.extra); document.getElementById("roomExtra").textContent = extra && extra.id !== "none" ? extra.emoji : "";
       document.getElementById("roomDoll").innerHTML = buildGlamSVG(p, "");
       document.getElementById("roomDoll").firstElementChild.style.cssText = "width:92px;height:112px;";
-
       function fillRoomGrid(gridId, key, items, isColor = false) {
         const g = document.getElementById(gridId); g.innerHTML = "";
         items.forEach(item => {
-          const owned = p.ownedRoom[key].includes(item.id);
-          const active = (item.slot ? p.room[item.slot] : p.room[key]) === item.id;
+          const owned = p.ownedRoom[key].includes(item.id), active = (item.slot ? p.room[item.slot] : p.room[key]) === item.id;
           const div = document.createElement("div"); div.className = "shop-item" + (active ? " selected" : "");
           div.innerHTML = `${isColor ? `<div class="swatch" style="background:${item.color};"></div>` : `<div class="shop-emoji">${item.emoji}</div>`}<div class="shop-name">${item.name}</div><div class="shop-price">${active ? "In Room ✨" : owned ? "Use" : "💎 " + item.cost}</div>`;
           div.onclick = () => {
@@ -1402,7 +1477,7 @@
       window.addEventListener("pointerup", () => { if(!drag)return; drag=false; delete el.dataset.pulled; el.classList.remove("dragging"); el.style.transform="translate(0px,0px) scale(1,1) rotate(0deg)"; el.classList.remove("squishing"); void el.offsetWidth; el.classList.add("squishing"); sfxSquish(); bumpSquishCount(); });
     })();
 
-    // ---------- Worlds (3 stars on ALL levels to unlock next grade) ----------
+    // ---------- Worlds ----------
     function renderWorlds() {
       const p = getProfile(), grid = document.getElementById("worldGrid"); grid.innerHTML = "";
       WORLDS.forEach(world => {
@@ -1433,7 +1508,7 @@
       });
     }
 
-    // ---------- Quiz Engine (3-play limit on points AND sticker packs) ----------
+    // ---------- Quiz Engine ----------
     let session = null, timerInterval = null;
     function startLevel(grade, lvl) {
       const plays = (getProfile().levelPlays[lvl.id]) || 0;
@@ -1453,12 +1528,12 @@
       loadQuestion();
     };
     function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
-    function openQuizUI(title,showTimer){["worlds","speed","glam","room","squishies","stickers","shop","trophies","parent","results"].forEach(id=>document.getElementById("view-"+id).classList.add("hidden"));document.getElementById("view-quiz").classList.remove("hidden");document.getElementById("quizTitle").textContent=title;document.getElementById("timerPill").classList.toggle("hidden",!showTimer);}
+    function openQuizUI(title,showTimer){["worlds","challenges","speed","glam","room","squishies","stickers","shop","trophies","parent","results"].forEach(id=>document.getElementById("view-"+id).classList.add("hidden"));document.getElementById("view-quiz").classList.remove("hidden");document.getElementById("quizTitle").textContent=title;document.getElementById("timerPill").classList.toggle("hidden",!showTimer);}
     function getSpeedQuestion(gv){if(gv==="2")return pick([()=>genAddSub(100),genMakeTenDoubles,genMoney,genPlaceValue,genCompare3Digit])();if(gv==="3")return pick([()=>genMult(10),()=>genDiv(10),genFactFamily,genRatioTable,genRound])();if(gv==="4")return pick([genMultiMult,genFactorsMultiples,genFracToDecimal,genAreaPerim,genFracTest4])();if(gv==="5")return pick([genMentalMath5,genDecimals,genUnlikeFractions,genPEMDAS,genVolume])();if(gv==="6")return pick([genExponents,genPercent,genIntegers])();return pick([()=>genAddSub(100),()=>genMult(10),genFracTest4,genPEMDAS,genUnitConversions])();}
     function loadQuestion(){
       session.answered=false; const q=session.mode==="speed"?getSpeedQuestion(session.gradeVal):session.level.gen(); session.currentQ=q;
       const qEl = document.getElementById("questionText");
-      qEl.innerHTML = formatFractionsHTML(q.q) + (q.svg ? `<div class="shape-wrap">${q.svg}</div>` : "");
+      qEl.innerHTML = formatFractionsHTML(q.q) + (q.svg ? `<div class="shape-wrap">${q.svg}</div>` : "") + (q.extraHTML || "");
       document.getElementById("questionCounter").textContent=session.mode==="speed"&&session.timed?`Question ${session.index+1}`:`Question ${session.index+1} of ${session.total}`;
       document.getElementById("quizScoreText").textContent=`Score: ${session.correct}`;
       document.getElementById("quizProgress").style.width=(session.mode==="speed"&&session.timed?Math.min(100,((60-session.timeLeft)/60)*100):(session.index/session.total)*100)+"%";
@@ -1470,12 +1545,8 @@
       else{
         const grid=document.getElementById("choicesGrid"); grid.innerHTML="";
         q.choices.forEach(c=>{
-          const btn=document.createElement("button");
-          btn.className="choice-btn";
-          btn.dataset.val = String(c);
-          btn.innerHTML = formatFractionsHTML(c);
-          btn.onclick=()=>checkAnswer(c,btn);
-          grid.appendChild(btn);
+          const btn=document.createElement("button"); btn.className="choice-btn"; btn.dataset.val = String(c);
+          btn.innerHTML = formatFractionsHTML(c); btn.onclick=()=>checkAnswer(c,btn); grid.appendChild(btn);
         });
       }
     }
@@ -1508,7 +1579,33 @@
       stopTimer();const p=getProfile();document.getElementById("view-quiz").classList.add("hidden");document.getElementById("view-results").classList.remove("hidden");
       const stage=document.getElementById("resAvatarStage");stage.innerHTML=buildGlamSVG(p,"");stage.firstElementChild.style.cssText="width:125px;height:125px;";stage.className="res-avatar-stage";
       const dailyEl=document.getElementById("resDailyBonus"),packEl=document.getElementById("resPackBonus");dailyEl.classList.add("hidden");packEl.classList.add("hidden");
-      let earnedStars=0,earnedPack=false;
+      let earnedStars=0,earnedPack=false, chalMsg="";
+
+      // Handle Challenge Completion
+      if (session.challengeAction) {
+        const elapsed = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
+        if (!Array.isArray(appState.challenges)) appState.challenges = [];
+        if (session.challengeAction.type === "create") {
+          appState.challenges.unshift({ id: "ch_" + Date.now(), from: appState.active, to: session.challengeAction.to, levelId: session.level.id, total: session.total, fromScore: session.correct, fromTime: elapsed, status: "open" });
+          chalMsg = `⚔️ Challenge sent! ${session.challengeAction.to === "avery" ? "Avery" : "Payton"} has to beat ${session.correct}/${session.total} (${elapsed}s)!`;
+        } else if (session.challengeAction.type === "accept") {
+          const ch = appState.challenges.find(x => x.id === session.challengeAction.id);
+          if (ch && ch.status === "open") {
+            ch.toScore = session.correct; ch.toTime = elapsed; ch.status = "done";
+            if (ch.toScore > ch.fromScore || (ch.toScore === ch.fromScore && ch.toTime < ch.fromTime)) {
+              ch.winner = ch.to; appState.profiles[ch.to].points = (appState.profiles[ch.to].points || 0) + 25;
+              chalMsg = `🏆 You WON the challenge and earned +25 bonus pts!`;
+            } else if (ch.toScore === ch.fromScore && ch.toTime === ch.fromTime) {
+              ch.winner = "tie"; appState.profiles.avery.points += 25; appState.profiles.payton.points += 25;
+              chalMsg = `🤝 Exact tie! Both earn +25 bonus pts!`;
+            } else {
+              ch.winner = ch.from; appState.profiles[ch.from].points = (appState.profiles[ch.from].points || 0) + 25;
+              chalMsg = `${ch.from === "avery" ? "Avery" : "Payton"} won that challenge (+25 pts)! Rematch anytime!`;
+            }
+          }
+        }
+      }
+
       if(session.mode==="level"){
         p.levelPlays[session.level.id]=(p.levelPlays[session.level.id]||0)+1;
         if(session.isPractice){p.points=(p.points||0)+5;}
@@ -1521,14 +1618,11 @@
           stage.classList.add(pick(["dance-bounce","dance-spin","dance-wiggle","dance-disco"]));
           document.getElementById("resTitle").textContent=pick(["3 Stars! Victory Dance! 🎉","Unstoppable! 🌟","Superstar Dance! 💃"]);
           sfxFanfare();
-        } else {
-          stage.classList.add("dance-gentle");
-          document.getElementById("resTitle").textContent=earnedStars>=2?"Level Complete!":"Nice Practice!";
-        }
+        } else { stage.classList.add("dance-gentle"); document.getElementById("resTitle").textContent=earnedStars>=2?"Level Complete!":"Nice Practice!"; }
         if(p.lastDailyBonus!==todayStr()){p.lastDailyBonus=todayStr();p.stars+=3;p.packs=(p.packs||0)+1;earnedPack=true;awardTrophy("daily_champ");dailyEl.textContent="🎁 Daily Practice Bonus: +3 Stars & +1 Sticker Pack!";dailyEl.classList.remove("hidden");}
         if(earnedPack){packEl.textContent="✨ You earned a Mystery Sticker Pack! Go rip it open!";packEl.classList.remove("hidden");}
         document.getElementById("resStars").textContent="⭐".repeat(earnedStars)+"☆".repeat(3-earnedStars);
-        document.getElementById("resSummary").textContent=`You got ${session.correct} out of ${session.total} right!`;
+        document.getElementById("resSummary").textContent=chalMsg || `You got ${session.correct} out of ${session.total} right!`;
         document.getElementById("resRewards").textContent=session.isPractice?`+5 practice pts (no pack on play 4+) • Stars: ${p.stars} • Total Pts: ${p.points}`:`Stars: ${p.stars} • Points: ${p.points}`;
       } else {
         earnedStars=Math.floor(session.correct/5);p.stars+=earnedStars;if(session.correct>(p.speedBest||0))p.speedBest=session.correct;if(session.correct>=10)awardTrophy("speed_star");
@@ -1605,11 +1699,9 @@
     };
     window.flipCard = function() {
       if (!pendingPull) return;
-      const card = document.getElementById("flipCard");
-      if (card.classList.contains("flipped")) return;
+      const card = document.getElementById("flipCard"); if (card.classList.contains("flipped")) return;
       const { won, isNew } = pendingPull;
-      const front = document.getElementById("flipFront");
-      front.className = "flip-face flip-front" + (won.rarity === "ultra" ? " ultra-front" : won.rarity === "rare" ? " rare-front" : "");
+      document.getElementById("flipFront").className = "flip-face flip-front" + (won.rarity === "ultra" ? " ultra-front" : won.rarity === "rare" ? " rare-front" : "");
       const badge = document.getElementById("flipRarityBadge");
       badge.className = "rarity-badge " + won.rarity;
       badge.textContent = won.rarity === "ultra" ? "👑 ULTRA RARE" : won.rarity === "rare" ? "✨ RARE" : "COMMON";
@@ -1641,6 +1733,8 @@
     }
     function renderParent() {
       document.getElementById("coopGoalInput").value = appState.coopGoal || 50;
+      document.getElementById("pinAveryInput").value = getPins().avery;
+      document.getElementById("pinPaytonInput").value = getPins().payton;
       const grid = document.getElementById("parentGrid"); grid.innerHTML = "";
       const map = {}; WORLDS.forEach(w => w.levels.forEach(l => { map[l.id] = l.name; }));
       ["avery","payton"].forEach(id => {
@@ -1651,6 +1745,13 @@
         grid.appendChild(col);
       });
     }
+    window.updatePins = function() {
+      const a = document.getElementById("pinAveryInput").value.trim();
+      const pa = document.getElementById("pinPaytonInput").value.trim();
+      if (/^\d{4}$/.test(a)) getPins().avery = a;
+      if (/^\d{4}$/.test(pa)) getPins().payton = pa;
+      saveState();
+    };
     window.updateCoopGoal=function(){const v=parseInt(document.getElementById("coopGoalInput").value,10);if(v>=10){appState.coopGoal=v;saveState();updateHeader();}};
     window.clearAllMissed=function(){if(!confirm("Clear recent missed questions?"))return;appState.profiles.avery.missed=[];appState.profiles.payton.missed=[];saveState();renderParent();};
     window.resetCurrentProfile=function(){const id=appState.active,p=getProfile();if(!confirm(`Reset all progress for ${p.name}?`))return;appState.profiles[id]=createDefaultProfile(p.name,p.avatar,p.startGrade);saveState();refreshAllViews();};
