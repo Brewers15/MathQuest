@@ -12,6 +12,7 @@
       --text-muted: #64748b;
       --primary: #6366f1;
       --primary-dark: #4f46e5;
+      --confirm-blue: #2563eb;
       --accent: #f59e0b;
       --success: #10b981;
       --danger: #ef4444;
@@ -34,6 +35,14 @@
       display: flex; flex-direction: column; align-items: center; padding: 12px 12px 40px; transition: background 0.4s ease;
     }
     .app-container { width: 100%; max-width: 960px; }
+
+    /* Double-Tap Confirm Blue Outline */
+    .selected-confirm {
+      border-color: var(--confirm-blue) !important;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.28) !important;
+      background: rgba(37, 99, 235, 0.08) !important;
+      transform: scale(1.02);
+    }
 
     /* Header */
     .header {
@@ -135,11 +144,12 @@
     .progress-bar-bg { width: 100%; height: 12px; background: rgba(100, 116, 139, 0.15); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
     .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #ec4899); width: 0%; transition: width 0.3s ease; }
     .question-box { text-align: center; padding: 22px 16px; font-size: 23px; font-weight: 800; border-radius: 16px; background: rgba(99, 102, 241, 0.07); margin-bottom: 18px; line-height: 1.5; white-space: pre-line; }
-    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
-    .choice-btn { padding: 14px; font-size: 19px; font-weight: 800; border-radius: 16px; border: 3px solid rgba(100, 116, 139, 0.2); background: var(--card-bg); color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 62px; }
-    .choice-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); }
-    .choice-btn.correct { background: #10b981; border-color: #059669; color: #fff; }
-    .choice-btn.wrong { background: #ef4444; border-color: #dc2626; color: #fff; }
+    .choices-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 10px; }
+    .choice-btn { padding: 14px; font-size: 19px; font-weight: 800; border-radius: 16px; border: 3px solid rgba(100, 116, 139, 0.2); background: var(--card-bg); color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 62px; transition: all 0.12s; }
+    .choice-btn:hover:not(:disabled):not(.selected-confirm) { border-color: var(--primary); transform: translateY(-2px); }
+    .choice-btn.correct { background: #10b981 !important; border-color: #059669 !important; color: #fff !important; box-shadow: none !important; }
+    .choice-btn.wrong { background: #ef4444 !important; border-color: #dc2626 !important; color: #fff !important; box-shadow: none !important; }
+    .confirm-cue { text-align: center; font-size: 13px; font-weight: 800; color: var(--confirm-blue); min-height: 20px; margin-bottom: 10px; }
     .input-area { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 16px; }
     .answer-input { width: 220px; font-size: 24px; font-weight: 800; text-align: center; padding: 12px; border-radius: 14px; border: 3px solid var(--primary); background: var(--card-bg); color: var(--text-main); }
     .numpad { display: grid; grid-template-columns: repeat(3, 68px); gap: 8px; }
@@ -151,19 +161,12 @@
     body[data-theme="galaxy"] .feedback-box.bad { color: #fca5a5; }
     .btn-primary { background: var(--primary); color: #fff; border: none; border-radius: 14px; padding: 12px 22px; font-size: 15px; font-weight: 800; cursor: pointer; }
     .btn-secondary { background: rgba(100, 116, 139, 0.16); color: var(--text-main); border: none; border-radius: 14px; padding: 9px 15px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 10px; }
 
     /* Sibling Challenges */
     .challenge-card {
-      background: rgba(99, 102, 241, 0.08);
-      border: 2px solid rgba(99, 102, 241, 0.25);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      background: rgba(99, 102, 241, 0.08); border: 2px solid rgba(99, 102, 241, 0.25); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .challenge-card.incoming { border-color: #ec4899; background: rgba(236, 72, 153, 0.1); }
     .challenge-card.done { border-color: #10b981; background: rgba(16, 185, 129, 0.1); }
@@ -248,6 +251,7 @@
     .shop-name { font-weight: 800; font-size: 13px; }
     .shop-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
     .shop-price { font-size: 12px; color: var(--primary); margin-top: 5px; font-weight: 800; }
+    .confirm-txt { color: var(--confirm-blue) !important; font-weight: 900 !important; }
 
     /* Volume Tabs & Rarity */
     .vol-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -288,6 +292,7 @@
     .missed-item { background: var(--card-bg); border-left: 4px solid var(--danger); padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; }
     .mastered-chip { display: inline-block; background: rgba(16, 185, 129, 0.16); color: #047857; font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin: 3px 4px 3px 0; }
     body[data-theme="galaxy"] .mastered-chip { color: #6ee7b7; }
+    .parent-adj { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; align-items: center; }
 
     /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
@@ -373,10 +378,8 @@
         <select id="challengeLevelSelect" style="font-weight:700; padding:8px 10px; border-radius:10px; border:2px solid rgba(99,102,241,0.3); font-size:14px; flex:1; min-width:190px;"></select>
         <button class="btn-primary" onclick="sendNewChallenge()">Send Challenge &amp; Play!</button>
       </div>
-
       <h3 style="margin-bottom:8px;">📬 Incoming Challenges</h3>
       <div id="incomingChallenges"></div>
-
       <h3 style="margin-top:18px; margin-bottom:8px;">🏁 Sent &amp; Completed</h3>
       <div id="historyChallenges"></div>
     </div>
@@ -391,7 +394,7 @@
         <div class="glam-stage">
           <div id="glamSvgContainer"></div>
           <div style="font-weight:800; font-size:15px; margin-top:6px; color:#1e293b;" id="glamCharName">Avery's Doll</div>
-          <div style="font-size:12px; color:#475569; margin-top:2px;">Your doll appears in your Room &amp; dances on 3-star wins!</div>
+          <div style="font-size:12px; color:#475569; margin-top:2px;">Double-tap new items to buy!</div>
         </div>
         <div>
           <h3 style="margin-top:0;">🪆 Dolls (Buy &amp; Switch!)</h3>
@@ -423,6 +426,7 @@
         <div class="room-item-art room-bed" id="roomBed">🛏️</div>
         <div class="room-item-art room-doll" id="roomDoll"></div>
       </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">Double-tap any new item to confirm purchase.</p>
       <h3 style="margin-top:0;">✨ Room Themes</h3>
       <div class="shop-grid" id="roomThemeGrid"></div>
       <h3>🎨 Wall Paint (Classic Cozy)</h3>
@@ -443,7 +447,7 @@
         <h2 style="margin:0;">🧸 Squishy Storefront</h2>
         <div class="stat-pill" style="font-size:15px;">💎 <span id="squishyPtsBalance">0</span> pts</div>
       </div>
-      <p style="font-size:13px; color:var(--text-muted); margin:6px 0 14px;">Tap any squishy you own to open the <b>Squishy Playroom</b> — drag, stretch, bounce, and pick custom colors!</p>
+      <p style="font-size:13px; color:var(--text-muted); margin:6px 0 14px;">Double-tap to buy a new squishy. Single-tap any owned squishy to open the <b>Playroom</b>!</p>
       <div class="grand-opening-box hidden" id="grandOpeningBox" onclick="claimFreeSquishy()">
         <div class="gift-emoji-big">🎁</div>
         <div style="font-size:20px; font-weight:900; margin-top:6px;">GRAND OPENING SALE!</div>
@@ -490,6 +494,7 @@
       </div>
       <div class="question-box" id="questionText">2 + 2 = ?</div>
       <div class="choices-grid" id="choicesGrid"></div>
+      <div class="confirm-cue" id="confirmCue"></div>
       <div class="input-area hidden" id="inputArea">
         <input type="text" class="answer-input" id="answerInput" placeholder="Answer" readonly />
         <div class="numpad">
@@ -535,13 +540,25 @@
       <div class="pack-box hidden" id="openPackBanner" onclick="startTopShotPack()">
         🎉 Tap to Rip a Mystery Pack for <span id="packVolName">Vol. 1</span>! (<span id="packsCount">0</span> left)
       </div>
-      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Pick any volume above, then rip a Top Shot–style pack! Odds: <b>Common (65%)</b>, <b style="color:#7c3aed;">✨ Rare (25%)</b>, <b style="color:#d97706;">👑 Ultra Rare (10%)</b>.</p>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Pick any volume above, then rip a Top Shot–style pack! Odds: <b>Common (65%)</b>, <b style="color:#7c3aed;">✨ Rare (25%)</b>, <b style="color:#d97706;">👑 Ultra Rare (10%)</b>. Duplicates can be traded in for points!</p>
       <div class="shop-grid" id="stickerGrid"></div>
     </div>
 
-    <!-- Shop View (Stars) -->
+    <!-- Shop View (Stars + Buy Sticker Packs with Points) -->
     <div id="view-shop" class="card hidden">
-      <h2 style="margin-top:0;">Choose Starter Badge (Free!)</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+        <h2 style="margin:0;">🛍️ Shop</h2>
+        <div style="display:flex; gap:8px;">
+          <div class="stat-pill">💎 <span id="shopPtsBalance">0</span> pts</div>
+          <div class="stat-pill">⭐ <span id="shopStarsBalance">0</span></div>
+        </div>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-top:0;">Double-tap any item to confirm purchase!</p>
+
+      <h3 style="margin-bottom:4px;">🎁 Buy Mystery Sticker Packs (Points)</h3>
+      <div class="shop-grid" id="packShopGrid"></div>
+
+      <h3>Choose Starter Badge (Free!)</h3>
       <div class="shop-grid" id="avatarGrid"></div>
       <h3>Accessories (Spend Stars)</h3>
       <div class="shop-grid" id="accessoryGrid"></div>
@@ -632,7 +649,10 @@
           </div>
         </div>
       </div>
-      <button class="btn-primary hidden" id="packDoneBtn" onclick="closePackModal()">Awesome! Keep</button>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+        <button class="btn-secondary hidden" id="tradeDupBtn" onclick="tradeInDuplicate()">♻️ Trade In (+15 pts)</button>
+        <button class="btn-primary hidden" id="packDoneBtn" onclick="closePackModal()">Awesome! Keep</button>
+      </div>
     </div>
   </div>
 
@@ -734,6 +754,39 @@
       finally { setTimeout(() => { ignoringRemote = false; }, 400); }
     }
 
+    // ---------- Double-Tap Confirmation Helper ----------
+    let pendingShopKey = null;
+    function clearShopConfirm() { pendingShopKey = null; }
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".shop-item")) {
+        if (pendingShopKey !== null) {
+          pendingShopKey = null;
+          document.querySelectorAll(".shop-item.selected-confirm").forEach(el => {
+            el.classList.remove("selected-confirm");
+            const pr = el.querySelector(".shop-price");
+            if (pr && pr.dataset.orig) { pr.textContent = pr.dataset.orig; pr.classList.remove("confirm-txt"); }
+          });
+        }
+      }
+    });
+    function confirmPurchase(key, el, priceText, onBuy) {
+      if (pendingShopKey === key) {
+        pendingShopKey = null;
+        onBuy();
+      } else {
+        document.querySelectorAll(".shop-item.selected-confirm").forEach(x => {
+          x.classList.remove("selected-confirm");
+          const pr = x.querySelector(".shop-price");
+          if (pr && pr.dataset.orig) { pr.textContent = pr.dataset.orig; pr.classList.remove("confirm-txt"); }
+        });
+        pendingShopKey = key;
+        el.classList.add("selected-confirm");
+        const pr = el.querySelector(".shop-price");
+        if (pr) { pr.dataset.orig = priceText; pr.textContent = "Tap again to buy!"; pr.classList.add("confirm-txt"); }
+        playTone(440, 0.08, "sine", 0, 0.05);
+      }
+    }
+
     // ---------- Audio ----------
     let audioCtx = null;
     function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
@@ -785,10 +838,10 @@
     }
     function buildCoinSVG(type) {
       const specs = {
-        q: { r: 30, size: 68, fill: "#cbd5e1", stroke: "#64748b", label: "25¢", sub: "Q" },
-        d: { r: 21, size: 50, fill: "#e2e8f0", stroke: "#94a3b8", label: "10¢", sub: "D" },
-        n: { r: 26, size: 60, fill: "#d1d5db", stroke: "#6b7280", label: "5¢", sub: "N" },
-        p: { r: 23, size: 54, fill: "#d97706", stroke: "#92400e", label: "1¢", sub: "P" }
+        q: { r: 30, size: 68, fill: "#cbd5e1", stroke: "#64748b", label: "25¢" },
+        d: { r: 21, size: 50, fill: "#e2e8f0", stroke: "#94a3b8", label: "10¢" },
+        n: { r: 26, size: 60, fill: "#d1d5db", stroke: "#6b7280", label: "5¢" },
+        p: { r: 23, size: 54, fill: "#d97706", stroke: "#92400e", label: "1¢" }
       };
       const c = specs[type];
       return `<svg width="${c.size}" height="${c.size}" viewBox="0 0 ${c.size} ${c.size}" xmlns="http://www.w3.org/2000/svg">
@@ -808,6 +861,11 @@
 
     // ---------- Constants ----------
     const DEFAULT_PINS = { avery: "6741", payton: "2016" };
+    const TRADE_VALUES = { common: 15, rare: 35, ultra: 75 };
+    const PACK_SHOP_ITEMS = [
+      { id: "pack_1", emoji: "🎁", name: "1 Mystery Pack", count: 1, cost: 60 },
+      { id: "pack_3", emoji: "🎉", name: "3-Pack Bundle", count: 3, cost: 165 }
+    ];
     const RANKS = [
       { min: 0, label: "🌱 Math Explorer" }, { min: 150, label: "⚡ Number Ninja" },
       { min: 400, label: "🌟 Star Scholar" }, { min: 800, label: "🍕 Fraction Wizard" }, { min: 1500, label: "👑 Grand Champion" }
@@ -939,11 +997,13 @@
       { id: "default", emoji: "🌈", name: "Candy Sky", cost: 0 }, { id: "ocean", emoji: "🌊", name: "Ocean Wave", cost: 6 },
       { id: "forest", emoji: "🌲", name: "Mint Forest", cost: 8 }, { id: "sunset", emoji: "🌅", name: "Sunset Glow", cost: 10 }, { id: "galaxy", emoji: "🌌", name: "Night Galaxy", cost: 15 }
     ];
+
     const STICKER_VOLUMES = [
       { id: 1, name: "Vol. 1: Classic Mix" }, { id: 2, name: "Vol. 2: Christmas" },
       { id: 3, name: "Vol. 3: Ocean & Beach" }, { id: 4, name: "Vol. 4: Sweet Treats" }, { id: 5, name: "Vol. 5: Space & Galaxy" }
     ];
     const STICKERS = [
+      // Vol 1: Classic Mix (22)
       { id: "butterfly", vol: 1, emoji: "🦋", name: "Sparkle Butterfly", rarity: "common" }, { id: "dolphin", vol: 1, emoji: "🐬", name: "Splash Dolphin", rarity: "common" },
       { id: "panda", vol: 1, emoji: "🐼", name: "Bamboo Panda", rarity: "common" }, { id: "rocket", vol: 1, emoji: "🚀", name: "Zoom Rocket", rarity: "common" },
       { id: "rainbow", vol: 1, emoji: "🌈", name: "Sky Rainbow", rarity: "common" }, { id: "cupcake", vol: 1, emoji: "🧁", name: "Party Cupcake", rarity: "common" },
@@ -955,28 +1015,56 @@
       { id: "lotus", vol: 1, emoji: "🪷", name: "Crystal Lotus", rarity: "rare" }, { id: "golden_pup", vol: 1, emoji: "🐕", name: "Golden Puppy", rarity: "rare" },
       { id: "diamond_crown", vol: 1, emoji: "👑", name: "Diamond Crown", rarity: "ultra" }, { id: "galaxy_dragon", vol: 1, emoji: "🐉", name: "Galaxy Dragon", rarity: "ultra" },
       { id: "rainbow_gem", vol: 1, emoji: "💎", name: "Prism Diamond", rarity: "ultra" }, { id: "math_trophy", vol: 1, emoji: "🏆", name: "Math Queen Cup", rarity: "ultra" },
+
+      // Vol 2: Christmas (20)
       { id: "x_tree", vol: 2, emoji: "🎄", name: "Christmas Tree", rarity: "common" }, { id: "x_snowman", vol: 2, emoji: "⛄", name: "Jolly Snowman", rarity: "common" },
       { id: "x_gift", vol: 2, emoji: "🎁", name: "Holiday Gift", rarity: "common" }, { id: "x_ginger", vol: 2, emoji: "🍪", name: "Gingerbread Cookie", rarity: "common" },
       { id: "x_sock", vol: 2, emoji: "🧦", name: "Cozy Stocking", rarity: "common" }, { id: "x_flake", vol: 2, emoji: "❄️", name: "Magic Snowflake", rarity: "common" },
       { id: "x_bell", vol: 2, emoji: "🔔", name: "Jingle Bell", rarity: "common" }, { id: "x_cocoa", vol: 2, emoji: "☕", name: "Hot Cocoa", rarity: "common" },
+      { id: "x_mitten", vol: 2, emoji: "🧤", name: "Warm Mittens", rarity: "common" }, { id: "x_candle", vol: 2, emoji: "🕯️", name: "Holiday Candle", rarity: "common" },
+      { id: "x_ribbon", vol: 2, emoji: "🎀", name: "Red Bow", rarity: "common" }, { id: "x_scarf", vol: 2, emoji: "🧣", name: "Winter Scarf", rarity: "common" },
       { id: "x_deer", vol: 2, emoji: "🦌", name: "Red-Nose Reindeer", rarity: "rare" }, { id: "x_elf", vol: 2, emoji: "🧝", name: "Workshop Elf", rarity: "rare" },
+      { id: "x_polar", vol: 2, emoji: "🐻‍❄️", name: "Polar Bear", rarity: "rare" }, { id: "x_star", vol: 2, emoji: "🌟", name: "Tree Topper", rarity: "rare" },
+      { id: "x_mrs", vol: 2, emoji: "🤶", name: "Mrs. Claus", rarity: "rare" }, { id: "x_angel", vol: 2, emoji: "👼", name: "Snow Angel", rarity: "ultra" },
       { id: "x_santa", vol: 2, emoji: "🎅", name: "Santa Claus", rarity: "ultra" }, { id: "x_sleigh", vol: 2, emoji: "🛷", name: "Golden Sleigh", rarity: "ultra" },
+
+      // Vol 3: Ocean & Beach (20)
       { id: "o_fish", vol: 3, emoji: "🐠", name: "Tropical Fish", rarity: "common" }, { id: "o_shell", vol: 3, emoji: "🐚", name: "Spiral Shell", rarity: "common" },
       { id: "o_crab", vol: 3, emoji: "🦀", name: "Happy Crab", rarity: "common" }, { id: "o_star", vol: 3, emoji: "⭐", name: "Sea Star", rarity: "common" },
-      { id: "o_wave", vol: 3, emoji: "🌊", name: "Tidal Wave", rarity: "common" }, { id: "o_turtle", vol: 3, emoji: "🐢", name: "Sea Turtle", rarity: "rare" },
-      { id: "o_octo", vol: 3, emoji: "🐙", name: "Pink Octopus", rarity: "rare" }, { id: "o_jelly", vol: 3, emoji: "🪼", name: "Glow Jelly", rarity: "rare" },
+      { id: "o_wave", vol: 3, emoji: "🌊", name: "Tidal Wave", rarity: "common" }, { id: "o_palm", vol: 3, emoji: "🌴", name: "Palm Tree", rarity: "common" },
+      { id: "o_ball", vol: 3, emoji: "🏖️", name: "Sunny Beach", rarity: "common" }, { id: "o_anchor", vol: 3, emoji: "⚓", name: "Ship Anchor", rarity: "common" },
+      { id: "o_boat", vol: 3, emoji: "⛵", name: "Sailboat", rarity: "common" }, { id: "o_flip", vol: 3, emoji: "🩴", name: "Flip Flops", rarity: "common" },
+      { id: "o_sunglass", vol: 3, emoji: "🕶️", name: "Beach Shades", rarity: "common" }, { id: "o_puffer", vol: 3, emoji: "🐡", name: "Pufferfish", rarity: "common" },
+      { id: "o_turtle", vol: 3, emoji: "🐢", name: "Sea Turtle", rarity: "rare" }, { id: "o_octo", vol: 3, emoji: "🐙", name: "Pink Octopus", rarity: "rare" },
+      { id: "o_jelly", vol: 3, emoji: "🪼", name: "Glow Jelly", rarity: "rare" }, { id: "o_lobster", vol: 3, emoji: "🦞", name: "Red Lobster", rarity: "rare" },
+      { id: "o_coral", vol: 3, emoji: "🪸", name: "Pink Coral", rarity: "rare" }, { id: "o_shark", vol: 3, emoji: "🦈", name: "Friendly Shark", rarity: "ultra" },
       { id: "o_whale", vol: 3, emoji: "🐋", name: "Blue Whale", rarity: "ultra" }, { id: "o_pearl", vol: 3, emoji: "🦪", name: "Diamond Pearl", rarity: "ultra" },
+
+      // Vol 4: Sweet Treats (20)
       { id: "t_donut", vol: 4, emoji: "🍩", name: "Sprinkle Donut", rarity: "common" }, { id: "t_cookie", vol: 4, emoji: "🍪", name: "Choco Cookie", rarity: "common" },
       { id: "t_candy", vol: 4, emoji: "🍬", name: "Swirl Candy", rarity: "common" }, { id: "t_lolli", vol: 4, emoji: "🍭", name: "Giant Lollipop", rarity: "common" },
-      { id: "t_pie", vol: 4, emoji: "🥧", name: "Warm Pie", rarity: "common" }, { id: "t_pancake", vol: 4, emoji: "🥞", name: "Syrup Stack", rarity: "rare" },
-      { id: "t_boba", vol: 4, emoji: "🧋", name: "Boba Tea", rarity: "rare" }, { id: "t_macaron", vol: 4, emoji: "🧁", name: "Royal Cupcake", rarity: "rare" },
+      { id: "t_pie", vol: 4, emoji: "🥧", name: "Warm Pie", rarity: "common" }, { id: "t_pretzel", vol: 4, emoji: "🥨", name: "Warm Pretzel", rarity: "common" },
+      { id: "t_croissant", vol: 4, emoji: "🥐", name: "Flaky Croissant", rarity: "common" }, { id: "t_berry", vol: 4, emoji: "🍓", name: "Sweet Berry", rarity: "common" },
+      { id: "t_cherry", vol: 4, emoji: "🍒", name: "Twin Cherries", rarity: "common" }, { id: "t_choco", vol: 4, emoji: "🍫", name: "Choco Bar", rarity: "common" },
+      { id: "t_popcorn", vol: 4, emoji: "🍿", name: "Sweet Popcorn", rarity: "common" }, { id: "t_honey", vol: 4, emoji: "🍯", name: "Honey Jar", rarity: "common" },
+      { id: "t_pancake", vol: 4, emoji: "🥞", name: "Syrup Stack", rarity: "rare" }, { id: "t_boba", vol: 4, emoji: "🧋", name: "Boba Tea", rarity: "rare" },
+      { id: "t_macaron", vol: 4, emoji: "🧁", name: "Royal Cupcake", rarity: "rare" }, { id: "t_waffle", vol: 4, emoji: "🧇", name: "Belgian Waffle", rarity: "rare" },
+      { id: "t_shortcake", vol: 4, emoji: "🍰", name: "Cake Slice", rarity: "rare" }, { id: "t_shaved", vol: 4, emoji: "🍧", name: "Snow Cone", rarity: "ultra" },
       { id: "t_cake", vol: 4, emoji: "🎂", name: "Birthday Cake", rarity: "ultra" }, { id: "t_crown_ice", vol: 4, emoji: "🍨", name: "Gold Sundae", rarity: "ultra" },
+
+      // Vol 5: Space & Galaxy (20)
       { id: "s_moon", vol: 5, emoji: "🌙", name: "Crescent Moon", rarity: "common" }, { id: "s_earth", vol: 5, emoji: "🌍", name: "Planet Earth", rarity: "common" },
       { id: "s_sat", vol: 5, emoji: "🛰️", name: "Space Satellite", rarity: "common" }, { id: "s_star", vol: 5, emoji: "✨", name: "Stardust", rarity: "common" },
-      { id: "s_comet", vol: 5, emoji: "☄️", name: "Blazing Comet", rarity: "common" }, { id: "s_ufo", vol: 5, emoji: "🛸", name: "Neon UFO", rarity: "rare" },
-      { id: "s_astro", vol: 5, emoji: "🧑‍🚀", name: "Astronaut", rarity: "rare" }, { id: "s_alien", vol: 5, emoji: "👾", name: "Pixel Alien", rarity: "rare" },
+      { id: "s_comet", vol: 5, emoji: "☄️", name: "Blazing Comet", rarity: "common" }, { id: "s_tele", vol: 5, emoji: "🔭", name: "Telescope", rarity: "common" },
+      { id: "s_cloud", vol: 5, emoji: "☁️", name: "Space Cloud", rarity: "common" }, { id: "s_spark", vol: 5, emoji: "💫", name: "Dizzy Star", rarity: "common" },
+      { id: "s_zap", vol: 5, emoji: "⚡", name: "Plasma Bolt", rarity: "common" }, { id: "s_glow", vol: 5, emoji: "🌕", name: "Full Moon", rarity: "common" },
+      { id: "s_compass", vol: 5, emoji: "🧭", name: "Star Compass", rarity: "common" }, { id: "s_crystal", vol: 5, emoji: "🔮", name: "Orbiter Orb", rarity: "common" },
+      { id: "s_ufo", vol: 5, emoji: "🛸", name: "Neon UFO", rarity: "rare" }, { id: "s_astro", vol: 5, emoji: "🧑‍🚀", name: "Astronaut", rarity: "rare" },
+      { id: "s_alien", vol: 5, emoji: "👾", name: "Pixel Alien", rarity: "rare" }, { id: "s_ring", vol: 5, emoji: "🪐", name: "Saturn Glow", rarity: "rare" },
+      { id: "s_rocket2", vol: 5, emoji: "🚀", name: "Starship", rarity: "rare" }, { id: "s_et", vol: 5, emoji: "👽", name: "Star Traveler", rarity: "ultra" },
       { id: "s_gal", vol: 5, emoji: "🌌", name: "Milky Way", rarity: "ultra" }, { id: "s_sun", vol: 5, emoji: "🌞", name: "Golden Sun", rarity: "ultra" }
     ];
+
     const TROPHIES = [
       { id: "first_win", emoji: "🌟", name: "First Steps", desc: "Complete your first level" },
       { id: "streak_5", emoji: "🔥", name: "5 in a Row!", desc: "Get 5 correct in a row" },
@@ -1041,10 +1129,7 @@
       ]}
     ];
 
-    function findLevelById(id) {
-      for (const w of WORLDS) for (const l of w.levels) if (l.id === id) return { grade: w.grade, lvl: l };
-      return null;
-    }
+    function findLevelById(id) { for (const w of WORLDS) for (const l of w.levels) if (l.id === id) return { grade: w.grade, lvl: l }; return null; }
 
     // ---------- Helpers ----------
     function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
@@ -1094,16 +1179,11 @@
       </svg>`;
     }
 
-    // ---------- Question Generators (with Visual Coins & Rectangles) ----------
+    // ---------- Question Generators ----------
     function genAddSub(max) { if (Math.random()>0.5){const a=rand(12,Math.floor(max*0.6)),b=rand(11,max-a),ans=a+b;return{q:`${a} + ${b} = ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-10,-2,-1,1,2,10])),hint:`Add tens, then ones.`};} const a=rand(25,max),b=rand(11,a-5),ans=a-b;return{q:`${a} − ${b} = ?`,ans:String(ans),choices:makeChoices(ans,()=>Math.max(0,ans+pick([-10,-2,-1,1,2,10]))),hint:`Subtract tens, then ones.`}; }
     function genMakeTenDoubles() { if (Math.random()>0.5){const a=pick([7,8,9]),b=rand(4,9),need=10-a,ans=a+b;return{q:`Use Make-a-Ten:\n${a} + ${b} = ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-2,-1,1,2,3])),hint:`${a}+${need}=10, +${b-need}=${ans}.`};} const n=rand(4,12),ans=n+(n+1);return{q:`Doubles + 1:\n${n} + ${n+1} = ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-2,-1,1,2])),hint:`Double ${n} = ${n*2}, +1 = ${ans}.`}; }
     function genEvenOdd() { const n=rand(11,99),ans=n%2===0?"Even":"Odd";return{q:`Is ${n} EVEN or ODD?`,ans,choices:["Even","Odd"],hint:`Ones digit is ${n%10}.`}; }
-    function genMoney() {
-      const q=rand(0,3),d=rand(0,4),n=rand(0,3),p=rand(0,4),total=q*25+d*10+n*5+p;
-      if(total===0)return genMoney();
-      const ans=`${total}¢`;
-      return{q:`How much money is shown?`,extraHTML:buildCoinsHTML(q,d,n,p),ans,choices:makeChoices(ans,()=>`${Math.max(1,total+pick([-10,-5,5,10,25]))}¢`),hint:`Count the coins: Q=25¢, D=10¢, N=5¢, P=1¢.`};
-    }
+    function genMoney() { const q=rand(0,3),d=rand(0,4),n=rand(0,3),p=rand(0,4),total=q*25+d*10+n*5+p; if(total===0)return genMoney(); const ans=`${total}¢`; return{q:`How much money is shown?`,extraHTML:buildCoinsHTML(q,d,n,p),ans,choices:makeChoices(ans,()=>`${Math.max(1,total+pick([-10,-5,5,10,25]))}¢`),hint:`Q=25¢, D=10¢, N=5¢, P=1¢.`}; }
     function genSkipCount() { const step=pick([2,3,4,5,10]),s=rand(1,8)*step,seq=[s,s+step,s+step*2],ans=s+step*3;return{q:`${seq.join(", ")}, ___ ?`,ans:String(ans),choices:makeChoices(ans,()=>ans+pick([-step,step,2,-2,step*2])),hint:`Add ${step}.`}; }
     function genPlaceValue() { const h=rand(1,9),t=rand(0,9),o=rand(0,9),num=h*100+t*10+o,place=pick(["hundreds","tens","ones"]),ans=place==="hundreds"?h*100:place==="tens"?t*10:o;return{q:`Value of the ${place} digit in ${num}?`,ans:String(ans),choices:makeChoices(ans,()=>pick([h,t,o,h*10,t*10,h*100,t*100,o*10])),hint:`${h*100} + ${t*10} + ${o}.`}; }
     function genCompare3Digit() { const a=rand(110,980);let b=a+pick([-100,-10,-1,0,1,10,100]);if(b<100)b=a+10;return{q:`Compare:  ${a}  ___  ${b}`,ans:a<b?"<":a>b?">":"=",choices:["<",">","="],hint:`Hundreds, tens, ones.`}; }
@@ -1119,10 +1199,7 @@
     function genFactorsMultiples() { const n=pick([12,16,18,20,24,30,36]),f=[];for(let i=2;i<n;i++)if(n%i===0)f.push(i);const ans=pick(f);return{q:`Which is a FACTOR of ${n}?`,ans:String(ans),choices:makeChoices(ans,()=>{let x=rand(2,11);while(n%x===0)x=rand(2,13);return x;}),hint:`${n} ÷ ${ans} = ${n/ans}.`}; }
     function genPrimeComposite() { const isP=Math.random()>0.5,n=isP?pick([2,3,5,7,11,13,17,19,23,29,31]):pick([4,6,8,9,10,12,14,15,16,18,21,25,27]);return{q:`Is ${n} PRIME or COMPOSITE?`,ans:isP?"Prime":"Composite",choices:["Prime","Composite"],hint:isP?`Only 1 and ${n}.`:`More than 2 factors.`}; }
     function genFracToDecimal() { if(Math.random()>0.5){const n=rand(1,9),ans=(n/10).toFixed(1);return{q:`Write ${n}/10 as a decimal:`,ans,choices:makeChoices(ans,()=>pick([`0.0${n}`,`${n}.0`,(n/10+0.1).toFixed(1)])),hint:`Tenths place.`};} const n=pick([5,15,25,50,75,80,95]),ans=(n/100).toFixed(2);return{q:`Write ${n}/100 as a decimal:`,ans,choices:makeChoices(ans,()=>pick([`${(n/10).toFixed(1)}`,`0.0${Math.floor(n/10)}`,(n/100+0.1).toFixed(2)])),hint:`Hundredths place.`}; }
-    function genAreaPerim() {
-      const w=rand(3,12),h=rand(3,12),isA=Math.random()>0.5,ans=isA?w*h:2*(w+h);
-      return{q:`Find the ${isA?"AREA":"PERIMETER"} of this rectangle:`,svg:buildRectSVG(w,h),ans:String(ans),choices:makeChoices(ans,()=>isA?2*(w+h)+pick([-2,0,2,4]):w*h+pick([-2,0,2])),hint:isA?`${w}×${h}.`:`${w}+${w}+${h}+${h}.`};
-    }
+    function genAreaPerim() { const w=rand(3,12),h=rand(3,12),isA=Math.random()>0.5,ans=isA?w*h:2*(w+h); return{q:`Find the ${isA?"AREA":"PERIMETER"} of this rectangle:`,svg:buildRectSVG(w,h),ans:String(ans),choices:makeChoices(ans,()=>isA?2*(w+h)+pick([-2,0,2,4]):w*h+pick([-2,0,2])),hint:isA?`${w}×${h}.`:`${w}+${w}+${h}+${h}.`}; }
     function genUnitConversions() { const t=pick(["ft","yd","min","m"]);if(t==="ft"){const x=rand(2,6),a=x*12;return{q:`${x} ft = ___ in`,ans:String(a),choices:makeChoices(a,()=>a+pick([-12,12,-2,2])),hint:`1 ft = 12 in.`};}if(t==="yd"){const x=rand(2,8),a=x*3;return{q:`${x} yd = ___ ft`,ans:String(a),choices:makeChoices(a,()=>a+pick([-3,3,6,-2])),hint:`1 yd = 3 ft.`};}if(t==="min"){const x=rand(2,5),a=x*60;return{q:`${x} hr = ___ min`,ans:String(a),choices:makeChoices(a,()=>a+pick([-60,60,-30,30])),hint:`1 hr = 60 min.`};}const x=rand(2,9),a=x*100;return{q:`${x} m = ___ cm`,ans:String(a),choices:makeChoices(a,()=>a+pick([-100,100,x*10])),hint:`1 m = 100 cm.`}; }
     function genFracTest4() { const t=pick(["equiv","compare","addsub","mixed"]);if(t==="equiv"){const bN=rand(1,4),bD=rand(bN+1,6),m=pick([2,3,4]),aN=bN*m,aD=bD*m;return{q:`Equivalent to ${bN}/${bD}?`,ans:`${aN}/${aD}`,choices:makeChoices(`${aN}/${aD}`,()=>`${aN+pick([-1,1,2])}/${aD+pick([0,1,2])}`),hint:`Multiply by ${m}.`};}if(t==="compare"){const d1=pick([3,4,5,6,8,10]);let d2=pick([3,4,5,6,8,10]);while(d2===d1)d2=pick([3,4,5,6,8,10]);const n1=rand(1,d1-1),n2=rand(1,d2-1),v1=n1/d1,v2=n2/d2;return{q:`BIGGER: ${n1}/${d1} or ${n2}/${d2}?`,ans:v1>v2?`${n1}/${d1}`:v2>v1?`${n2}/${d2}`:"Equal",choices:[`${n1}/${d1}`,`${n2}/${d2}`,"Equal","Cannot tell"],hint:`Cross-multiply.`};}if(t==="addsub"){const d=pick([4,5,6,8,10,12]);if(Math.random()>0.4){const n1=rand(1,d-2),n2=rand(1,d-n1),ans=`${n1+n2}/${d}`;return{q:`${n1}/${d} + ${n2}/${d} = ?`,ans,choices:makeChoices(ans,()=>`${rand(1,d)}/${d}`),hint:`Add tops.`};}const n1=rand(3,d-1),n2=rand(1,n1-1),ans=`${n1-n2}/${d}`;return{q:`${n1}/${d} − ${n2}/${d} = ?`,ans,choices:makeChoices(ans,()=>`${rand(1,d)}/${d}`),hint:`Subtract tops.`};}const d=pick([2,3,4,5]),w=rand(1,3),r=rand(1,d-1),top=w*d+r;return{q:`Improper fraction for ${w} ${r}/${d}?`,ans:`${top}/${d}`,choices:makeChoices(`${top}/${d}`,()=>`${top+pick([-2,-1,1,2])}/${d}`),hint:`(${w}×${d})+${r}.`}; }
     function genMentalMath5() { const n=pick([14,16,18,22,24,26,28,32,36]);if(Math.random()>0.5){const a=n*5;return{q:`${n} × 5 = ?`,ans:String(a),choices:makeChoices(a,()=>a+pick([-10,-5,5,10])),hint:`${n*10} ÷ 2.`};}const a=n*9;return{q:`${n} × 9 = ?`,ans:String(a),choices:makeChoices(a,()=>a+pick([-n,n,-9,9])),hint:`${n*10} − ${n}.`}; }
@@ -1254,6 +1331,7 @@
       else banner.classList.add("hidden");
     }
     window.switchTab = function(tab) {
+      clearShopConfirm();
       ["worlds","challenges","speed","glam","room","squishies","stickers","shop","trophies","parent","quiz","results"].forEach(id => document.getElementById("view-"+id).classList.add("hidden"));
       ["worlds","challenges","speed","glam","room","squishies","stickers","shop","trophies","parent"].forEach(id => document.getElementById("nav-"+id).classList.remove("active"));
       document.getElementById("view-"+tab).classList.remove("hidden");
@@ -1288,7 +1366,6 @@
       const list = appState.challenges || [];
       const incoming = list.filter(c => c.to === me && c.status === "open");
       const history = list.filter(c => !(c.to === me && c.status === "open")).slice(0, 12);
-
       const inEl = document.getElementById("incomingChallenges");
       if (incoming.length === 0) inEl.innerHTML = `<div style="font-size:13.5px; color:var(--text-muted);">No challenges waiting from ${otherName} right now!</div>`;
       else {
@@ -1302,7 +1379,6 @@
           div.appendChild(btn); inEl.appendChild(div);
         });
       }
-
       const hiEl = document.getElementById("historyChallenges");
       if (history.length === 0) hiEl.innerHTML = `<div style="font-size:13.5px; color:var(--text-muted);">Send a challenge above to get started!</div>`;
       else {
@@ -1346,19 +1422,22 @@
     window.openTeachForCurrent = function() { if (session && session.mode === "level") window.openTeach(session.level.id, session.level.name); };
     window.closeTeachModal = () => document.getElementById("teachModal").classList.remove("open");
 
-    // ---------- Glam Studio & Dolls ----------
+    // ---------- Glam Studio & Dolls (Double-Tap Buy) ----------
     function renderGlamCategory(gridId, categoryKey, items, isSwatch = true) {
       const p = getProfile(), g = document.getElementById(gridId); g.innerHTML = "";
       items.forEach(item => {
         const owned = p.ownedGlam[categoryKey].includes(item.id), equipped = p.glam[categoryKey] === item.id;
+        const priceLabel = equipped ? "On ✨" : owned ? "Wear" : "💎 " + item.cost;
         const div = document.createElement("div"); div.className = "shop-item" + (equipped ? " selected" : "");
         const preview = isSwatch ? `<div class="swatch" style="background:${item.color};"></div>` : `<div class="swatch" style="background:linear-gradient(135deg, ${item.hair}, ${item.shirt});"></div>`;
-        div.innerHTML = `${preview}<div class="shop-name">${item.name}</div><div class="shop-price">${equipped ? "On ✨" : owned ? "Wear" : "💎 " + item.cost}</div>`;
-        div.onclick = () => {
-          if (owned) p.glam[categoryKey] = item.id;
-          else if ((p.points || 0) >= item.cost) { p.points -= item.cost; p.ownedGlam[categoryKey].push(item.id); p.glam[categoryKey] = item.id; sfxFanfare(); }
-          else { alert(`Need ${item.cost} pts!`); return; }
-          saveState(); updateHeader(); renderGlam();
+        div.innerHTML = `${preview}<div class="shop-name">${item.name}</div><div class="shop-price">${priceLabel}</div>`;
+        div.onclick = (e) => {
+          e.stopPropagation();
+          if (owned) { p.glam[categoryKey] = item.id; saveState(); updateHeader(); renderGlam(); }
+          else confirmPurchase(`glam_${categoryKey}_${item.id}`, div, priceLabel, () => {
+            if ((p.points || 0) >= item.cost) { p.points -= item.cost; p.ownedGlam[categoryKey].push(item.id); p.glam[categoryKey] = item.id; sfxFanfare(); saveState(); updateHeader(); renderGlam(); }
+            else alert(`Need ${item.cost} pts!`);
+          });
         };
         g.appendChild(div);
       });
@@ -1375,7 +1454,7 @@
       renderGlamCategory("glamShadesGrid", "shades", GLAM_SHADES, true);
     }
 
-    // ---------- Room Decorator ----------
+    // ---------- Room Decorator (Double-Tap Buy) ----------
     function renderRoom() {
       const p = getProfile();
       document.getElementById("roomPtsBalance").textContent = p.points || 0;
@@ -1395,14 +1474,17 @@
         const g = document.getElementById(gridId); g.innerHTML = "";
         items.forEach(item => {
           const owned = p.ownedRoom[key].includes(item.id), active = (item.slot ? p.room[item.slot] : p.room[key]) === item.id;
+          const priceLabel = active ? "In Room ✨" : owned ? "Use" : "💎 " + item.cost;
           const div = document.createElement("div"); div.className = "shop-item" + (active ? " selected" : "");
-          div.innerHTML = `${isColor ? `<div class="swatch" style="background:${item.color};"></div>` : `<div class="shop-emoji">${item.emoji}</div>`}<div class="shop-name">${item.name}</div><div class="shop-price">${active ? "In Room ✨" : owned ? "Use" : "💎 " + item.cost}</div>`;
-          div.onclick = () => {
+          div.innerHTML = `${isColor ? `<div class="swatch" style="background:${item.color};"></div>` : `<div class="shop-emoji">${item.emoji}</div>`}<div class="shop-name">${item.name}</div><div class="shop-price">${priceLabel}</div>`;
+          div.onclick = (e) => {
+            e.stopPropagation();
             const targetKey = item.slot || key;
-            if (owned) p.room[targetKey] = item.id;
-            else if ((p.points || 0) >= item.cost) { p.points -= item.cost; p.ownedRoom[key].push(item.id); p.room[targetKey] = item.id; sfxFanfare(); }
-            else { alert(`Need ${item.cost} pts!`); return; }
-            saveState(); updateHeader(); renderRoom();
+            if (owned) { p.room[targetKey] = item.id; saveState(); updateHeader(); renderRoom(); }
+            else confirmPurchase(`room_${key}_${item.id}`, div, priceLabel, () => {
+              if ((p.points || 0) >= item.cost) { p.points -= item.cost; p.ownedRoom[key].push(item.id); p.room[targetKey] = item.id; sfxFanfare(); saveState(); updateHeader(); renderRoom(); }
+              else alert(`Need ${item.cost} pts!`);
+            });
           };
           g.appendChild(div);
         });
@@ -1415,7 +1497,7 @@
       fillRoomGrid("roomExtraGrid", "extra", ROOM_EXTRAS, false);
     }
 
-    // ---------- Squishy Storefront & Playroom ----------
+    // ---------- Squishy Storefront & Playroom (Double-Tap Buy) ----------
     let activeSquishyId = null;
     function renderSquishies() {
       const p = getProfile(); if (!p.squishies) p.squishies = [];
@@ -1424,12 +1506,16 @@
       const g = document.getElementById("squishyGrid"); g.innerHTML = "";
       SQUISHIES.forEach(s => {
         const owned = p.squishies.includes(s.id), colorObj = getSquishyColorObj(p.squishyColors[s.id] || "classic");
+        const priceLabel = owned ? "Tap to Play! ✨" : "💎 " + s.cost + " pts";
         const div = document.createElement("div"); div.className = "shop-item" + (owned ? " owned-squishy" : "");
-        div.innerHTML = `<div class="shop-emoji" style="filter:${owned ? colorObj.filter : 'none'};">${s.emoji}</div><div class="shop-name">${s.name}</div><div class="shop-sub">${owned ? colorObj.name : s.desc}</div><div class="shop-price">${owned ? "Tap to Play! ✨" : "💎 " + s.cost + " pts"}</div>`;
-        div.onclick = () => {
+        div.innerHTML = `<div class="shop-emoji" style="filter:${owned ? colorObj.filter : 'none'};">${s.emoji}</div><div class="shop-name">${s.name}</div><div class="shop-sub">${owned ? colorObj.name : s.desc}</div><div class="shop-price">${priceLabel}</div>`;
+        div.onclick = (e) => {
+          e.stopPropagation();
           if (owned) openPlayroom(s.id);
-          else if ((p.points||0) >= s.cost) { p.points -= s.cost; p.squishies.push(s.id); sfxFanfare(); launchConfetti(); saveState(); updateHeader(); renderSquishies(); openPlayroom(s.id); }
-          else alert(`Need ${s.cost} pts!`);
+          else confirmPurchase(`sq_${s.id}`, div, priceLabel, () => {
+            if ((p.points||0) >= s.cost) { p.points -= s.cost; p.squishies.push(s.id); sfxFanfare(); launchConfetti(); saveState(); updateHeader(); renderSquishies(); openPlayroom(s.id); }
+            else alert(`Need ${s.cost} pts!`);
+          });
         };
         g.appendChild(div);
       });
@@ -1508,8 +1594,8 @@
       });
     }
 
-    // ---------- Quiz Engine ----------
-    let session = null, timerInterval = null;
+    // ---------- Quiz Engine (Double-Tap to Confirm Answer) ----------
+    let session = null, timerInterval = null, pendingChoice = null;
     function startLevel(grade, lvl) {
       const plays = (getProfile().levelPlays[lvl.id]) || 0;
       session = { mode: "level", grade, level: lvl, isPractice: plays >= 3, index: 0, total: lvl.count, correct: 0, currentQ: null, answered: false };
@@ -1531,12 +1617,14 @@
     function openQuizUI(title,showTimer){["worlds","challenges","speed","glam","room","squishies","stickers","shop","trophies","parent","results"].forEach(id=>document.getElementById("view-"+id).classList.add("hidden"));document.getElementById("view-quiz").classList.remove("hidden");document.getElementById("quizTitle").textContent=title;document.getElementById("timerPill").classList.toggle("hidden",!showTimer);}
     function getSpeedQuestion(gv){if(gv==="2")return pick([()=>genAddSub(100),genMakeTenDoubles,genMoney,genPlaceValue,genCompare3Digit])();if(gv==="3")return pick([()=>genMult(10),()=>genDiv(10),genFactFamily,genRatioTable,genRound])();if(gv==="4")return pick([genMultiMult,genFactorsMultiples,genFracToDecimal,genAreaPerim,genFracTest4])();if(gv==="5")return pick([genMentalMath5,genDecimals,genUnlikeFractions,genPEMDAS,genVolume])();if(gv==="6")return pick([genExponents,genPercent,genIntegers])();return pick([()=>genAddSub(100),()=>genMult(10),genFracTest4,genPEMDAS,genUnitConversions])();}
     function loadQuestion(){
-      session.answered=false; const q=session.mode==="speed"?getSpeedQuestion(session.gradeVal):session.level.gen(); session.currentQ=q;
+      session.answered=false; pendingChoice=null;
+      const q=session.mode==="speed"?getSpeedQuestion(session.gradeVal):session.level.gen(); session.currentQ=q;
       const qEl = document.getElementById("questionText");
       qEl.innerHTML = formatFractionsHTML(q.q) + (q.svg ? `<div class="shape-wrap">${q.svg}</div>` : "") + (q.extraHTML || "");
       document.getElementById("questionCounter").textContent=session.mode==="speed"&&session.timed?`Question ${session.index+1}`:`Question ${session.index+1} of ${session.total}`;
       document.getElementById("quizScoreText").textContent=`Score: ${session.correct}`;
       document.getElementById("quizProgress").style.width=(session.mode==="speed"&&session.timed?Math.min(100,((60-session.timeLeft)/60)*100):(session.index/session.total)*100)+"%";
+      document.getElementById("confirmCue").textContent = "";
       document.getElementById("feedbackBox").className="feedback-box"; document.getElementById("hintText").classList.add("hidden"); document.getElementById("hintBtn").classList.add("hidden"); document.getElementById("nextBtn").classList.add("hidden");
       const nonNum=["<",">","=","Even","Odd","Prime","Composite","Equal","Cannot tell"].includes(q.ans)||q.ans.startsWith("$")||q.ans.endsWith("¢")||q.q.includes("Equivalent");
       const useInput=getProfile().typeMode&&session.mode==="level"&&!nonNum;
@@ -1546,15 +1634,32 @@
         const grid=document.getElementById("choicesGrid"); grid.innerHTML="";
         q.choices.forEach(c=>{
           const btn=document.createElement("button"); btn.className="choice-btn"; btn.dataset.val = String(c);
-          btn.innerHTML = formatFractionsHTML(c); btn.onclick=()=>checkAnswer(c,btn); grid.appendChild(btn);
+          btn.innerHTML = formatFractionsHTML(c);
+          btn.onclick=()=>handleChoiceTap(c,btn);
+          grid.appendChild(btn);
         });
+      }
+    }
+    function handleChoiceTap(c, btn) {
+      if (session.answered) return;
+      if (pendingChoice === btn) {
+        document.getElementById("confirmCue").textContent = "";
+        btn.classList.remove("selected-confirm");
+        pendingChoice = null;
+        checkAnswer(c, btn);
+      } else {
+        document.querySelectorAll(".choice-btn.selected-confirm").forEach(b => b.classList.remove("selected-confirm"));
+        btn.classList.add("selected-confirm");
+        pendingChoice = btn;
+        document.getElementById("confirmCue").textContent = "Tap again to confirm!";
+        playTone(440, 0.06, "sine", 0, 0.04);
       }
     }
     window.padKey=function(k){if(session.answered)return;const inp=document.getElementById("answerInput");if(k==="del")inp.value=inp.value.slice(0,-1);else inp.value+=k;};
     window.submitInputAnswer=function(){const val=document.getElementById("answerInput").value.trim();if(!val||session.answered)return;document.getElementById("submitInputBtn").disabled=true;checkAnswer(val,null);};
     function checkAnswer(chosen,clickedBtn){
       if(session.answered)return;session.answered=true;const p=getProfile(),isRight=String(chosen).trim()===String(session.currentQ.ans).trim();
-      document.querySelectorAll(".choice-btn").forEach(b=>{b.disabled=true;if(b.dataset.val===String(session.currentQ.ans))b.classList.add("correct");});
+      document.querySelectorAll(".choice-btn").forEach(b=>{b.disabled=true;b.classList.remove("selected-confirm");if(b.dataset.val===String(session.currentQ.ans))b.classList.add("correct");});
       const fb=document.getElementById("feedbackBox"),msg=document.getElementById("feedbackMsg");
       if(isRight){
         sfxCorrect();session.correct++;p.streak=(p.streak||0)+1;if(p.streak>(p.bestStreak||0))p.bestStreak=p.streak;
@@ -1581,7 +1686,6 @@
       const dailyEl=document.getElementById("resDailyBonus"),packEl=document.getElementById("resPackBonus");dailyEl.classList.add("hidden");packEl.classList.add("hidden");
       let earnedStars=0,earnedPack=false, chalMsg="";
 
-      // Handle Challenge Completion
       if (session.challengeAction) {
         const elapsed = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
         if (!Array.isArray(appState.challenges)) appState.challenges = [];
@@ -1669,13 +1773,12 @@
       const volPool = STICKERS.filter(s => s.vol === activeVol);
       const roll = Math.random();
       const targetRarity = roll < 0.10 ? "ultra" : roll < 0.35 ? "rare" : "common";
-      let pool = volPool.filter(s => s.rarity === targetRarity && !p.stickers.includes(s.id));
-      if (pool.length === 0) pool = volPool.filter(s => !p.stickers.includes(s.id));
+      let pool = volPool.filter(s => s.rarity === targetRarity);
       if (pool.length === 0) pool = volPool;
       const won = pick(pool);
       const isNew = !p.stickers.includes(won.id);
       if (isNew) p.stickers.push(won.id);
-      pendingPull = { won, isNew };
+      pendingPull = { won, isNew, traded: false };
       saveState(); updateHeader(); renderStickers();
       document.getElementById("packModalTitle").textContent = `Vol. ${activeVol} Mystery Pack`;
       document.getElementById("packModalHint").textContent = "Tap the sealed foil pack to rip it open!";
@@ -1684,6 +1787,7 @@
       document.getElementById("flipSceneView").classList.add("hidden");
       document.getElementById("flipCard").classList.remove("flipped");
       document.getElementById("packDoneBtn").classList.add("hidden");
+      document.getElementById("tradeDupBtn").classList.add("hidden");
       document.getElementById("packModal").classList.add("open");
     };
     window.tearPack = function() {
@@ -1707,30 +1811,106 @@
       badge.textContent = won.rarity === "ultra" ? "👑 ULTRA RARE" : won.rarity === "rare" ? "✨ RARE" : "COMMON";
       document.getElementById("flipEmoji").textContent = won.emoji;
       document.getElementById("flipName").textContent = won.name;
-      document.getElementById("flipSub").textContent = isNew ? "Added to your Sticker Album!" : "Duplicate — already in album!";
+      document.getElementById("flipSub").textContent = isNew ? "NEW! Added to your Sticker Album!" : "Duplicate sticker! Trade it in for points below!";
       card.classList.add("flipped");
       document.getElementById("packDoneBtn").classList.remove("hidden");
+      const tradeBtn = document.getElementById("tradeDupBtn");
+      if (!isNew) {
+        const val = TRADE_VALUES[won.rarity] || 15;
+        tradeBtn.textContent = `♻️ Trade In (+${val} pts)`;
+        tradeBtn.classList.remove("hidden");
+      } else {
+        tradeBtn.classList.add("hidden");
+      }
       document.getElementById("packModalHint").textContent = won.rarity === "ultra" ? "WHOA!! ULTRA RARE PULL!! 👑" : won.rarity === "rare" ? "AWESOME! RARE STICKER! ✨" : "Nice pull!";
       if (won.rarity === "ultra") { sfxUltra(); launchConfetti(160); setTimeout(()=>launchConfetti(120),400); }
       else if (won.rarity === "rare") { sfxRare(); launchConfetti(110); }
       else { sfxFanfare(); launchConfetti(70); }
     };
+    window.tradeInDuplicate = function() {
+      if (!pendingPull || pendingPull.isNew || pendingPull.traded) return;
+      const val = TRADE_VALUES[pendingPull.won.rarity] || 15;
+      pendingPull.traded = true;
+      const p = getProfile();
+      p.points = (p.points || 0) + val;
+      sfxCorrect();
+      document.getElementById("tradeDupBtn").classList.add("hidden");
+      document.getElementById("flipSub").textContent = `Traded in for +${val} pts! 💎`;
+      saveState(); updateHeader();
+    };
     window.closePackModal = () => { document.getElementById("packModal").classList.remove("open"); pendingPull = null; };
 
-    // ---------- Shop, Trophies & Parent ----------
+    // ---------- Shop (Sticker Packs with Points + Stars, Double-Tap Buy) ----------
     function renderShop() {
       const p = getProfile();
+      document.getElementById("shopPtsBalance").textContent = p.points || 0;
+      document.getElementById("shopStarsBalance").textContent = p.stars || 0;
+
+      const pg = document.getElementById("packShopGrid"); pg.innerHTML = "";
+      PACK_SHOP_ITEMS.forEach(item => {
+        const priceLabel = "💎 " + item.cost + " pts";
+        const div = document.createElement("div"); div.className = "shop-item";
+        div.innerHTML = `<div class="shop-emoji">${item.emoji}</div><div class="shop-name">${item.name}</div><div class="shop-price">${priceLabel}</div>`;
+        div.onclick = (e) => {
+          e.stopPropagation();
+          confirmPurchase(`buy_${item.id}`, div, priceLabel, () => {
+            if ((p.points || 0) >= item.cost) {
+              p.points -= item.cost;
+              p.packs = (p.packs || 0) + item.count;
+              sfxFanfare(); launchConfetti(50);
+              saveState(); updateHeader(); renderShop();
+            } else alert(`Need ${item.cost} pts!`);
+          });
+        };
+        pg.appendChild(div);
+      });
+
       const ag = document.getElementById("avatarGrid"); ag.innerHTML = "";
       AVATARS.forEach(a => { const div=document.createElement("div"); div.className="shop-item"+(p.avatar===a.id?" selected":""); div.innerHTML=`<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${p.avatar===a.id?"Equipped":"Free"}</div>`; div.onclick=()=>{p.avatar=a.id;saveState();updateHeader();renderShop();}; ag.appendChild(div); });
+
       const acg = document.getElementById("accessoryGrid"); acg.innerHTML = "";
-      ACCESSORIES.forEach(a => { const owned=(p.ownedAccessories||["none"]).includes(a.id); const div=document.createElement("div"); div.className="shop-item"+(p.accessory===a.id?" selected":""); div.innerHTML=`<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${p.accessory===a.id?"Equipped":owned?"Owned":"⭐ "+a.cost}</div>`; div.onclick=()=>{if(owned)p.accessory=a.id;else if(p.stars>=a.cost){p.stars-=a.cost;p.ownedAccessories.push(a.id);p.accessory=a.id;}else{alert(`Need ${a.cost} stars!`);return;}saveState();updateHeader();renderShop();}; acg.appendChild(div); });
+      ACCESSORIES.forEach(a => {
+        const owned=(p.ownedAccessories||["none"]).includes(a.id), priceLabel = p.accessory===a.id?"Equipped":owned?"Owned":"⭐ "+a.cost;
+        const div=document.createElement("div"); div.className="shop-item"+(p.accessory===a.id?" selected":"");
+        div.innerHTML=`<div class="shop-emoji">${a.emoji}</div><div class="shop-name">${a.name}</div><div class="shop-price">${priceLabel}</div>`;
+        div.onclick=(e)=>{
+          e.stopPropagation();
+          if(owned){p.accessory=a.id;saveState();updateHeader();renderShop();}
+          else confirmPurchase(`acc_${a.id}`, div, priceLabel, () => {
+            if(p.stars>=a.cost){p.stars-=a.cost;p.ownedAccessories.push(a.id);p.accessory=a.id;sfxFanfare();saveState();updateHeader();renderShop();}
+            else alert(`Need ${a.cost} stars!`);
+          });
+        };
+        acg.appendChild(div);
+      });
+
       const tg = document.getElementById("themeGrid"); tg.innerHTML = "";
-      THEMES.forEach(t => { const owned=(p.ownedThemes||["default"]).includes(t.id); const div=document.createElement("div"); div.className="shop-item"+(p.theme===t.id?" selected":""); div.innerHTML=`<div class="shop-emoji">${t.emoji}</div><div class="shop-name">${t.name}</div><div class="shop-price">${p.theme===t.id?"Active":owned?"Owned":"⭐ "+t.cost}</div>`; div.onclick=()=>{if(owned)p.theme=t.id;else if(p.stars>=t.cost){p.stars-=t.cost;p.ownedThemes.push(t.id);p.theme=t.id;}else{alert(`Need ${t.cost} stars!`);return;}saveState();updateHeader();renderShop();}; tg.appendChild(div); });
+      THEMES.forEach(t => {
+        const owned=(p.ownedThemes||["default"]).includes(t.id), priceLabel = p.theme===t.id?"Active":owned?"Owned":"⭐ "+t.cost;
+        const div=document.createElement("div"); div.className="shop-item"+(p.theme===t.id?" selected":"");
+        div.innerHTML=`<div class="shop-emoji">${t.emoji}</div><div class="shop-name">${t.name}</div><div class="shop-price">${priceLabel}</div>`;
+        div.onclick=(e)=>{
+          e.stopPropagation();
+          if(owned){p.theme=t.id;saveState();updateHeader();renderShop();}
+          else confirmPurchase(`thm_${t.id}`, div, priceLabel, () => {
+            if(p.stars>=t.cost){p.stars-=t.cost;p.ownedThemes.push(t.id);p.theme=t.id;sfxFanfare();saveState();updateHeader();renderShop();}
+            else alert(`Need ${t.cost} stars!`);
+          });
+        };
+        tg.appendChild(div);
+      });
     }
+
+    // ---------- Trophies & Parent ----------
     function renderTrophies() {
       const p = getProfile(), g = document.getElementById("trophyGrid"); g.innerHTML = "";
       TROPHIES.forEach(t => { const u=(p.trophies||[]).includes(t.id); const div=document.createElement("div"); div.className="shop-item"+(u?" selected":""); div.style.opacity=u?"1":"0.45"; div.innerHTML=`<div class="shop-emoji">${u?t.emoji:"🔒"}</div><div class="shop-name">${t.name}</div><div class="shop-price">${t.desc}</div>`; g.appendChild(div); });
     }
+    window.adjustStat = function(profileId, field, delta) {
+      const p = appState.profiles[profileId]; if (!p) return;
+      p[field] = Math.max(0, (p[field] || 0) + delta);
+      saveState(); updateHeader(); renderParent();
+    };
     function renderParent() {
       document.getElementById("coopGoalInput").value = appState.coopGoal || 50;
       document.getElementById("pinAveryInput").value = getPins().avery;
@@ -1741,7 +1921,16 @@
         const p=appState.profiles[id], col=document.createElement("div"); col.className="parent-col";
         const mastered=Object.entries(p.completed||{}).filter(([,s])=>s===3).map(([lid])=>`<span class="mastered-chip">⭐ ${map[lid]||lid}</span>`).join("")||`<span style="font-size:13px; color:var(--text-muted);">None at 3 stars yet</span>`;
         const missed=(p.missed||[]).slice(0,8).map(m=>`<div class="missed-item"><div style="font-weight:700;">${m.levelName} <span style="color:var(--text-muted); font-weight:400;">(${m.date})</span></div><div>${m.q}</div><div>Answered: <b style="color:var(--danger);">${m.chosen}</b> • Correct: <b style="color:var(--success);">${m.ans}</b></div></div>`).join("")||`<div style="font-size:13px; color:var(--text-muted);">No missed questions recorded yet!</div>`;
-        col.innerHTML=`<h3 style="margin:0 0 6px;">${p.name}</h3><div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">⭐ ${p.stars} stars • 💎 ${p.points} pts • Squishies: ${(p.squishies||[]).length}/${SQUISHIES.length} • Stickers: ${(p.stickers||[]).length}/${STICKERS.length}<br/>Daily bonus today: <b>${p.lastDailyBonus===todayStr()?"Earned ✅":"Not yet"}</b></div><div style="font-weight:700; font-size:13px; margin-bottom:4px;">Mastered (3 Stars)</div><div style="margin-bottom:12px;">${mastered}</div><div style="font-weight:700; font-size:13px; margin-bottom:6px;">Recent Missed Questions</div><div>${missed}</div>`;
+        col.innerHTML=`<h3 style="margin:0 0 6px;">${p.name}</h3>
+          <div style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">⭐ ${p.stars} stars • 💎 ${p.points} pts • Packs: ${p.packs||0} • Squishies: ${(p.squishies||[]).length}/${SQUISHIES.length} • Stickers: ${(p.stickers||[]).length}/${STICKERS.length}<br/>Daily bonus today: <b>${p.lastDailyBonus===todayStr()?"Earned ✅":"Not yet"}</b></div>
+          <div class="parent-adj">
+            <button class="btn-secondary btn-sm" onclick="adjustStat('${id}','points',25)">+25 pts</button>
+            <button class="btn-secondary btn-sm" onclick="adjustStat('${id}','points',-25)">−25 pts</button>
+            <button class="btn-secondary btn-sm" onclick="adjustStat('${id}','stars',1)">+1 ⭐</button>
+            <button class="btn-secondary btn-sm" onclick="adjustStat('${id}','packs',1)">+1 Pack</button>
+          </div>
+          <div style="font-weight:700; font-size:13px; margin-bottom:4px;">Mastered (3 Stars)</div><div style="margin-bottom:12px;">${mastered}</div>
+          <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Recent Missed Questions</div><div>${missed}</div>`;
         grid.appendChild(col);
       });
     }
