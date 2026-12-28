@@ -144,7 +144,7 @@
     body[data-theme="galaxy"] .coin-tray { background: rgba(15,23,42,0.5); }
 
     /* Quiz Arena */
-    .quiz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .progress-bar-bg { width: 100%; height: 12px; background: rgba(100, 116, 139, 0.15); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
     .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #ec4899); width: 0%; transition: width 0.3s ease; }
     .question-box { text-align: center; padding: 22px 16px; font-size: 23px; font-weight: 800; border-radius: 16px; background: rgba(99, 102, 241, 0.07); margin-bottom: 18px; line-height: 1.5; white-space: pre-line; }
@@ -158,7 +158,7 @@
     .answer-input { width: 220px; font-size: 24px; font-weight: 800; text-align: center; padding: 12px; border-radius: 14px; border: 3px solid var(--primary); background: var(--card-bg); color: var(--text-main); }
     .numpad { display: grid; grid-template-columns: repeat(3, 68px); gap: 8px; }
     .num-key { padding: 12px; font-size: 20px; font-weight: 700; border-radius: 12px; border: none; background: rgba(100, 116, 139, 0.15); color: var(--text-main); cursor: pointer; }
-    .feedback-box { padding: 14px 16px; border-radius: 14px; font-weight: 700; margin-bottom: 14px; display: none; line-height: 1.45; }
+    .feedback-box { padding: 12px 14px; border-radius: 14px; font-weight: 700; margin-bottom: 10px; display: none; line-height: 1.45; }
     .feedback-box.ok { display: block; background: rgba(16, 185, 129, 0.15); color: #047857; }
     body[data-theme="galaxy"] .feedback-box.ok { color: #6ee7b7; }
     .feedback-box.bad { display: block; background: rgba(239, 68, 68, 0.15); color: #b91c1c; }
@@ -172,9 +172,9 @@
     .spell-card { border: 2px solid rgba(99,102,241,0.22); border-radius: 16px; padding: 14px; text-align: center; cursor: pointer; transition: all 0.15s; background: rgba(99,102,241,0.05); }
     .spell-card:hover { border-color: var(--primary); transform: translateY(-2px); background: rgba(99,102,241,0.1); }
     .spell-card.arcade { border-color: #ec4899; background: rgba(236,72,153,0.07); }
-    .spell-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0; }
+    .spell-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0; }
     .spell-slot { width: 42px; height: 48px; border-bottom: 4px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; text-transform: uppercase; background: rgba(99,102,241,0.08); border-radius: 8px 8px 0 0; }
-    .tile-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0; }
+    .tile-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0; }
     .letter-tile { min-width: 44px; height: 48px; padding: 0 10px; border-radius: 12px; border: 2px solid var(--primary); background: var(--card-bg); color: var(--text-main); font-size: 22px; font-weight: 900; text-transform: uppercase; cursor: pointer; box-shadow: 0 3px 0 rgba(99,102,241,0.3); }
     .letter-tile:active { transform: translateY(2px); box-shadow: none; }
     .letter-tile.used { opacity: 0.28; pointer-events: none; }
@@ -184,6 +184,7 @@
     .alpha-key.miss { background: #cbd5e1; color: #64748b; opacity: 0.45; }
     .diff-ok { color: #059669; font-weight: 900; background: rgba(16,185,129,0.18); padding: 2px 5px; border-radius: 5px; margin: 0 1px; }
     .diff-bad { color: #dc2626; font-weight: 900; background: rgba(239,68,68,0.18); padding: 2px 5px; border-radius: 5px; margin: 0 1px; text-decoration: line-through; }
+    .spell-next-sticky { position: sticky; top: 8px; z-index: 20; text-align: center; margin-bottom: 10px; }
 
     /* Math Fluency Mastery Grid */
     .fluency-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; max-width: 440px; margin: 12px auto; }
@@ -421,25 +422,27 @@
           <span class="stat-pill" id="spellRetryPill">Retry Bank: 0</span>
         </div>
       </div>
-      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Practice this week's words through all 4 stages, then crush the Bonus Arcade! Earned points go straight to your Math Quest balance.</p>
+      <div id="spellMenuSection">
+        <p style="font-size:13px; color:var(--text-muted); margin-top:0;">Practice this week's words through all 4 stages, then crush the Bonus Arcade! Earned points go straight to your Math Quest balance.</p>
 
-      <h3 style="margin:12px 0 6px;">🎯 4-Stage Core Loop</h3>
-      <div class="spell-grid">
-        <div class="spell-card" onclick="startSpellingGame('scramble')"><div style="font-size:32px;">🧩</div><div style="font-weight:800;">1. Tile Scramble</div><div style="font-size:12px;color:var(--text-muted);">Hear word &amp; tap letters</div></div>
-        <div class="spell-card" onclick="startSpellingGame('wheel')"><div style="font-size:32px;">🎡</div><div style="font-weight:800;">2. Wheel of Fortune</div><div style="font-size:12px;color:var(--text-muted);">Guess letters before losing ♥</div></div>
-        <div class="spell-card" onclick="startSpellingGame('dictation')"><div style="font-size:32px;">🎧</div><div style="font-weight:800;">3. Audio Dictation</div><div style="font-size:12px;color:var(--text-muted);">Hear word + sentence &amp; type</div></div>
-        <div class="spell-card" style="border-color:#f59e0b;background:rgba(245,158,11,0.1);" onclick="startSpellingGame('boss')"><div style="font-size:32px;">👑</div><div style="font-weight:800;">4. Friday Boss Test</div><div style="font-size:12px;color:var(--text-muted);">Full list, Focus Mode, 3★</div></div>
+        <h3 style="margin:12px 0 6px;">🎯 4-Stage Core Loop</h3>
+        <div class="spell-grid">
+          <div class="spell-card" onclick="startSpellingGame('scramble')"><div style="font-size:32px;">🧩</div><div style="font-weight:800;">1. Tile Scramble</div><div style="font-size:12px;color:var(--text-muted);">Hear word &amp; tap letters</div></div>
+          <div class="spell-card" onclick="startSpellingGame('wheel')"><div style="font-size:32px;">🎡</div><div style="font-weight:800;">2. Wheel of Fortune</div><div style="font-size:12px;color:var(--text-muted);">Guess letters before losing ♥</div></div>
+          <div class="spell-card" onclick="startSpellingGame('dictation')"><div style="font-size:32px;">🎧</div><div style="font-weight:800;">3. Audio Dictation</div><div style="font-size:12px;color:var(--text-muted);">Hear word + sentence &amp; type</div></div>
+          <div class="spell-card" style="border-color:#f59e0b;background:rgba(245,158,11,0.1);" onclick="startSpellingGame('boss')"><div style="font-size:32px;">👑</div><div style="font-weight:800;">4. Friday Boss Test</div><div style="font-size:12px;color:var(--text-muted);">Full list, Focus Mode, 3★</div></div>
+        </div>
+
+        <h3 style="margin:16px 0 6px;">🕹️ Bonus Arcade</h3>
+        <div class="spell-grid">
+          <div class="spell-card arcade" onclick="startSpellingGame('decoy')"><div style="font-size:28px;">👀</div><div style="font-weight:800;">Spot the Real Spelling</div><div style="font-size:11.5px;color:var(--text-muted);">1 real vs 3 tricky decoys</div></div>
+          <div class="spell-card arcade" onclick="startSpellingGame('vowels')"><div style="font-size:28px;">🅰️</div><div style="font-weight:800;">Missing Vowels</div><div style="font-size:11.5px;color:var(--text-muted);">Fill in A E I O U</div></div>
+          <div class="spell-card arcade" onclick="startSpellingGame('chunks')"><div style="font-size:28px;">🧱</div><div style="font-weight:800;">Chunk Builder</div><div style="font-size:11.5px;color:var(--text-muted);">Build words by sound units</div></div>
+          <div class="spell-card arcade" onclick="startSpellingGame('blitz')"><div style="font-size:28px;">🐝</div><div style="font-weight:800;">Honeycomb Blitz</div><div style="font-size:11.5px;color:var(--text-muted);">60s missing-letter rush</div></div>
+        </div>
       </div>
 
-      <h3 style="margin:16px 0 6px;">🕹️ Bonus Arcade</h3>
-      <div class="spell-grid">
-        <div class="spell-card arcade" onclick="startSpellingGame('decoy')"><div style="font-size:28px;">👀</div><div style="font-weight:800;">Spot the Real Spelling</div><div style="font-size:11.5px;color:var(--text-muted);">1 real vs 3 tricky decoys</div></div>
-        <div class="spell-card arcade" onclick="startSpellingGame('vowels')"><div style="font-size:28px;">🅰️</div><div style="font-weight:800;">Missing Vowels</div><div style="font-size:11.5px;color:var(--text-muted);">Fill in A E I O U</div></div>
-        <div class="spell-card arcade" onclick="startSpellingGame('chunks')"><div style="font-size:28px;">🧱</div><div style="font-weight:800;">Chunk Builder</div><div style="font-size:11.5px;color:var(--text-muted);">Build words by sound units</div></div>
-        <div class="spell-card arcade" onclick="startSpellingGame('blitz')"><div style="font-size:28px;">🐝</div><div style="font-weight:800;">Honeycomb Blitz</div><div style="font-size:11.5px;color:var(--text-muted);">60s missing-letter rush</div></div>
-      </div>
-
-      <div id="spellArena" class="hidden" style="margin-top:16px; border-top:2px solid rgba(100,116,139,0.2); padding-top:16px;">
+      <div id="spellArena" class="hidden" style="margin-top:6px;">
         <div class="quiz-top">
           <button class="btn-secondary" onclick="exitSpellingGame()">← Back</button>
           <div style="font-weight:800;" id="spellArenaTitle">Spelling</div>
@@ -457,11 +460,11 @@
           <button class="btn-secondary" onclick="speakCurrentWord(0.72)">🐢 Slow</button>
           <button class="btn-secondary hidden" id="spellHintBtn" onclick="showSpellHint()">💡 Hint</button>
         </div>
-        <div id="spellGameBody" style="text-align:center;"></div>
-        <div id="spellFeedback" class="feedback-box" style="margin-top:12px;"></div>
-        <div style="text-align:center; margin-top:10px;">
+        <div class="spell-next-sticky">
           <button class="btn-primary hidden" id="spellNextBtn" onclick="nextSpellingWord()">Next Word →</button>
         </div>
+        <div id="spellFeedback" class="feedback-box"></div>
+        <div id="spellGameBody" style="text-align:center;"></div>
       </div>
     </div>
 
@@ -1573,7 +1576,7 @@
     window.closePrizeWheel = () => document.getElementById("prizeWheelModal").classList.remove("open");
 
     // ---------- Spelling Lab Engine ----------
-    let spState = null, spTimer = null;
+    let spState = null, spTimer = null, spAutoNext = null;
     function renderSpellingHub() {
       const p = getProfile();
       document.getElementById("spellProfileName").textContent = p.name;
@@ -1631,16 +1634,17 @@
     window.startSpellingGame = function(mode) {
       const p = getProfile();
       const base = (p.spelling.words || []).length ? [...p.spelling.words] : [...DEFAULT_WORDS.avery];
-      // Sneak in 1 retry word if available
       const retry = (p.spelling.retryBank || []).slice(0, 1);
       const list = [...base, ...retry.filter(r => !base.some(b => b.word.toLowerCase() === r.word.toLowerCase()))].sort(() => Math.random() - 0.5);
       spState = { mode, list, idx: 0, correct: 0, answered: false, streak: 0, timeLeft: 60 };
+      document.getElementById("spellMenuSection").classList.add("hidden");
       document.getElementById("spellArena").classList.remove("hidden");
       const titles = { scramble: "🧩 Tile Scramble", wheel: "🎡 Wheel of Fortune", dictation: "🎧 Audio Dictation", boss: "👑 Friday Boss Test", decoy: "👀 Spot the Real Spelling", vowels: "🅰️ Missing Vowels", chunks: "🧱 Chunk Builder", blitz: "🐝 Honeycomb Blitz" };
       document.getElementById("spellArenaTitle").textContent = titles[mode];
       document.getElementById("spellTimerPill").classList.toggle("hidden", mode !== "blitz");
       document.getElementById("spellHintBtn").classList.toggle("hidden", mode === "boss");
       if (spTimer) clearInterval(spTimer);
+      if (spAutoNext) clearTimeout(spAutoNext);
       if (mode === "blitz") {
         document.getElementById("spellTimerText").textContent = "60";
         spTimer = setInterval(() => {
@@ -1651,11 +1655,14 @@
       }
       if (mode === "boss") document.body.classList.add("focus-mode");
       loadSpellingWord();
+      document.getElementById("spellArena").scrollIntoView({ behavior: "smooth", block: "start" });
     };
     window.exitSpellingGame = function() {
       if (spTimer) clearInterval(spTimer);
+      if (spAutoNext) clearTimeout(spAutoNext);
       document.body.classList.remove("focus-mode");
       document.getElementById("spellArena").classList.add("hidden");
+      document.getElementById("spellMenuSection").classList.remove("hidden");
       renderSpellingHub();
     };
     window.speakCurrentWord = function(rate = 1) {
@@ -1692,9 +1699,15 @@
         if (!p.spelling.retryBank.some(r => r.word.toLowerCase() === item.word.toLowerCase())) p.spelling.retryBank.push(item);
       }
       saveState(); updateHeader();
-      document.getElementById("spellNextBtn").classList.remove("hidden");
+      if (spState.mode === "blitz") {
+        spAutoNext = setTimeout(() => { if (spState && spState.mode === "blitz" && spState.timeLeft > 0) nextSpellingWord(); }, 600);
+      } else {
+        document.getElementById("spellNextBtn").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
     window.nextSpellingWord = function() {
+      if (spAutoNext) clearTimeout(spAutoNext);
       spState.idx++;
       if (spState.idx >= spState.list.length) {
         if (spState.mode === "blitz" && spState.timeLeft > 0) { spState.idx = 0; loadSpellingWord(); }
@@ -1703,6 +1716,7 @@
     };
     function finishSpellingGame() {
       if (spTimer) clearInterval(spTimer);
+      if (spAutoNext) clearTimeout(spAutoNext);
       document.body.classList.remove("focus-mode");
       const p = getProfile();
       const pct = spState.correct / spState.list.length;
@@ -1772,7 +1786,14 @@
         speakCurrentWord(1);
       } else if (spState.mode === "dictation" || spState.mode === "boss") {
         const inp = document.createElement("input");
-        inp.className = "answer-input"; inp.placeholder = "Type word..."; inp.setAttribute("autocomplete", "off"); inp.setAttribute("spellcheck", "false"); inp.style.width = "260px";
+        inp.className = "answer-input";
+        inp.placeholder = "Type word...";
+        inp.setAttribute("autocomplete", "new-password");
+        inp.setAttribute("autocorrect", "off");
+        inp.setAttribute("autocapitalize", "none");
+        inp.setAttribute("spellcheck", "false");
+        inp.setAttribute("data-lpignore", "true");
+        inp.style.width = "260px";
         const sub = document.createElement("button"); sub.className = "btn-primary"; sub.style.marginTop = "12px"; sub.textContent = "Submit Spelling";
         sub.onclick = () => { if (!inp.value.trim()) return; recordSpellingResult(item, inp.value.trim().toLowerCase() === word, inp.value.trim()); };
         inp.addEventListener("keydown", e => { if (e.key === "Enter") sub.click(); });
